@@ -1,0 +1,63 @@
+TASK: Give me Claude-Code-style shell helpers and safe rollback scripts. Then demo them.
+
+Steps (run exactly):
+
+1) Create scripts directory:
+   mkdir -p .cc/scripts
+
+2) Create .cc/scripts/cc-shell-welcome.sh (chmod +x) with this content:
+   cat > .cc/scripts/cc-shell-welcome.sh <<'SH'
+   #!/usr/bin/env bash
+   set -euo pipefail
+   CWD="$(pwd)"
+   echo ""
+   echo "✳ Welcome to CodeCompanion!"
+   echo ""
+   echo "cwd:  $CWD"
+   echo ""
+   echo "Tips for getting started:"
+   echo "• Run cchelp   → list commands"
+   echo "• Run ccstatus → quick system status"
+   echo "• Run ./cc check | ./cc ping | ./cc run <objective>"
+   echo ""
+   SH
+   chmod +x .cc/scripts/cc-shell-welcome.sh
+
+3) Create .cc/scripts/cc-status.sh (chmod +x):
+   cat > .cc/scripts/cc-status.sh <<'SH'
+   #!/usr/bin/env bash
+   set -euo pipefail
+   echo "— CC STATUS —"
+   if [ -f STATUS.md ]; then
+     echo "[Summary from STATUS.md]"
+     head -n 40 STATUS.md || true
+     echo ""
+   fi
+   echo "[Health endpoint]"
+   (curl -sS --max-time 2 http://127.0.0.1:5050/health || echo "health: unreachable") | sed -e 's/^/  /'
+   echo ""
+   echo "[Processes]"
+   ps -eo pid,pcpu,pmem,comm --sort=-pcpu | head -n 8 | sed -e 's/^/  /'
+   echo ""
+   echo "[Ports]"
+   (command -v ss >/dev/null && ss -lntp) || (command -v lsof >/dev/null && lsof -i -P -n | head -n 15) || echo "No port tool available"
+   echo ""
+   echo "[Disk/Mem]"
+   (df -h . | sed -e 's/^/  /'; echo ""; free -m | sed -e 's/^/  /') 2>/dev/null || true
+   SH
+   chmod +x .cc/scripts/cc-status.sh
+
+4) Create .cc/scripts/cc-help.sh (chmod +x):
+   cat > .cc/scripts/cc-help.sh <<'SH'
+   #!/usr/bin/env bash
+   set -euo pipefail
+   cat <<'TXT'
+   Commands you can run in the Shell:
+     cchelp          → show this help
+     ccstatus        → quick status snapshot
+     ccrollback TAG  → reset to a saved rollback tag (see tags below)
+     ./cc check      → verify API keys/models
+     ./cc ping       → quick latency check
+     ./cc run <obj>  → run CodeCompanion objective
+   Rollback tags (if git allowed): cc_rp_*
+   TXT

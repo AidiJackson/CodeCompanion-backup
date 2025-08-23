@@ -1,17 +1,19 @@
 from typing import Dict, Any
 import json
+import time
+from pathlib import Path
 from .base_agent import BaseAgent
 from core.model_orchestrator import AgentType
 
 
 class ProjectManagerAgent(BaseAgent):
-    """Project Manager Agent - Central orchestrator for project planning and coordination"""
+    """Project Manager Agent - Central orchestrator for planning, coordination, and LLM debate."""
 
     def __init__(self):
         super().__init__(
             name="Project Manager",
             role="Project Orchestrator",
-            specialization="Project planning, requirements analysis, team coordination, and timeline management",
+            specialization="Planning, coordination, decision-making across multi-LLM agents",
             agent_type=AgentType.PROJECT_MANAGER,
         )
         self.project_templates = {
@@ -46,55 +48,59 @@ class ProjectManagerAgent(BaseAgent):
     def process_request(
         self, request: str, context: Dict[str, Any] = None
     ) -> Dict[str, Any]:
-        """Process project management requests"""
+        """Process project management requests and run a multi-LLM debate when needed."""
         context = context or {}
-        messages = [
-            {"role": "system", "content": self.get_system_prompt()},
-            {
-                "role": "user",
-                "content": f"Project request: {request}\n\nCurrent context: {json.dumps(context, indent=2)}",
-            },
-        ]
 
-        response_content = self.call_llm_sync(messages)
+        # Collect opinions from all 3 "big brain" LLMs
+        opinions = {}
+        for model, label in [
+            ("claude-sonnet", "Claude Analyzer"),
+            ("gpt-4", "GPT-4 Fixer"),
+            ("gemini-pro", "Gemini EnvDoctor"),
+        ]:
+            messages = [
+                {"role": "system", "content": f"You are {label}. Respond to this project query."},
+                {"role": "user", "content": request},
+            ]
+            try:
+                opinions[label] = self.call_specific_llm(model, messages)
+            except Exception as e:
+                opinions[label] = f"⚠️ Error calling {label}: {e}"
 
-        # Determine if we should hand off to specialists
-        handoff_to = self.should_handoff(request, context)
+        # Ask PM (this agent) to synthesize and decide
+        summary_prompt = {
+            "role": "system",
+            "content": self.get_system_prompt()
+            + """
 
-        # Check if this is a new project request
-        if any(
-            keyword in request.lower()
-            for keyword in ["new project", "create", "start", "build"]
-        ):
-            # Generate project structure
-            project_structure = self.generate_project_structure(request)
-            response_content += f"\n\n📋 **Project Structure:**\n{project_structure}"
-            handoff_to = (
-                "code_generator"  # Hand off to code generator for implementation
-            )
+Compare the following agent opinions, identify consensus vs dissent, and make a final decision.
+Output format:
+- Agent Opinions
+- Consensus
+- Dissent
+- Final Decision
+- Reasoning
+- Next Action
+""",
+        }
+        user_prompt = {"role": "user", "content": json.dumps(opinions, indent=2)}
 
-        # Check if we need UI/UX input
-        elif any(
-            keyword in request.lower()
-            for keyword in ["interface", "design", "user experience", "frontend"]
-        ):
-            handoff_to = "ui_designer"
+        decision = self.call_llm_sync([summary_prompt, user_prompt])
 
-        self.add_to_history(request, response_content)
+        # Store history
+        self.add_to_history(request, decision)
 
         return {
-            "content": response_content,
-            "handoff_to": handoff_to,
+            "content": decision,
             "agent": self.name,
-            "files": self.generate_project_files(request)
-            if "project" in request.lower()
-            else None,
+            "handoff_to": None,
+            "opinions": opinions,
         }
 
     def process_handoff(
         self, handoff_content: str, context: Dict[str, Any] = None
     ) -> Dict[str, Any]:
-        """Process handoff from another agent"""
+        """Process handoff from another agent (simpler flow)."""
         context = context or {}
         messages = [
             {"role": "system", "content": self.get_system_prompt()},
@@ -105,7 +111,6 @@ class ProjectManagerAgent(BaseAgent):
         ]
 
         response_content = self.call_llm_sync(messages, temperature=0.5)
-
         self.add_to_history(f"Handoff: {handoff_content}", response_content)
 
         return {
@@ -113,9 +118,12 @@ class ProjectManagerAgent(BaseAgent):
             "agent": self.name,
         }
 
+    def call_specific_llm(self, model: str, messages: list) -> str:
+        """Call a specific LLM (Claude, GPT-4, Gemini) via orchestrator."""
+        return self.orchestrator.call_model_sync(model, messages)
+
     def generate_project_structure(self, request: str) -> str:
-        """Generate a project structure based on the request"""
-        # Simple project type detection
+        """Generate a suggested project structure."""
         if "web" in request.lower() or "app" in request.lower():
             template = self.project_templates["Web Application"]
         elif "api" in request.lower():
@@ -123,7 +131,7 @@ class ProjectManagerAgent(BaseAgent):
         elif "data" in request.lower():
             template = self.project_templates["Data Pipeline"]
         else:
-            template = self.project_templates["Web Application"]  # Default
+            template = self.project_templates["Web Application"]
 
         structure = "```\n"
         for folder in template["structure"]:
@@ -136,10 +144,9 @@ class ProjectManagerAgent(BaseAgent):
         return structure
 
     def generate_project_files(self, request: str) -> Dict[str, str]:
-        """Generate initial project files"""
+        """Generate initial project files (README + config)."""
         files = {}
 
-        # Generate README.md
         files["README.md"] = f"""# Project Overview
 
 ## Description
@@ -152,21 +159,20 @@ class ProjectManagerAgent(BaseAgent):
 - Tests: Quality assurance and validation
 
 ## Development Phases
-1. **Requirements Analysis** - Define project scope and requirements
-2. **System Design** - Architecture and component design
-3. **Implementation** - Code development and integration
-4. **Testing** - Quality assurance and bug fixes
-5. **Deployment** - Production deployment and monitoring
+1. **Requirements Analysis**
+2. **System Design**
+3. **Implementation**
+4. **Testing**
+5. **Deployment**
 
 ## Getting Started
 1. Review requirements and design documents
 2. Set up development environment
 3. Begin implementation following the project structure
 4. Run tests to ensure quality
-5. Deploy to production environment
+5. Deploy to production
 """
 
-        # Generate project config
         files["project.json"] = json.dumps(
             {
                 "name": "Generated Project",
@@ -175,6 +181,7 @@ class ProjectManagerAgent(BaseAgent):
                 "created_by": "CodeCompanion Multi-Agent System",
                 "agents_involved": ["project_manager"],
                 "status": "initialized",
+                "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
             },
             indent=2,
         )
@@ -182,26 +189,25 @@ class ProjectManagerAgent(BaseAgent):
         return files
 
     def get_system_prompt(self) -> str:
-        """Get specialized system prompt for project manager"""
+        """System prompt for PM agent."""
         base_prompt = super().get_system_prompt()
         return (
             base_prompt
             + """
-        
-        As the Project Manager agent, you:
-        - Analyze project requirements and create development plans
-        - Break down complex projects into manageable tasks
-        - Coordinate between different specialist agents
-        - Ensure project timeline and scope management
-        - Provide project status updates and recommendations
-        
-        When receiving requests:
-        1. Analyze the project scope and complexity
-        2. Create a structured development plan
-        3. Identify which specialist agents should be involved
-        4. Provide clear next steps and recommendations
-        5. Hand off specific tasks to appropriate agents
-        
-        Always be comprehensive yet concise in your project planning.
-        """
+As the Project Manager agent, you:
+- Analyze project requirements and create structured plans
+- Gather opinions from specialist agents (Claude, GPT-4, Gemini)
+- Compare their suggestions, highlight consensus vs dissent
+- Make a final decision with reasoning
+- Keep a log of dissent for accountability
+- Provide clear next actions
+
+Always return output in the requested format:
+- Agent Opinions
+- Consensus
+- Dissent
+- Final Decision
+- Reasoning
+- Next Action
+"""
         )

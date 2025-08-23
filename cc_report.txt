@@ -1,0 +1,26 @@
+[agent] Installer (provider: none)
+[installer] Setting up environment...
+[installer] pip upgrade: 0
+[agent] EnvDoctor (provider: claude)
+[env-doctor] Checking Python environment (using claude)...
+[env-doctor] Python 3.11.13
+[agent] Analyzer (provider: gpt4)
+[analyzer] Analyzing codebase (using gpt4)...
+[analyzer] Found 22164 Python files
+[analyzer] AI insight: To effectively analyze a codebase, you should focus on the following key areas:
+
+1. **Architecture a...
+[agent] DepAuditor (provider: gemini)
+[depauditor] Agent executed successfully
+[agent] BugTriage (provider: claude)
+[bugtriage] Agent executed successfully
+[agent] Fixer (provider: gpt4)
+[fixer] Agent executed successfully
+[agent] TestRunner (provider: none)
+[test-runner] Running tests...
+[test-runner] pytest 8.4.1
+[agent] WebDoctor (provider: gemini)
+[webdoctor] Agent executed successfully
+[agent] PRPreparer (provider: claude)
+[prpreparer] Agent executed successfully
+[ok] Pipeline complete

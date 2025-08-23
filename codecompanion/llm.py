@@ -1,12 +1,9 @@
 import os
-import time
 import httpx
-
+import time
 
 class LLMError(Exception): ...
 
-
-# Provider configurations
 PROVIDERS = {
     "claude": {
         "api_key_env": "ANTHROPIC_API_KEY",
@@ -15,7 +12,7 @@ PROVIDERS = {
         "headers": {"anthropic-version": "2023-06-01"},
     },
     "gpt4": {
-        "api_key_env": "OPENAI_API_KEY",
+        "api_key_env": "OPENAI_API_KEY", 
         "base_url": "https://api.openai.com/v1/chat/completions",
         "model": "gpt-4o",
         "headers": {},
@@ -28,31 +25,27 @@ PROVIDERS = {
     },
 }
 
-
-def complete(system: str, messages: list, provider: str = "claude", **kwargs):
-    """Complete using specified provider (claude, gpt4, gemini)"""
+def complete(system, messages, provider="claude", **kwargs):
     if provider not in PROVIDERS:
-        raise LLMError(f"Unknown provider: {provider}. Use: {list(PROVIDERS.keys())}")
-
+        raise LLMError(f"Unknown provider: {provider}")
+    
     config = PROVIDERS[provider]
     key = os.getenv(config["api_key_env"])
     if not key:
-        raise LLMError(f"{config['api_key_env']} not set for {provider}")
+        raise LLMError(f"{config['api_key_env']} not set")
+    
+    try:
+        if provider == "claude":
+            return call_claude(system, messages, key, config, **kwargs)
+        elif provider == "gpt4":
+            return call_openai(system, messages, key, config, **kwargs)
+        elif provider == "gemini":
+            return call_gemini(system, messages, key, config, **kwargs)
+    except Exception as e:
+        raise LLMError(str(e))
 
-    if provider == "claude":
-        return _call_claude(system, messages, key, config, **kwargs)
-    elif provider == "gpt4":
-        return _call_openai(system, messages, key, config, **kwargs)
-    elif provider == "gemini":
-        return _call_gemini(system, messages, key, config, **kwargs)
-
-
-def _call_claude(system: str, messages: list, key: str, config: dict, **kwargs):
-    headers = {
-        "x-api-key": key,
-        "content-type": "application/json",
-        **config["headers"],
-    }
+def call_claude(system, messages, key, config, **kwargs):
+    headers = {"x-api-key": key, "content-type": "application/json", **config["headers"]}
     payload = {
         "model": config["model"],
         "max_tokens": kwargs.get("max_tokens", 4096),
@@ -60,64 +53,42 @@ def _call_claude(system: str, messages: list, key: str, config: dict, **kwargs):
         "system": system,
         "messages": messages,
     }
-    return _retry_request(config["base_url"], headers, payload, extract_claude_content)
+    
+    with httpx.Client(timeout=30) as client:
+        r = client.post(config["base_url"], headers=headers, json=payload)
+        r.raise_for_status()
+        data = r.json()
+        return {"content": data["content"][0]["text"]}
 
-
-def _call_openai(system: str, messages: list, key: str, config: dict, **kwargs):
-    headers = {
-        "Authorization": f"Bearer {key}",
-        "Content-Type": "application/json",
-    }
+def call_openai(system, messages, key, config, **kwargs):
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     payload = {
         "model": config["model"],
         "temperature": kwargs.get("temperature", 0.2),
         "messages": [{"role": "system", "content": system}] + messages,
     }
-    return _retry_request(config["base_url"], headers, payload, extract_openai_content)
+    
+    with httpx.Client(timeout=30) as client:
+        r = client.post(config["base_url"], headers=headers, json=payload)
+        r.raise_for_status()
+        data = r.json()
+        return data["choices"][0]["message"]
 
-
-def _call_gemini(system: str, messages: list, key: str, config: dict, **kwargs):
+def call_gemini(system, messages, key, config, **kwargs):
     url = f"{config['base_url']}?key={key}"
     headers = {"Content-Type": "application/json"}
-
-    # Convert to Gemini format
+    
     parts = [{"text": f"System: {system}"}]
     for msg in messages:
         parts.append({"text": f"{msg['role'].title()}: {msg['content']}"})
-
+    
     payload = {
         "contents": [{"parts": parts}],
         "generationConfig": {"temperature": kwargs.get("temperature", 0.2)},
     }
-    return _retry_request(url, headers, payload, extract_gemini_content)
-
-
-def _retry_request(url: str, headers: dict, payload: dict, extract_fn):
-    backoff = 1.0
-    for attempt in range(5):
-        try:
-            with httpx.Client(timeout=60) as client:
-                r = client.post(url, headers=headers, json=payload)
-            if r.status_code >= 500 or r.status_code == 429:
-                time.sleep(backoff)
-                backoff = min(backoff * 2, 10)
-                continue
-            r.raise_for_status()
-            return extract_fn(r.json())
-        except Exception as e:
-            last_error = e
-            time.sleep(backoff)
-            backoff = min(backoff * 2, 10)
-    raise LLMError(f"All retries failed: {last_error}")
-
-
-def extract_claude_content(data):
-    return {"content": data["content"][0]["text"]}
-
-
-def extract_openai_content(data):
-    return data["choices"][0]["message"]
-
-
-def extract_gemini_content(data):
-    return {"content": data["candidates"][0]["content"]["parts"][0]["text"]}
+    
+    with httpx.Client(timeout=30) as client:
+        r = client.post(url, headers=headers, json=payload)
+        r.raise_for_status()
+        data = r.json()
+        return {"content": data["candidates"][0]["content"]["parts"][0]["text"]}

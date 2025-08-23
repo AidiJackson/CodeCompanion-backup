@@ -1,7 +1,5 @@
-#!/bin/bash
-case "$1" in
-    "") codecompanion --check ;;
-    "auto") codecompanion --auto ;;
-    "check") codecompanion --check ;;
-    *) codecompanion "$@" ;;
-esac
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$SCRIPT_DIR:$PYTHONPATH"
+python3 -m cc_cli.main "$@"

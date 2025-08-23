@@ -1,0 +1,120 @@
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:21:    "claude-opus-4-20250514": 8_192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:22:    "claude-opus-4-0": 8_192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:23:    "claude-4-opus-20250514": 8_192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:24:    "anthropic.claude-opus-4-20250514-v1:0": 8_192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:25:    "claude-opus-4@20250514": 8_192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:26:    "claude-opus-4-1-20250805": 8192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:27:    "anthropic.claude-opus-4-1-20250805-v1:0": 8192,
+./.cache/uv/archive-v0/Mj2XRswFEIn_oUygAsB_G/anthropic/_constants.py:28:    "claude-opus-4-1@20250805": 8192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:21:    "claude-opus-4-20250514": 8_192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:22:    "claude-opus-4-0": 8_192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:23:    "claude-4-opus-20250514": 8_192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:24:    "anthropic.claude-opus-4-20250514-v1:0": 8_192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:25:    "claude-opus-4@20250514": 8_192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:26:    "claude-opus-4-1-20250805": 8192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:27:    "anthropic.claude-opus-4-1-20250805-v1:0": 8192,
+./.pythonlibs/lib/python3.11/site-packages/anthropic/_constants.py:28:    "claude-opus-4-1@20250805": 8192,
+./agents/live_agent_workers.py:289:        super().__init__(event_bus, "claude_agent", ModelType.CLAUDE_SONNET)
+./agents/live_agent_workers.py:310:        claude_tasks = [
+./agents/live_agent_workers.py:317:        return any(specialty in task_type.lower() for specialty in claude_tasks)
+./agents/live_agent_workers.py:357:                model="claude-3-5-sonnet-20241022",
+./agents/live_agent_workers.py:498:        artifact_id = f"claude_{task_type}_{uuid4().hex[:8]}"
+./agents/live_agent_workers.py:506:            "tags": ["claude", "real-ai", task_type],
+./agents/live_agent_workers.py:612:                model="gpt-4o",
+./agents/live_agent_workers.py:778:                model="gemini-1.5-flash", contents=task_prompt
+./agents/live_agent_workers.py:886:                self.workers["claude"] = ClaudeWorker(self.event_bus)
+./agents/__init__.py:19:from .claude_agent import ClaudeAgent
+./agents/claude_agent.py:38:    def __init__(self, agent_id: str = "claude_agent"):
+./core/model_orchestrator.py:42:    GPT4 = "gpt-4o"  # the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+./core/model_orchestrator.py:43:    CLAUDE = "claude-sonnet-4-20250514"  # The newest Anthropic model is "claude-sonnet-4-20250514", not "claude-3-5-sonnet-20241022" nor "claude-3-sonnet-20240229"
+./core/model_orchestrator.py:44:    GEMINI = "gemini-2.5-flash"  # Note that the newest Gemini model series is "gemini-2.5-flash"
+./core/model_orchestrator.py:50:    PROJECT_MANAGER = ("claude", "Strategic planning and architecture decisions")
+./core/model_orchestrator.py:54:    DEBUGGER = ("claude", "Logical problem-solving and analysis")
+./core/model_orchestrator.py:99:            "claude": ModelStatus("Claude"),
+./core/model_orchestrator.py:121:                self.clients["claude"] = Anthropic(
+./core/model_orchestrator.py:124:                self.model_status["claude"].is_connected = True
+./core/model_orchestrator.py:157:                elif model_name == "claude":
+./core/model_orchestrator.py:245:            elif model_name == "claude":
+./core/model_orchestrator.py:247:                claude_messages = []
+./core/model_orchestrator.py:254:                        claude_messages.append(msg)
+./core/model_orchestrator.py:260:                    messages=claude_messages,
+./core/api_health_checker.py:92:                model="gpt-4o",
+./core/api_health_checker.py:124:                model="claude-3-5-sonnet-20241022",
+./core/api_health_checker.py:156:                model="gemini-2.5-flash",
+./core/consensus_validator.py:85:            ValidationDomain.SECURITY: {"gpt-4": 0.4, "claude": 0.4, "gemini": 0.2},
+./core/consensus_validator.py:86:            ValidationDomain.UI_DESIGN: {"gpt-4": 0.5, "claude": 0.3, "gemini": 0.2},
+./core/consensus_validator.py:87:            ValidationDomain.TESTING: {"gemini": 0.5, "gpt-4": 0.3, "claude": 0.2},
+./core/consensus_validator.py:88:            ValidationDomain.CODE_QUALITY: {"claude": 0.4, "gpt-4": 0.4, "gemini": 0.2},
+./core/consensus_validator.py:90:                "gpt-4": 0.4,
+./core/consensus_validator.py:91:                "claude": 0.4,
+./core/consensus_validator.py:94:            ValidationDomain.ARCHITECTURE: {"claude": 0.5, "gpt-4": 0.3, "gemini": 0.2},
+./core/consensus_validator.py:95:            ValidationDomain.PERFORMANCE: {"gemini": 0.4, "gpt-4": 0.4, "claude": 0.2},
+./core/consensus_validator.py:211:            model_adjustments = {"gpt-4": 0.05, "claude": 0.03, "gemini": -0.02}
+./core/learning_engine.py:390:            "gpt-4": 0.4,
+./core/learning_engine.py:391:            "claude": 0.4,
+./core/learning_engine.py:801:        self.routing_weights = {"gpt-4": 0.4, "claude": 0.4, "gemini": 0.2}
+./core/real_execution_engine.py:141:            claude_prompt = f"""
+./core/real_execution_engine.py:151:                project_config, claude_prompt
+./core/real_execution_engine.py:407:                model="gpt-4",
+./core/real_execution_engine.py:436:            result = await self.ai_clients.call_claude_agent(
+./core/real_execution_engine.py:582:            result = await self.ai_clients.call_claude_agent(
+./core/real_execution_engine.py:668:            "claude": self.ai_clients.anthropic_client is not None,
+./core/ai_clients.py:42:    openai_model: str = Field(default="gpt-4o")
+./core/ai_clients.py:43:    claude_model: str = Field(default="claude-3-5-sonnet-20241022")
+./core/ai_clients.py:44:    gemini_model: str = Field(default="gemini-1.5-flash")
+./core/ai_clients.py:224:    async def call_claude_agent(
+./core/ai_clients.py:253:                model=self.config.claude_model,
+./core/ai_clients.py:276:                agent_id=f"claude_{agent_type.value}",
+./core/ai_clients.py:293:                agent_id=f"claude_{agent_type.value}",
+./core/ai_clients.py:467:            return await self.call_claude_agent(agent_input, agent_type)
+./core/isolated_real_execution.py:38:            "Claude": keys["claude"],
+./core/isolated_real_execution.py:39:            "GPT-4": keys["gpt-4"],
+./core/isolated_real_execution.py:92:    def execute_real_claude_only(self, project_description: str) -> Dict[str, Any]:
+./core/isolated_real_execution.py:124:                model="claude-3-5-sonnet-20241022",
+./core/live_orchestrator.py:42:                "claude",
+./core/live_orchestrator.py:48:                "claude",
+./core/live_orchestrator.py:54:                "claude",
+./core/live_orchestrator.py:57:                "claude",
+./core/live_orchestrator.py:146:                "primary_agent": "claude",
+./core/live_orchestrator.py:155:                "primary_agent": "claude",
+./core/live_orchestrator.py:187:                    "primary_agent": "claude",
+./core/live_orchestrator.py:466:            cascade_type, ["claude", "gpt4", "gemini"]
+./core/quality_cascade.py:136:            CascadeStage.PEER_REVIEW: ["claude", "gpt4"],
+./core/quality_cascade.py:137:            CascadeStage.QUALITY_CHECK: ["gemini", "claude"],
+./core/quality_cascade.py:138:            CascadeStage.FINAL_APPROVAL: ["gpt4", "claude", "gemini"],
+./core/intelligent_router.py:292:            if "claude" in performance.agent_id.lower():
+./components/api_key_manager.py:124:            "is_connected": orchestrator.model_status["claude"].is_connected,
+./components/collaboration_dashboard.py:41:    col_mapping = {"gpt4": 0, "claude": 1, "gemini": 2}
+./components/collaboration_dashboard.py:42:    model_names = {"gpt4": "GPT-4", "claude": "Claude", "gemini": "Gemini"}
+./schemas/ledgers.py:359:            assigned_agent="claude-agent",
+./schemas/routing.py:16:    CLAUDE_SONNET = "claude-3-5-sonnet"
+./schemas/routing.py:17:    CLAUDE_HAIKU = "claude-3-haiku"
+./schemas/routing.py:18:    GPT4_TURBO = "gpt-4-turbo"
+./schemas/routing.py:19:    GPT4O = "gpt-4o"
+./schemas/routing.py:20:    GEMINI_FLASH = "gemini-1.5-flash"
+./schemas/routing.py:21:    GEMINI_PRO = "gemini-1.5-pro"
+./schemas/artifacts.py:269:    created_by="claude-agent",
+./monitoring/quality_dashboard.py:91:        available_models = ["All", "gpt-4", "claude", "gemini"]
+./ui/live_status_panel.py:166:            model_names = {"claude": "Claude", "gpt-4": "GPT-4", "gemini": "Gemini"}
+./demo_live_collaboration.py:56:            "agent_id": "claude_pm",
+./demo_live_collaboration.py:71:            "agent_id": "claude_pm",
+./demo_live_collaboration.py:141:            "agent_id": "claude_tester",
+./demo_live_collaboration.py:156:            "agent_id": "claude_pm",
+./state_report.json:44:      "model_hint": "claude-3-5-sonnet",
+./state_report.json:52:      "model_hint": "gpt-4",
+./state_report.json:60:      "model_hint": "claude-3-5-sonnet",
+./state_report.json:68:      "model_hint": "gpt-4", 
+./state_report.json:76:      "model_hint": "gemini-1.5-pro",
+./startup_logs.py:48:            f"models_detected = claude:{models['claude']}, gpt-4:{models['gpt-4']}, gemini:{models['gemini']}"
+./memory/vector_store.py:144:                model="text-embedding-3-small", input=text.strip()
+./demo_live_agents.py:181:            claude = ClaudeWorker(event_bus)
+./demo_live_agents.py:184:                "task_id": "claude_demo",
+./demo_live_agents.py:191:            result = await claude._execute_ai_task(task_data)
+./test_strict_config.py:91:        logger.info(f"Claude available: {settings.has_api_key('claude')}")
+./test_strict_config.py:92:        logger.info(f"GPT-4 available: {settings.has_api_key('gpt-4')}")
+./services/real_models.py:11:async def call_claude(prompt: str) -> Optional[str]:
+./services/real_models.py:21:        "model": "claude-3-5-sonnet-20240620",
+./services/real_models.py:47:        "model": "gpt-4o-mini",  # or "gpt-4o"
+./services/real_models.py:68:    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_KEY}"
+./services/real_models.py:83:    prompt: str, model: str = "anthropic/claude-3.5-sonnet"
+./services/real_models.py:132:            "analysis": "anthropic/claude-3.5-sonnet",

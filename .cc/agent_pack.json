@@ -1,7 +1,18 @@
 {
   "pack": "codecompanion-v1",
   "orchestrator": "Orchestrator",
-  "order": ["Installer","EnvDoctor","Analyzer","DepAuditor","BugTriage","Fixer","TestRunner","WebDoctor","PRPreparer"],
+  "order": [
+    "Installer",
+    "EnvDoctor",
+    "Analyzer",
+    "DepAuditor",
+    "BugTriage",
+    "Fixer",
+    "TestRunner",
+    "WebDoctor",
+    "PRPreparer",
+    "ProjectManager"
+  ],
   "agents": {
     "Orchestrator": ".cc/agents/orchestrator.md",
     "Installer": ".cc/agents/installer.md",
@@ -12,6 +23,7 @@
     "Fixer": ".cc/agents/fixer.md",
     "TestRunner": ".cc/agents/test_runner.md",
     "WebDoctor": ".cc/agents/web_doctor.md",
-    "PRPreparer": ".cc/agents/pr_preparer.md"
+    "PRPreparer": ".cc/agents/pr_preparer.md",
+    "ProjectManager": "python:core.agents.project_manager_agent:ProjectManagerAgent"
   }
 }

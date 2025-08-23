@@ -11,6 +11,7 @@ import time
 import typer
 import re
 import subprocess
+import importlib
 from typing import Optional
 from services.real_models import real_e2e
 from storage.runs import init, save_run
@@ -28,12 +29,8 @@ def create_rollback_tag(prefix: str):
     try:
         ts = time.strftime("%Y%m%d-%H%M%S")
         tag = f"cc_rp_{prefix}_{ts}"
-        subprocess.run(
-            ["git", "add", "-A"], check=False
-        )
-        subprocess.run(
-            ["git", "commit", "-m", f"checkpoint before {prefix}"], check=False
-        )
+        subprocess.run(["git", "add", "-A"], check=False)
+        subprocess.run(["git", "commit", "-m", f"checkpoint before {prefix}"], check=False)
         subprocess.run(["git", "tag", "-f", tag], check=False)
         return tag
     except Exception:
@@ -60,56 +57,97 @@ def ping():
     typer.echo(f"response_time: {duration:.4f}s", err=True)
 
 
-@app.command()
-def run(agent: str):
-    """
-    Run a CodeCompanion agent by name (like Claude Code).
-    Example:
-      ./cc run EnvDoctor
-      ./cc run Analyzer
-    """
-    from pathlib import Path
+def _load_agent_mapping():
+    pack_path = Path(".cc/agent_pack.json")
+    if not pack_path.exists():
+        typer.echo("No .cc/agent_pack.json found.")
+        raise typer.Exit(1)
+    data = json.loads(pack_path.read_text())
+    return data.get("agents", {}), data.get("order", [])
 
+
+def _run_markdown_agent(agent_name: str, agent_file: str):
+    """Read an .md prompt and run via real_e2e."""
+    prompt_text = Path(agent_file).read_text(encoding="utf-8")
+
+    async def go():
+        return await real_e2e(prompt_text)
+
+    res = asyncio.run(go())
+    for art in res.get("artifacts", []):
+        typer.echo(f"\n--- {art['type'].upper()} ---\n")
+        typer.echo(art.get("content") or "")
+    return res
+
+
+def _run_python_agent(module_path: str, class_name: str, question: Optional[str]):
+    """Import a python agent class and call process_request()."""
+    mod = importlib.import_module(module_path)
+    Cls = getattr(mod, class_name)
+    agent = Cls()
+    req = question or "Project Manager: assess current task, gather opinions, decide next action."
+    # Basic, empty context; you can plumb richer context later
+    result = agent.process_request(req, context={})
+    # Print main content; keep raw opinions if provided
+    content = result.get("content", "")
+    typer.echo("\n--- AGENT OUTPUT ---\n")
+    typer.echo(content)
+    if "opinions" in result:
+        typer.echo("\n--- RAW OPINIONS ---\n")
+        typer.echo(json.dumps(result["opinions"], indent=2))
+    # Fabricate a run-like object for storage parity
+    artifacts = [{"type": "pm_decision", "content": content}]
+    return {"run_id": f"PM-{int(time.time())}", "artifacts": artifacts}
+
+
+@app.command()
+def run(
+    agent: str,
+    question: Optional[str] = typer.Option(
+        None, "--question", "-q", help="Optional question/task to pass to the agent"
+    ),
+):
+    """
+    Run a CodeCompanion agent by name.
+    Supports:
+      - Markdown agents: map to .cc/agents/<name>.md (runs via LLM)
+      - Python agents:   map value 'python:<module>:<Class>' (instantiates and calls .process_request)
+    Examples:
+      ./cc run EnvDoctor
+      ./cc run ProjectManager -q "Sidebar or hamburger menu on mobile?"
+    """
     # Save rollback point
     tag = create_rollback_tag(agent)
     if tag:
         typer.echo(f"💾 Created rollback tag: {tag}")
 
-    pack_path = Path(".cc/agent_pack.json")
-    if not pack_path.exists():
-        typer.echo("No .cc/agent_pack.json found.")
-        raise typer.Exit(1)
-
-    data = json.loads(pack_path.read_text())
-    agents = data.get("agents", {})
-    order = data.get("order", [])
+    agents, order = _load_agent_mapping()
 
     if agent not in agents and agent not in order:
         typer.echo(f"Unknown agent: {agent}")
         typer.echo("Available agents: " + ", ".join(order))
         raise typer.Exit(1)
 
-    agent_file = agents.get(agent)
-    if not agent_file:
-        typer.echo(f"No file found for agent {agent}")
+    agent_map_value = agents.get(agent)
+    if not agent_map_value:
+        typer.echo(f"No mapping found for agent {agent}")
         raise typer.Exit(1)
 
-    typer.echo(f"▶ Running agent: {agent} ({agent_file})")
+    typer.echo(f"▶ Running agent: {agent} ({agent_map_value})")
 
-    # Load the agent's markdown prompt
-    prompt_text = Path(agent_file).read_text(encoding="utf-8")
-
-    # Run it through the real_e2e pipeline
-    async def go():
-        res = await real_e2e(prompt_text)
-        return res
-
-    res = asyncio.run(go())
-
-    # Print artifacts returned by the model
-    for art in res.get("artifacts", []):
-        typer.echo(f"\n--- {art['type'].upper()} ---\n")
-        typer.echo(art["content"] or "")
+    # Dispatch: markdown vs python
+    if agent_map_value.endswith(".md"):
+        res = _run_markdown_agent(agent, agent_map_value)
+    elif agent_map_value.startswith("python:"):
+        try:
+            _, module_path, class_name = agent_map_value.split(":", 2)
+        except ValueError:
+            typer.echo("Invalid python agent mapping. Use 'python:<module>:<Class>'")
+            raise typer.Exit(1)
+        res = _run_python_agent(module_path, class_name, question)
+    else:
+        typer.echo("Unrecognized agent mapping type. Use '.md' or 'python:<module>:<Class>'.")
+        raise typer.Exit(1)
 
     # Persist run to DB
     run_id = res["run_id"]
@@ -126,22 +164,13 @@ def run(agent: str):
 def auto():
     """
     Run the full pipeline in order (Installer → EnvDoctor → Analyzer → …).
+    Creates a rollback tag before starting.
     """
-    from pathlib import Path
-
-    # Save rollback point
     tag = create_rollback_tag("auto")
     if tag:
         typer.echo(f"💾 Created rollback tag: {tag}")
 
-    pack_path = Path(".cc/agent_pack.json")
-    if not pack_path.exists():
-        typer.echo("No .cc/agent_pack.json found.")
-        raise typer.Exit(1)
-
-    data = json.loads(pack_path.read_text())
-    order = data.get("order", [])
-
+    agents, order = _load_agent_mapping()
     for agent in order:
         typer.echo(f"\n=== {agent} ===")
         subprocess.run(["./cc", "run", agent])

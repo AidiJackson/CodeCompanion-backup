@@ -24,6 +24,6 @@
     "TestRunner": ".cc/agents/test_runner.md",
     "WebDoctor": ".cc/agents/web_doctor.md",
     "PRPreparer": ".cc/agents/pr_preparer.md",
-    "ProjectManager": "python:core.agents.project_manager_agent:ProjectManagerAgent"
+    "ProjectManager": ".cc/agents/project_manager.md"
   }
 }

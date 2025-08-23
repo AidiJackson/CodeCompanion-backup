@@ -12,7 +12,9 @@ import typer
 import re
 import subprocess
 import importlib
-from typing import Optional
+from typing import Optional, List, Dict, Any
+
+# Existing helpers we keep using if present
 from services.real_models import real_e2e
 from storage.runs import init, save_run
 
@@ -43,7 +45,7 @@ def check():
     ok = {
         "claude": bool(os.getenv("ANTHROPIC_API_KEY")),
         "gpt4": bool(os.getenv("OPENAI_API_KEY")),
-        "gemini": bool(os.getenv("GEMINI_API_KEY")),
+        "gemini": bool(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")),
     }
     typer.echo(json.dumps(ok, indent=2))
 
@@ -86,16 +88,13 @@ def _run_python_agent(module_path: str, class_name: str, question: Optional[str]
     Cls = getattr(mod, class_name)
     agent = Cls()
     req = question or "Project Manager: assess current task, gather opinions, decide next action."
-    # Basic, empty context; you can plumb richer context later
     result = agent.process_request(req, context={})
-    # Print main content; keep raw opinions if provided
     content = result.get("content", "")
     typer.echo("\n--- AGENT OUTPUT ---\n")
     typer.echo(content)
     if "opinions" in result:
         typer.echo("\n--- RAW OPINIONS ---\n")
         typer.echo(json.dumps(result["opinions"], indent=2))
-    # Fabricate a run-like object for storage parity
     artifacts = [{"type": "pm_decision", "content": content}]
     return {"run_id": f"PM-{int(time.time())}", "artifacts": artifacts}
 
@@ -116,7 +115,6 @@ def run(
       ./cc run EnvDoctor
       ./cc run ProjectManager -q "Sidebar or hamburger menu on mobile?"
     """
-    # Save rollback point
     tag = create_rollback_tag(agent)
     if tag:
         typer.echo(f"💾 Created rollback tag: {tag}")
@@ -135,7 +133,6 @@ def run(
 
     typer.echo(f"▶ Running agent: {agent} ({agent_map_value})")
 
-    # Dispatch: markdown vs python
     if agent_map_value.endswith(".md"):
         res = _run_markdown_agent(agent, agent_map_value)
     elif agent_map_value.startswith("python:"):
@@ -149,7 +146,6 @@ def run(
         typer.echo("Unrecognized agent mapping type. Use '.md' or 'python:<module>:<Class>'.")
         raise typer.Exit(1)
 
-    # Persist run to DB
     run_id = res["run_id"]
     init()
     try:
@@ -158,6 +154,194 @@ def run(
         typer.echo(f"warn: db save failed: {e}")
 
     typer.echo(f"\n✅ Agent {agent} finished (run_id={run_id})")
+
+
+# -----------------------------
+# NEW: Multi-LLM Debate Command
+# -----------------------------
+
+def _read_pm_synth_prompt() -> str:
+    p = Path(".cc/prompts/pm_synth.md")
+    if p.exists():
+        return p.read_text(encoding="utf-8")
+    # Fallback minimal prompt if file missing
+    return (
+        "You are the Project Manager. Given the three agent answers below, "
+        "produce sections: Agent Opinions, Consensus, Dissent, Final Decision, "
+        "Reasoning, Next Action."
+    )
+
+
+def _call_openai(messages: List[Dict[str, str]]) -> str:
+    """
+    Minimal OpenAI chat call with both SDK styles supported.
+    Prefers OPENAI_API_KEY env var.
+    """
+    key = os.getenv("OPENAI_API_KEY")
+    if not key:
+        raise RuntimeError("Missing OPENAI_API_KEY")
+    try:
+        # New SDK (openai>=1.0)
+        from openai import OpenAI
+        client = OpenAI(api_key=key)
+        resp = client.chat.completions.create(
+            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            messages=messages,
+            temperature=0.2,
+        )
+        return resp.choices[0].message.content
+    except Exception:
+        # Old SDK (openai<1.0)
+        import openai
+        openai.api_key = key
+        resp = openai.ChatCompletion.create(
+            model=os.getenv("OPENAI_MODEL", "gpt-4"),
+            messages=messages,
+            temperature=0.2,
+        )
+        return resp["choices"][0]["message"]["content"]
+
+
+def _call_anthropic(messages: List[Dict[str, str]]) -> str:
+    """
+    Minimal Anthropic call. Requires ANTHROPIC_API_KEY.
+    """
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if not key:
+        raise RuntimeError("Missing ANTHROPIC_API_KEY")
+    from anthropic import Anthropic
+    client = Anthropic(api_key=key)
+
+    # Convert OpenAI-style messages to Anthropic content
+    sys_msg = ""
+    user_parts: List[Dict[str, Any]] = []
+    for m in messages:
+        if m["role"] == "system":
+            sys_msg += (m["content"] + "\n")
+        elif m["role"] == "user":
+            user_parts.append({"type": "text", "text": m["content"]})
+        elif m["role"] == "assistant":
+            user_parts.append({"type": "text", "text": m["content"]})
+
+    resp = client.messages.create(
+        model=os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-latest"),
+        system=sys_msg or None,
+        max_tokens=1200,
+        temperature=0.2,
+        messages=[{"role": "user", "content": user_parts}],
+    )
+    return "".join(block.text for block in resp.content if hasattr(block, "text"))
+
+
+def _call_gemini(messages: List[Dict[str, str]]) -> str:
+    """
+    Minimal Gemini call via google.generativeai.
+    Supports either GOOGLE_API_KEY or GEMINI_API_KEY.
+    """
+    key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("Missing GOOGLE_API_KEY or GEMINI_API_KEY")
+    import google.generativeai as genai
+    genai.configure(api_key=key)
+    model_name = os.getenv("GEMINI_MODEL", "gemini-1.5-pro-latest")
+    sys_texts = [m["content"] for m in messages if m["role"] == "system"]
+    user_texts = [m["content"] for m in messages if m["role"] == "user"] + \
+                 [m["content"] for m in messages if m["role"] == "assistant"]
+    prompt = "\n".join(sys_texts + user_texts)
+    model = genai.GenerativeModel(model_name)
+    resp = model.generate_content(prompt)
+    # Handle both text and candidates
+    if hasattr(resp, "text") and resp.text:
+        return resp.text
+    if resp and getattr(resp, "candidates", None):
+        for cand in resp.candidates:
+            if cand.content and cand.content.parts:
+                return "".join(getattr(p, "text", "") for p in cand.content.parts)
+    return ""
+
+
+def _llm_call(model: str, messages: List[Dict[str, str]]) -> str:
+    """
+    Calls the requested model with best-effort fallbacks.
+    model in {"gpt-4", "claude-sonnet", "gemini-pro"} (aliases accepted).
+    """
+    m = model.lower().strip()
+    if "gpt" in m or "openai" in m:
+        return _call_openai(messages)
+    if "claude" in m or "anthropic" in m or "sonnet" in m:
+        return _call_anthropic(messages)
+    if "gemini" in m or "google" in m:
+        return _call_gemini(messages)
+    raise RuntimeError(f"Unknown model key: {model}")
+
+
+@app.command()
+def debate(
+    question: str = typer.Option(..., "--question", "-q", help="The decision question to debate"),
+):
+    """
+    Run a real multi-LLM debate (Claude + GPT-4 + Gemini) and synthesize via PM prompt.
+    Example:
+      ./cc debate -q "Should we use Tailwind or custom CSS?"
+    """
+    tag = create_rollback_tag("debate")
+    if tag:
+        typer.echo(f"💾 Created rollback tag: {tag}")
+
+    # 1) Collect opinions
+    voices = [
+        ("claude-sonnet", "Claude Analyzer",
+         "You are Claude Analyzer. Focus on UX guidelines, trade-offs, and clear specs."),
+        ("gpt-4", "GPT-4 Fixer",
+         "You are GPT-4 Fixer. Focus on implementation details, migration impact, and code risks."),
+        ("gemini-pro", "Gemini EnvDoctor",
+         "You are Gemini EnvDoctor. Focus on ecosystem norms, device constraints, and best practices."),
+    ]
+
+    opinions: Dict[str, str] = {}
+    for model, label, sys_prompt in voices:
+        messages = [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": question},
+        ]
+        try:
+            text = _llm_call(model, messages)
+        except Exception as e:
+            text = f"⚠️ {label} error: {e}"
+        opinions[label] = text
+
+    # 2) Synthesize with PM prompt
+    pm_prompt = _read_pm_synth_prompt()
+    synth_messages = [
+        {"role": "system", "content": pm_prompt},
+        {"role": "user", "content": json.dumps({"question": question, "opinions": opinions}, indent=2)},
+    ]
+    try:
+        decision = _llm_call(os.getenv("PM_MODEL", "gpt-4"), synth_messages)
+    except Exception as e:
+        decision = f"⚠️ PM synthesis error: {e}\n\nRaw opinions:\n{json.dumps(opinions, indent=2)}"
+
+    # 3) Print nicely and persist
+    typer.echo("\n--- AGENT OPINIONS ---\n")
+    for k, v in opinions.items():
+        typer.echo(f"{k}:\n{v}\n")
+
+    typer.echo("\n--- PM DECISION ---\n")
+    typer.echo(decision)
+
+    # Persist run
+    artifacts = [
+        {"type": "agent_opinions", "content": json.dumps(opinions, indent=2)},
+        {"type": "pm_decision", "content": decision},
+    ]
+    run_id = f"DEBATE-{int(time.time())}"
+    init()
+    try:
+        save_run(run_id, "debate", artifacts)
+    except Exception as e:
+        typer.echo(f"warn: db save failed: {e}")
+
+    typer.echo(f"\n✅ Debate finished (run_id={run_id})")
 
 
 @app.command()

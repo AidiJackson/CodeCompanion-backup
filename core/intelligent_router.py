@@ -30,7 +30,7 @@ class AgentPerformance:
     average_time: float = 0.0
     current_load: int = 0
     last_success: Optional[datetime] = None
-    specialization_scores: Dict[TaskType, float] = None
+    specialization_scores: Optional[Dict[TaskType, float]] = None
 
     def __post_init__(self):
         if self.specialization_scores is None:
@@ -261,8 +261,10 @@ class IntelligentTaskRouter:
             "confidence": confidence,
             "current_load": performance.current_load,
             "reasoning": f"Quality: {quality_score:.2f}, Cost: {cost_score:.2f}, Latency: {latency_score:.2f}",
-            "specialization_match": performance.specialization_scores.get(
-                task_type, 0.5
+            "specialization_match": (
+                performance.specialization_scores.get(task_type, 0.5)
+                if performance.specialization_scores is not None
+                else 0.5
             ),
         }
 
@@ -281,6 +283,8 @@ class IntelligentTaskRouter:
         # Adjust for specialization
         specialization_bonus = (
             performance.specialization_scores.get(task_type, 0.0) * 0.2
+            if performance.specialization_scores is not None
+            else 0.0
         )
 
         # Adjust for reliability
@@ -343,8 +347,10 @@ class IntelligentTaskRouter:
         base_confidence = performance.success_rate
 
         # Adjust for task type specialization
-        specialization_confidence = performance.specialization_scores.get(
-            task_type, 0.5
+        specialization_confidence = (
+            performance.specialization_scores.get(task_type, 0.5)
+            if performance.specialization_scores is not None
+            else 0.5
         )
 
         # Adjust for sample size (more data = more confidence)
@@ -382,6 +388,9 @@ class IntelligentTaskRouter:
         StreamEvent(
             correlation_id=correlation_id,
             event_type=EventType.ROUTING_DECISION,
+            agent_id=decision.get("agent_id"),
+            task_id=decision.get("task_id"),
+            artifact_id=decision.get("artifact_id"),
             payload=decision,
             metadata={
                 "router_version": "intelligent_v1",
@@ -431,6 +440,8 @@ class IntelligentTaskRouter:
             # Update specialization score for this task type
             task_type = task_result.get("task_type")
             if task_type:
+                if performance.specialization_scores is None:
+                    performance.specialization_scores = {}
                 current_spec = performance.specialization_scores.get(task_type, 0.5)
                 performance.specialization_scores[task_type] = self._update_average(
                     current_spec,
@@ -482,7 +493,7 @@ class IntelligentTaskRouter:
                 "success_rate": performance.success_rate,
                 "average_quality": performance.average_quality,
                 "current_load": performance.current_load,
-                "specializations": dict(performance.specialization_scores),
+                "specializations": dict(performance.specialization_scores) if performance.specialization_scores is not None else {},
             }
 
         return {

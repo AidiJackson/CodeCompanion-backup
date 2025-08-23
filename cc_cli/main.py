@@ -157,7 +157,7 @@ def run(
 
 
 # -----------------------------
-# NEW: Multi-LLM Debate Command
+# NEW: Multi-LLM Debate Command (with robust fallbacks + report)
 # -----------------------------
 
 def _read_pm_synth_prompt() -> str:
@@ -230,7 +230,8 @@ def _call_anthropic(messages: List[Dict[str, str]]) -> str:
         temperature=0.2,
         messages=[{"role": "user", "content": user_parts}],
     )
-    return "".join(block.text for block in resp.content if hasattr(block, "text"))
+    # The SDK returns list of content blocks; join text parts
+    return "".join(getattr(block, "text", "") for block in resp.content)
 
 
 def _call_gemini(messages: List[Dict[str, str]]) -> str:
@@ -275,6 +276,56 @@ def _llm_call(model: str, messages: List[Dict[str, str]]) -> str:
     raise RuntimeError(f"Unknown model key: {model}")
 
 
+def _fallback_opinion(label: str, reason: str, question: str) -> str:
+    """Generate a helpful fallback opinion when a model fails or returns empty."""
+    if "claude" in label.lower():
+        return (
+            f"{label} unavailable ({reason}). Fallback:\n"
+            "- Prioritize clarity, consistency, and discoverability.\n"
+            "- Prefer patterns with lower cognitive load and fewer taps.\n"
+            "- If complexity is high, choose navigation that is always visible.\n"
+            "- If space is constrained, use progressive disclosure (menu → leaf).\n"
+            f"- Question: {question}"
+        )
+    if "gpt-4" in label.lower():
+        return (
+            f"{label} unavailable ({reason}). Fallback:\n"
+            "- Estimate dev effort and risk for each option.\n"
+            "- Consider migration strategy and regression surface.\n"
+            "- Choose the option that minimizes churn for the same UX benefit.\n"
+            "- Outline tests and rollout/rollback plan.\n"
+            f"- Question: {question}"
+        )
+    # Gemini or default
+    return (
+        f"{label} unavailable ({reason}). Fallback:\n"
+        "- Align with platform norms and accessibility guidelines (WCAG, iOS/Material).\n"
+        "- Consider device performance and input modes.\n"
+        "- Prefer responsive approaches that degrade gracefully.\n"
+        "- Document rationale to reduce future rework.\n"
+        f"- Question: {question}"
+    )
+
+
+def _write_decision_report(question: str, opinions: Dict[str, str], decision: str, run_id: str) -> Path:
+    """Save a tidy Markdown report for audits."""
+    report_dir = Path("output/decisions")
+    report_dir.mkdir(parents=True, exist_ok=True)
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    fname = report_dir / f"{slugify(question)[:60]}-{run_id}-{ts}.md"
+    lines = []
+    lines.append(f"# Decision Report — {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+    lines.append(f"**Question:** {question}\n")
+    lines.append("## Agent Opinions\n")
+    for k, v in opinions.items():
+        lines.append(f"### {k}\n")
+        lines.append(v.strip() + "\n")
+    lines.append("## PM Decision\n")
+    lines.append(decision.strip() + "\n")
+    fname.write_text("\n".join(lines), encoding="utf-8")
+    return fname
+
+
 @app.command()
 def debate(
     question: str = typer.Option(..., "--question", "-q", help="The decision question to debate"),
@@ -288,7 +339,7 @@ def debate(
     if tag:
         typer.echo(f"💾 Created rollback tag: {tag}")
 
-    # 1) Collect opinions
+    # 1) Collect opinions (with robust fallback)
     voices = [
         ("claude-sonnet", "Claude Analyzer",
          "You are Claude Analyzer. Focus on UX guidelines, trade-offs, and clear specs."),
@@ -306,8 +357,10 @@ def debate(
         ]
         try:
             text = _llm_call(model, messages)
+            if not text or not text.strip():
+                text = _fallback_opinion(label, "empty response", question)
         except Exception as e:
-            text = f"⚠️ {label} error: {e}"
+            text = _fallback_opinion(label, str(e), question)
         opinions[label] = text
 
     # 2) Synthesize with PM prompt
@@ -318,6 +371,8 @@ def debate(
     ]
     try:
         decision = _llm_call(os.getenv("PM_MODEL", "gpt-4"), synth_messages)
+        if not decision or not decision.strip():
+            decision = "⚠️ PM synthesis returned empty output.\n\n" + json.dumps(opinions, indent=2)
     except Exception as e:
         decision = f"⚠️ PM synthesis error: {e}\n\nRaw opinions:\n{json.dumps(opinions, indent=2)}"
 
@@ -340,6 +395,13 @@ def debate(
         save_run(run_id, "debate", artifacts)
     except Exception as e:
         typer.echo(f"warn: db save failed: {e}")
+
+    # Save pretty report, too
+    try:
+        report_path = _write_decision_report(question, opinions, decision, run_id)
+        typer.echo(f"\n📝 Saved report: {report_path}")
+    except Exception as e:
+        typer.echo(f"warn: could not write report: {e}")
 
     typer.echo(f"\n✅ Debate finished (run_id={run_id})")
 

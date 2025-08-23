@@ -2,8 +2,11 @@ from typing import Dict, Any
 import json
 import time
 from pathlib import Path
-from .base_agent import BaseAgent  # adjust import if BaseAgent is elsewhere
-from core.model_orchestrator import AgentType  # adjust if orchestrator path differs
+
+# NOTE: BaseAgent is at top-level ./agents/base_agent.py
+from agents.base_agent import BaseAgent
+# model_orchestrator is at ./core/model_orchestrator.py
+from core.model_orchestrator import AgentType
 
 
 class ProjectManagerAgent(BaseAgent):
@@ -120,7 +123,7 @@ Output format:
 
     def call_specific_llm(self, model: str, messages: list) -> str:
         """Call a specific LLM (Claude, GPT-4, Gemini) via orchestrator."""
-        # If your BaseAgent exposes an orchestrator, use it; otherwise adjust this line.
+        # BaseAgent should expose self.orchestrator; if not, swap to your project's call site.
         return self.orchestrator.call_model_sync(model, messages)
 
     def generate_project_structure(self, request: str) -> str:

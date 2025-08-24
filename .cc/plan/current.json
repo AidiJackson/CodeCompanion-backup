@@ -6,7 +6,8 @@
     "in": [
       "Implement hamburger menu on mobile",
       "Adopt Tailwind for dashboard styling",
-      "Migrate DB to PostgreSQL (dev+staging only) with rollback script"
+      "Migrate DB to PostgreSQL (dev+staging only) with rollback script",
+      "Auto-scan bootstrap (Analyzer+EnvDoctor on first use)"
     ],
     "out": [
       "Production DB changes",
@@ -16,13 +17,21 @@
   },
   "acceptance_criteria": [
     "All existing routes remain reachable",
+    "CI passes",
+    "DB migrations reversible with a single command",
+    "No impact on existing routes/CLI when scan fails (fails safe)",
+    "No network access; excludes secrets and large/vendor dirs",
     "No new failing tests",
-    "DB migrations reversible with a single command"
+    "Non-destructive local scan writes .cc/plan/scan.json and augments .cc/plan/current.json"
   ],
   "owners": {
     "pm": "ProjectManager",
     "platform": "DevOps",
     "frontend": "UIArchitect",
     "backend": "APIServices"
-  }
+  },
+  "detected": {},
+  "approvals": [
+    "PM approved scope add 'Auto-scan bootstrap (Analyzer+EnvDoctor on first use)' at 2025-08-24 18:44:24"
+  ]
 }

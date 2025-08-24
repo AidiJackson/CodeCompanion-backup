@@ -30,7 +30,41 @@
     "frontend": "UIArchitect",
     "backend": "APIServices"
   },
-  "detected": {},
+  "detected": {
+    "stack": {
+      "python": true,
+      "requirements_txt": true,
+      "fastapi": true,
+      "flask": false,
+      "streamlit": true,
+      "node": true,
+      "templates": true,
+      "static": true,
+      "tailwind": false,
+      "sqlite": true,
+      "hints": [
+        "fastapi",
+        "streamlit",
+        "node",
+        "templates",
+        "static",
+        "sqlite",
+        "python"
+      ]
+    },
+    "entrypoints": [
+      "app.py",
+      ".pythonlibs/lib/python3.11/site-packages/streamlit/hello/streamlit_app.py",
+      ".pythonlibs/lib/python3.11/site-packages/httpx/_main.py",
+      ".pythonlibs/lib/python3.11/site-packages/pydantic/main.py",
+      ".pythonlibs/lib/python3.11/site-packages/pydantic/v1/main.py",
+      ".pythonlibs/lib/python3.11/site-packages/tqdm/_main.py",
+      ".pythonlibs/lib/python3.11/site-packages/openai/cli/_api/_main.py",
+      ".pythonlibs/lib/python3.11/site-packages/openai/cli/_tools/_main.py"
+    ],
+    "has_templates": true,
+    "has_static": true
+  },
   "approvals": [
     "PM approved scope add 'Auto-scan bootstrap (Analyzer+EnvDoctor on first use)' at 2025-08-24 18:44:24"
   ]

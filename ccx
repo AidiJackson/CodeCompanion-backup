@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 1) Decide whether a scan is needed
+REPO_LAST_COMMIT="$(git log -1 --format=%ct 2>/dev/null || echo 0)"
+SCAN_FILE=".cc/plan/scan.json"
+SCAN_MTIME=0
+if [[ -f "$SCAN_FILE" ]]; then
+  SCAN_MTIME="$(python3 -c 'import os,sys; print(int(os.stat(sys.argv[1]).st_mtime))' "$SCAN_FILE" 2>/dev/null || echo 0)"
+fi
+
+# 2) Run the scan if repo is newer than scan, or scan missing
+if [[ ! -f "$SCAN_FILE" || "$REPO_LAST_COMMIT" -gt "$SCAN_MTIME" ]]; then
+  echo "🔍 No recent scan found — running bootstrap scan..."
+  python3 .cc/scripts/auto_scan.py || true
+fi
+
+# 3) Forward the original command to ./cc
+exec ./cc "$@"

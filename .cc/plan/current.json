@@ -1,0 +1,28 @@
+{
+  "project": "Rebuttal",
+  "version": "1.0",
+  "milestone": "M1-Navigation+UI-polish",
+  "scope": {
+    "in": [
+      "Implement hamburger menu on mobile",
+      "Adopt Tailwind for dashboard styling",
+      "Migrate DB to PostgreSQL (dev+staging only) with rollback script"
+    ],
+    "out": [
+      "Production DB changes",
+      "Auth provider changes",
+      "Public API removals/renames without deprecation"
+    ]
+  },
+  "acceptance_criteria": [
+    "All existing routes remain reachable",
+    "No new failing tests",
+    "DB migrations reversible with a single command"
+  ],
+  "owners": {
+    "pm": "ProjectManager",
+    "platform": "DevOps",
+    "frontend": "UIArchitect",
+    "backend": "APIServices"
+  }
+}

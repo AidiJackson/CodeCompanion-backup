@@ -1,8 +1,7 @@
 from typing import Dict, List, Any
 import json
 import re
-from .base_agent import BaseAgent
-from core.model_orchestrator import AgentType
+from .base_agent import BaseAgent, AgentType
 
 
 class DebuggerAgent(BaseAgent):
@@ -444,6 +443,31 @@ def validate_input(user_input):
                 code = code.replace(pattern, f"await {pattern}")
         return code
 
+    def _validate_input(self, agent_input) -> list:
+        """Validate input for debugger specific requirements"""
+        errors = []
+
+        # Debugger can handle most input types, minimal validation
+        if not agent_input:
+            errors.append("Input cannot be empty")
+
+        return errors
+
+    async def _process_request(self, agent_input):
+        """Simple stub implementation for backwards compatibility"""
+        from agents.base_agent import ProcessingResult
+
+        # Convert old-style process_request to new interface
+        try:
+            result = self.process_request(str(agent_input), {})
+            return ProcessingResult(
+                success=True, output=result, artifacts=[], metadata={}
+            )
+        except Exception as e:
+            return ProcessingResult(
+                success=False, output=str(e), artifacts=[], metadata={}
+            )
+
     def generate_debugging_utilities(self) -> Dict[str, str]:
         """Generate debugging utility files"""
         files = {}
@@ -723,11 +747,35 @@ def test_debug_utilities():
     except (ValueError, TypeError) as e:
         print(f"Input validation failed: {e}")
     
-    # Test code analysis
-    test_code = '''
-
-
+    # Example usage
+    if __name__ == "__main__":
+        # Test the debugging utilities
+        debug_monitor = DebugMonitor()
+        analyzer = CodeAnalyzer()
+        
+        # Test code analysis
+        test_code = \"\"\"
 def unsafe_function(user_input):
     eval(user_input)  # Security issue
     for i in range(len(items)):  # items not defined
         result += items[i]  # result not defined
+    return result
+\"\"\"
+
+        # Analyze the test code
+        security_issues = analyzer.find_security_issues(test_code)
+        performance_issues = analyzer.find_performance_issues(test_code)
+        
+        print("Security Issues Found:")
+        for issue in security_issues:
+            print(f"- {issue['type']}: {issue['message']} (Line {issue['line']})")
+        
+        print("Performance Issues Found:")
+        for issue in performance_issues:
+            print(f"- {issue['type']}: {issue['message']} (Line {issue['line']})")
+        
+        # Save debug report
+        debug_monitor.save_debug_report("test_debug_report.json")
+'''
+
+        return files

@@ -5,6 +5,7 @@ This validates that the new bus system works correctly with both Redis and Mock 
 """
 
 import asyncio
+import pytest
 import logging
 import sys
 from pathlib import Path
@@ -20,6 +21,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+@pytest.mark.asyncio
 async def test_mock_bus():
     """Test MockBus functionality"""
     logger.info("🧪 Testing MockBus...")
@@ -64,6 +66,7 @@ async def test_mock_bus():
         return False
 
 
+@pytest.mark.asyncio
 async def test_redis_bus():
     """Test RedisBus functionality (if Redis is available)"""
     from settings import settings
@@ -121,6 +124,7 @@ async def test_redis_bus():
         return False
 
 
+@pytest.mark.asyncio
 async def test_bus_factory():
     """Test the bus singleton"""
     logger.info("🧪 Testing bus singleton...")
@@ -144,6 +148,7 @@ async def test_bus_factory():
         return False
 
 
+@pytest.mark.asyncio
 async def test_orchestrator_integration():
     """Test integration with the new orchestrator"""
     logger.info("🧪 Testing orchestrator integration...")

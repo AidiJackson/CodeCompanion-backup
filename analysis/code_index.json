@@ -2,7 +2,7 @@
   "project_name": "CodeCompanion",
   "version": "0.1.0",
   "description": "Multi-Agent AI System with Event-Sourced Orchestration",
-  "analysis_timestamp": "2025-08-13",
+  "analysis_timestamp": "2025-08-25",
   "entry_points": {
     "primary": [
       {
@@ -257,6 +257,140 @@
     },
     "monitoring/quality_dashboard.py": {
       "purpose": "Quality monitoring dashboard"
+    }
+  },
+  "type_errors": {
+    "total_count": 375,
+    "severity_breakdown": {
+      "critical": 156,
+      "high": 134,
+      "medium": 85
+    },
+    "categories": {
+      "agent_architecture_mismatch": {
+        "description": "BaseAgent interface inconsistencies between new and old implementations",
+        "affected_files": [
+          "agents/code_generator.py",
+          "agents/claude_agent.py",
+          "agents/debugger.py",
+          "agents/ui_designer.py",
+          "core/agents/project_manager_agent.py"
+        ],
+        "error_count": 89,
+        "main_issues": [
+          "Incompatible process_request method signatures",
+          "Missing required constructor parameters (agent_id, capabilities)",
+          "Return type mismatches (Dict vs AgentOutput)",
+          "Missing abstract method implementations"
+        ]
+      },
+      "type_annotations": {
+        "description": "Missing or incorrect type annotations causing type checking failures",
+        "error_count": 127,
+        "common_patterns": [
+          "None assignments to non-optional parameters",
+          "Missing return type annotations",
+          "Incorrect generic type usage",
+          "Optional member access without None checks"
+        ]
+      },
+      "import_errors": {
+        "description": "Import-related type errors and undefined symbols",
+        "error_count": 67,
+        "issues": [
+          "Star imports causing undefined symbols (F405)",
+          "Undefined local variables from star imports",
+          "Missing import statements",
+          "Circular import dependencies"
+        ]
+      },
+      "pydantic_deprecation": {
+        "description": "Pydantic V1 deprecated features causing type warnings",
+        "error_count": 42,
+        "affected_schemas": [
+          "schemas/ledgers.py",
+          "schemas/artifacts.py"
+        ],
+        "required_migration": "@validator to @field_validator"
+      },
+      "coroutine_handling": {
+        "description": "Async/await and coroutine type mismatches",
+        "error_count": 50,
+        "main_issue": "CoroutineType not assignable to expected return types"
+      }
+    }
+  },
+  "linting_errors": {
+    "total_count": 96,
+    "breakdown": {
+      "E402": {
+        "count": 43,
+        "description": "Module import not at top of file",
+        "fix": "Move imports to file top"
+      },
+      "F405": {
+        "count": 29,
+        "description": "Undefined local with import star usage",
+        "fix": "Replace star imports with explicit imports"
+      },
+      "E722": {
+        "count": 12,
+        "description": "Bare except clauses",
+        "fix": "Specify exception types"
+      },
+      "F403": {
+        "count": 5,
+        "description": "Undefined local with import star",
+        "fix": "Use explicit imports"
+      },
+      "F821": {
+        "count": 3,
+        "description": "Undefined name",
+        "fix": "Define missing variables or imports"
+      },
+      "F401": {
+        "count": 2,
+        "description": "Unused import",
+        "fix": "Remove unused imports"
+      },
+      "F841": {
+        "count": 2,
+        "description": "Unused variable",
+        "fix": "Remove or use variables"
+      }
+    }
+  },
+  "test_coverage": {
+    "overall_percentage": 11,
+    "total_statements": 13693,
+    "missed_statements": 12203,
+    "critical_gaps": {
+      "zero_coverage_modules": [
+        "agents/code_generator.py (81 statements)",
+        "agents/debugger.py (191 statements)",
+        "agents/live_agent_workers.py (344 statements)",
+        "agents/project_manager.py (66 statements)",
+        "agents/ui_designer.py (79 statements)",
+        "api.py (40 statements)",
+        "app.py (1925 statements)",
+        "cc_cli/main.py (348 statements)",
+        "codecompanion/* (252 statements total)",
+        "core/ai_clients.py (131 statements, 28% coverage)",
+        "core/orchestrator.py (214 statements, 37% coverage)"
+      ],
+      "low_coverage_critical": [
+        "agents/claude_agent.py (33% coverage)",
+        "core/model_orchestrator.py (39% coverage)",
+        "core/router.py (30% coverage)"
+      ]
+    },
+    "test_count": 53,
+    "test_distribution": {
+      "schemas": "Good coverage (85-96%)",
+      "core_bus": "Good coverage (68-99%)",
+      "agents": "Critical gap (0-59%)",
+      "api_endpoints": "Minimal coverage (40%)",
+      "main_application": "No coverage (0%)"
     }
   },
   "asyncio_sleep_stubs": [

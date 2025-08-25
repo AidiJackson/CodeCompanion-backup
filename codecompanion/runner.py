@@ -14,18 +14,20 @@ AGENT_WORKFLOW = [
     {"name": "PRPreparer", "provider": "claude"},
 ]
 
+
 def run_cmd(cmd):
     return subprocess.run(cmd, shell=True, capture_output=True, text=True)
+
 
 def run_single_agent(name, provider=None):
     agent_config = next((a for a in AGENT_WORKFLOW if a["name"] == name), None)
     if not agent_config:
         print(f"Unknown agent: {name}")
         return 2
-    
+
     selected_provider = provider or agent_config["provider"]
     print(f"[agent] {name} (provider: {selected_provider or 'none'})")
-    
+
     # Execute agent
     if name == "Installer":
         return installer_agent()
@@ -40,6 +42,7 @@ def run_single_agent(name, provider=None):
     else:
         return generic_agent(name, selected_provider)
 
+
 def run_pipeline(provider=None):
     for agent_config in AGENT_WORKFLOW:
         name = agent_config["name"]
@@ -51,11 +54,13 @@ def run_pipeline(provider=None):
     print("[ok] Pipeline complete")
     return 0
 
+
 def installer_agent():
     print("[installer] Setting up environment...")
     r = run_cmd("python -m pip install --upgrade pip")
     print(f"[installer] pip upgrade: {r.returncode}")
     return 0
+
 
 def env_doctor_agent(provider):
     print(f"[env-doctor] Checking Python environment (using {provider})...")
@@ -63,20 +68,24 @@ def env_doctor_agent(provider):
     print(f"[env-doctor] {r.stdout.strip()}")
     return 0
 
+
 def analyzer_agent(provider):
     print(f"[analyzer] Analyzing codebase (using {provider})...")
     r = run_cmd("find . -name '*.py' | wc -l")
     print(f"[analyzer] Found {r.stdout.strip()} Python files")
-    
+
     if provider:
         try:
-            response = complete("Analyze this codebase briefly", 
-                              [{"role": "user", "content": "What should I focus on?"}], 
-                              provider=provider)
+            response = complete(
+                "Analyze this codebase briefly",
+                [{"role": "user", "content": "What should I focus on?"}],
+                provider=provider,
+            )
             print(f"[analyzer] AI insight: {response.get('content', '')[:100]}...")
         except Exception as e:
             print(f"[analyzer] AI analysis skipped: {e}")
     return 0
+
 
 def test_runner_agent():
     print("[test-runner] Running tests...")
@@ -85,19 +94,22 @@ def test_runner_agent():
     return 0
 
 
-
 def fixer_agent():
     print("[fixer] Looking for self-update script at ./.cc/agents/fixer.sh …")
     if os.path.exists(".cc/agents/fixer.sh"):
         r = run_cmd("bash .cc/agents/fixer.sh")
-        if r.stdout: print(r.stdout.strip())
-        if r.stderr: print(r.stderr.strip())
+        if r.stdout:
+            print(r.stdout.strip())
+        if r.stderr:
+            print(r.stderr.strip())
         if r.returncode != 0:
             print("[fixer] Self-update script returned non-zero exit code")
         return r.returncode
     else:
         print("[fixer] No self-update script found. Nothing to do.")
         return 0
+
+
 def generic_agent(name, provider):
     print(f"[{name.lower()}] Agent executed successfully")
     return 0

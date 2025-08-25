@@ -22,6 +22,7 @@ from core.event_streaming import StreamEvent, EventType, EventStreamType, Stream
 from schemas.artifacts import ArtifactType
 from schemas.routing import ModelType, TaskType
 from agents.base_agent import AgentOutput, ProcessingResult
+from bus import BaseBus
 
 logger = logging.getLogger(__name__)
 
@@ -285,7 +286,7 @@ class LiveAgentWorker(StreamConsumer):
 class ClaudeWorker(LiveAgentWorker):
     """Claude agent worker for strategic planning, architecture, and debugging"""
 
-    def __init__(self, event_bus: EventBus):
+    def __init__(self, event_bus: BaseBus):
         super().__init__(event_bus, "claude_agent", ModelType.CLAUDE_SONNET)
 
         # Initialize Claude client
@@ -541,7 +542,7 @@ Please provide a comprehensive solution with clear explanations and practical im
 class GPT4Worker(LiveAgentWorker):
     """GPT-4 agent worker for code generation and creative solutions"""
 
-    def __init__(self, event_bus: EventBus):
+    def __init__(self, event_bus: BaseBus):
         super().__init__(event_bus, "gpt4_agent", ModelType.GPT4O)
 
         # Initialize OpenAI client
@@ -716,7 +717,7 @@ Please provide the complete implementation with explanations.
 class GeminiWorker(LiveAgentWorker):
     """Gemini agent worker for testing, validation, and quality assurance"""
 
-    def __init__(self, event_bus: EventBus):
+    def __init__(self, event_bus: BaseBus):
         super().__init__(event_bus, "gemini_agent", ModelType.GEMINI_FLASH)
 
         # Initialize Gemini client
@@ -869,7 +870,7 @@ Format as a detailed test plan with executable test cases.
 class LiveAgentOrchestrator:
     """Orchestrator that manages live AI agent workers"""
 
-    def __init__(self, event_bus: EventBus):
+    def __init__(self, event_bus: BaseBus):
         self.event_bus = event_bus
         self.workers: Dict[str, LiveAgentWorker] = {}
         self.task_assignments = {}

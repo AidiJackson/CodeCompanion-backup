@@ -4,6 +4,7 @@ Test script for strict configuration and Redis Streams bus
 
 import asyncio
 import sys
+import pytest
 
 
 def test_strict_config():
@@ -32,13 +33,14 @@ def test_strict_config():
         # Test API
         print("✅ FastAPI health endpoint created")
 
-        return True
+        assert True
 
     except Exception as e:
         print(f"❌ Configuration test failed: {e}")
-        return False
+        assert False, f"Configuration test failed: {e}"
 
 
+@pytest.mark.asyncio
 async def test_bus_functionality():
     """Test bus publish/subscribe functionality"""
     print("\n🔌 Testing Bus Functionality")

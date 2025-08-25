@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 from core.event_streaming import LiveCollaborationEngine, EventType
 from core.progress_tracker import LiveProgressTracker
 from core.parallel_execution import ParallelExecutionEngine
+from core.settings import (
+    demo_sleep,
+)  # NOTE(cc): configurable demo delay - use CC_DEMO_DELAY=0 for fast demos
 
 
 async def demonstrate_live_collaboration():
@@ -60,7 +63,7 @@ async def demonstrate_live_collaboration():
         },
     )
 
-    await asyncio.sleep(2)
+    await asyncio.sleep(demo_sleep(2))
 
     # Agent 1: Creates requirements artifact
     await collaboration_engine.publish_event(
@@ -75,7 +78,7 @@ async def demonstrate_live_collaboration():
         },
     )
 
-    await asyncio.sleep(1)
+    await asyncio.sleep(demo_sleep(1))
 
     # Agent 2: Code Generator starts (parallel)
     await collaboration_engine.publish_event(
@@ -103,7 +106,7 @@ async def demonstrate_live_collaboration():
         },
     )
 
-    await asyncio.sleep(3)
+    await asyncio.sleep(demo_sleep(3))
 
     # More artifacts created
     await collaboration_engine.publish_event(
@@ -130,7 +133,7 @@ async def demonstrate_live_collaboration():
         },
     )
 
-    await asyncio.sleep(2)
+    await asyncio.sleep(demo_sleep(2))
 
     # Agent handoff - Test Writer starts
     await collaboration_engine.publish_event(
@@ -145,7 +148,7 @@ async def demonstrate_live_collaboration():
         },
     )
 
-    await asyncio.sleep(2)
+    await asyncio.sleep(demo_sleep(2))
 
     # Complete some agents
     await collaboration_engine.publish_event(
@@ -159,7 +162,7 @@ async def demonstrate_live_collaboration():
         },
     )
 
-    await asyncio.sleep(1)
+    await asyncio.sleep(demo_sleep(1))
 
     # Show live collaboration status
     print("\n📊 Live Collaboration Status:")
@@ -203,7 +206,7 @@ async def demonstrate_live_collaboration():
 
     # Monitor parallel execution for a few seconds
     for i in range(5):
-        await asyncio.sleep(2)
+        await asyncio.sleep(demo_sleep(2))
         status = parallel_engine.get_execution_status(execution_id)
         if status:
             print(
@@ -279,7 +282,7 @@ async def demonstrate_progress_tracking():
                 },
             )
 
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(demo_sleep(0.5))
 
     # Get progress summary
     progress_summary = progress_tracker.get_live_progress_summary()
@@ -353,7 +356,7 @@ async def demonstrate_event_streaming():
     for event_data in events_to_publish:
         event_data["correlation_id"] = session_id
         await collaboration_engine.publish_event("tasks", event_data)
-        await asyncio.sleep(0.5)
+        await asyncio.sleep(demo_sleep(0.5))
 
     print("✅ Event streaming demonstration complete")
 

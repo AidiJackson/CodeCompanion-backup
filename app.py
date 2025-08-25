@@ -31,37 +31,19 @@ if EMBED_API:
 API_BASE = "http://0.0.0.0:5050"
 
 
-# health ping in sidebar
-async def _ping():
-    try:
-        async with httpx.AsyncClient(timeout=2.0) as c:
-            r = await c.get(f"{API_BASE}/health")
-            return r.status_code == 200
-    except Exception:
-        return False
+# Import health monitoring module
+from health import render_sidebar_health_status, _ping, _keys
 
+# Render health status in sidebar
+render_sidebar_health_status()
 
-async def _keys():
-    try:
-        async with httpx.AsyncClient(timeout=2.0) as c:
-            r = await c.get(f"{API_BASE}/keys")
-            return r.json()
-    except Exception:
-        return {}
-
-
-# Check API health and keys
+# Legacy compatibility - keep for existing code that might reference these
 try:
     api_ok = asyncio.run(_ping())
     keys_data = asyncio.run(_keys())
 except Exception:
     api_ok = False
     keys_data = {}
-
-st.sidebar.markdown(f"**API (5050)**: {'✅' if api_ok else '❌'}")
-st.sidebar.caption(
-    f"Keys → Claude: {'✅' if keys_data.get('claude') else '❌'} | GPT-4: {'✅' if keys_data.get('gpt4') else '❌'} | Gemini: {'✅' if keys_data.get('gemini') else '❌'}"
-)
 
 # Import and run strict config startup logging
 from startup_logs_strict import log_startup_configuration

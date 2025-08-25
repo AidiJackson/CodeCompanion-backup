@@ -1,7 +1,7 @@
 {
-  "scanned_at": 1756067222,
-  "repo_last_commit": 1756062118,
-  "file_count": 18033,
+  "scanned_at": 1756142851,
+  "repo_last_commit": 1756111598,
+  "file_count": 18047,
   "files": [
     {
       "path": "uv.lock",
@@ -40,12 +40,6 @@
       "sha256_256k": "0f12e084b96e362811c55a86516fd658fb8fb36e585d9b64e69f4bda1ad3d0c1"
     },
     {
-      "path": "demo_intelligent_router.py",
-      "size": 11945,
-      "mtime": 1755109339,
-      "sha256_256k": "d34dd160819daa9c10aca21dfde2fa8de481db7044c60dcea79d4230f3b45dff"
-    },
-    {
       "path": "integration_typed_artifacts.py",
       "size": 20338,
       "mtime": 1755109339,
@@ -56,12 +50,6 @@
       "size": 15075,
       "mtime": 1755109339,
       "sha256_256k": "ca1f136412dcf8addfd5dd0bae6f0f4faf4d81ddc2ca279ebed71ee1bcc0b808"
-    },
-    {
-      "path": "demo_live_collaboration.py",
-      "size": 13560,
-      "mtime": 1755109339,
-      "sha256_256k": "2f8c21406be3a64fb936dadcd82ff662d5cb72b6bb59aba5df70537855a00c36"
     },
     {
       "path": "performance_tracking.db",
@@ -146,18 +134,6 @@
       "size": 1284,
       "mtime": 1755109339,
       "sha256_256k": "94ac9d8063193985a3b1d64ac3f51abf457ab73be51959aba24ca337e6bbc77d"
-    },
-    {
-      "path": "test_strict_bus.py",
-      "size": 2615,
-      "mtime": 1755109339,
-      "sha256_256k": "98449c9d35a8f79ffdcdc1ca53109b478e060527613f14d50113d8d1cf5b13c6"
-    },
-    {
-      "path": "test_production_bus.py",
-      "size": 6576,
-      "mtime": 1755109339,
-      "sha256_256k": "dcdff896d05e6fb2fb3bb535b814601c72fd2b23ccbe5cfe3ae5bd0016376723"
     },
     {
       "path": "demo_live_agents.py",
@@ -310,12 +286,6 @@
       "sha256_256k": "d951806cdc27dea46f320c6bee5007e2dc00158c1f51f17b957e4ec73d684417"
     },
     {
-      "path": "Makefile",
-      "size": 2161,
-      "mtime": 1755036517,
-      "sha256_256k": "9577345ff82bf75d8b36a33db8805d406721d29d424d1b738eb598d9b0cfec94"
-    },
-    {
       "path": "requirements.txt",
       "size": 58,
       "mtime": 1755036553,
@@ -335,9 +305,9 @@
     },
     {
       "path": "install-codecompanion.py",
-      "size": 3444,
-      "mtime": 1755116903,
-      "sha256_256k": "67627e10701ebd77f6578286a9063d21bb985a3611239c436a28151124c1d446"
+      "size": 3395,
+      "mtime": 1756137551,
+      "sha256_256k": "4f146cfe874417b2267f17fe25a0809f34a14bf340ed2ee7d4e4f36787e96d1f"
     },
     {
       "path": "INSTALL.md",
@@ -358,22 +328,10 @@
       "sha256_256k": "d71d0bb7dba47199fdabf16db40bca4b490241550dca43aec9fcb8e054226860"
     },
     {
-      "path": "app.py",
-      "size": 170392,
-      "mtime": 1755109339,
-      "sha256_256k": "11b9ac771e4667a08f0150cbf3a005a89ea211dfdd2f15c4c9f0b3d35c8e7a85"
-    },
-    {
       "path": "bus.py",
       "size": 4176,
       "mtime": 1755109339,
       "sha256_256k": "8109b42cc44a59a5f6c5cf4791335aa10909e920dfd3250e117e8c91f9b6768c"
-    },
-    {
-      "path": "artifacts.commands",
-      "size": 2928,
-      "mtime": 1755109028,
-      "sha256_256k": "509f867da0780c9adddb850a655c97e59ed42a81e147dcbc922ee17c4f2d9692"
     },
     {
       "path": "handoff.deps",
@@ -394,16 +352,10 @@
       "sha256_256k": "224efc8d769e5879e42b14afbfe9e8df2c5fd3d9add757b826767f2e5e280a51"
     },
     {
-      "path": ".coverage",
-      "size": 69632,
-      "mtime": 1755109472,
-      "sha256_256k": "019eba5156b9aabccbe3a4e353678f755ef50b11f4588d70ce356fe2cc656c0d"
-    },
-    {
       "path": "coverage.xml",
-      "size": 491702,
-      "mtime": 1755109467,
-      "sha256_256k": "d17453e1bf6fb4bcb1f54505fa6274799e7182c302834f774dc2f4eeaa05f747"
+      "size": 518395,
+      "mtime": 1756142470,
+      "sha256_256k": "90a01576bc4044dfee464c87ffa624480d1d7d551cd71ba8a21e3f9cfb557601"
     },
     {
       "path": "TROUBLESHOOTING.md",
@@ -448,12 +400,6 @@
       "sha256_256k": "f9316f91339f600517b2f6a699e45000fd3e51841910390af5c44e9d10109fbf"
     },
     {
-      "path": ".replit",
-      "size": 789,
-      "mtime": 1755119947,
-      "sha256_256k": "e79293ff75afa04572d4b17ab06f8f6364a99770e0be953405dfbc81b2970070"
-    },
-    {
       "path": "patch_fixer_agent.sh",
       "size": 7221,
       "mtime": 1755123001,
@@ -488,6 +434,84 @@
       "size": 651,
       "mtime": 1756067196,
       "sha256_256k": "e703d8db046e36c7fb7df8a83114224758385aeee95a79110ce359a7d8435ece"
+    },
+    {
+      "path": "codecompanion-minimal.tgz",
+      "size": 5642,
+      "mtime": 1756109175,
+      "sha256_256k": "5866d021691be54820753199979802bc3833a821c02d2996b5bc82e25e9be4e5"
+    },
+    {
+      "path": "demo_live_collaboration.py",
+      "size": 13788,
+      "mtime": 1756116540,
+      "sha256_256k": "0e2ff10a1c9c499f7d18c8961578b8e4af0d8b218366a10f2cdea91f61d2da49"
+    },
+    {
+      "path": "demo_intelligent_router.py",
+      "size": 12077,
+      "mtime": 1756116540,
+      "sha256_256k": "018a48a66af0b7251adb840a945ce8e85df5d05bd3248befa67e3805b56ebb10"
+    },
+    {
+      "path": "app.py",
+      "size": 169885,
+      "mtime": 1756112095,
+      "sha256_256k": "b623252187ce48b6b4672573c068b95f26c294f22236c5df875843c94953aa91"
+    },
+    {
+      "path": "handoff.env_report",
+      "size": 335,
+      "mtime": 1756116444,
+      "sha256_256k": "09b9e65dff433d90783753348fe2fed7ad0de995939e95c01d5c8249c5347cf8"
+    },
+    {
+      "path": "Makefile",
+      "size": 2726,
+      "mtime": 1756116745,
+      "sha256_256k": "a57aaefe80652db6304d331e0bd21950073a8aba4fa1161c1abeb7f4ac69d0c5"
+    },
+    {
+      "path": ".replit",
+      "size": 789,
+      "mtime": 1756136845,
+      "sha256_256k": "e79293ff75afa04572d4b17ab06f8f6364a99770e0be953405dfbc81b2970070"
+    },
+    {
+      "path": "pytest.ini",
+      "size": 164,
+      "mtime": 1756137912,
+      "sha256_256k": "1abfac8b2e7501333877a77a56e091e9218388d8a46de127534186600303dc79"
+    },
+    {
+      "path": "test_production_bus.py",
+      "size": 6674,
+      "mtime": 1756137944,
+      "sha256_256k": "ff32770ab3b54757574dcb284c89e3fc65ef3525653d258eb664c768ca2204fc"
+    },
+    {
+      "path": "test_strict_bus.py",
+      "size": 2685,
+      "mtime": 1756137964,
+      "sha256_256k": "36db9ab63efc6323cc869de07f93fb20416c661857c63918edfbbce26922d2de"
+    },
+    {
+      "path": ".coverage",
+      "size": 69632,
+      "mtime": 1756142465,
+      "sha256_256k": "f539471fa5ce46a1debe26f41f3345d91fd0a30c8a1975eb6e2a38eade449c8d"
+    },
+    {
+      "path": "handoff.test_report",
+      "size": 2011,
+      "mtime": 1756142491,
+      "sha256_256k": "5ff55710f4076042c33552418a0e0a3a544a4ace98f555c59458c25519c9d54e"
+    },
+    {
+      "path": "artifacts.commands",
+      "size": 2006,
+      "mtime": 1756142506,
+      "sha256_256k": "3c436bbc06ee42e8725d98d361c44c7e79064278d19539d5e6223cc332ca5782"
     },
     {
       "path": ".local/state/replit/agent/rapid_build_started",
@@ -23978,30 +24002,6 @@
       "size": 86,
       "mtime": 1754780388,
       "sha256_256k": "323d88e01b6a055354655b39a354f9f19ef049a5a37e15f49c297e6b450b8e00"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_core/_add_newdocs.py",
-      "size": 208893,
-      "mtime": 1754780388,
-      "sha256_256k": "c922ae3ffe2c54f34b1e9d688e04cc8524568b7775f02701147147903f177fe5"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_core/_add_newdocs.pyi",
-      "size": 168,
-      "mtime": 1754780388,
-      "sha256_256k": "afffddffe18791f8f3b99d2aca30f3b6c2a075cd5e23278df9c06861580c06ea"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_core/_add_newdocs_scalars.py",
-      "size": 12600,
-      "mtime": 1754780388,
-      "sha256_256k": "67959c2005f2d95b3c9162c2ce0cafc56547d02025f8eeb86052b7b6d6d4ef27"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_core/_add_newdocs_scalars.pyi",
-      "size": 573,
-      "mtime": 1754780388,
-      "sha256_256k": "667224d1380bd2ccebbfa48f087fb8745e3af50ffdd94bd5e7f7a4e3b3a3ec73"
     }
   ],
   "stack": {

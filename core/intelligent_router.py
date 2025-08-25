@@ -493,7 +493,9 @@ class IntelligentTaskRouter:
                 "success_rate": performance.success_rate,
                 "average_quality": performance.average_quality,
                 "current_load": performance.current_load,
-                "specializations": dict(performance.specialization_scores) if performance.specialization_scores is not None else {},
+                "specializations": dict(performance.specialization_scores)
+                if performance.specialization_scores is not None
+                else {},
             }
 
         return {

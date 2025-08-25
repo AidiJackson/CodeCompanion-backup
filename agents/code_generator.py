@@ -1,7 +1,6 @@
 from typing import Dict, Any
 import json
-from .base_agent import BaseAgent
-from core.model_orchestrator import AgentType
+from .base_agent import BaseAgent, AgentType
 
 
 class CodeGeneratorAgent(BaseAgent):
@@ -29,10 +28,59 @@ class CodeGeneratorAgent(BaseAgent):
             },
         }
 
-    def process_request(
+    def process_request(self, request, context: Dict[str, Any] = None):
+        """Process code generation requests - handles both AgentInput and legacy string interface"""
+        from agents.base_agent import AgentInput, AgentOutput
+
+        # Handle new AgentInput interface
+        if isinstance(request, AgentInput):
+            return self._process_agent_input_async(request, context)
+
+        # Handle legacy string interface
+        return self._process_request_legacy(request, context)
+
+    async def _process_agent_input_async(
+        self, agent_input, context: Dict[str, Any] = None
+    ):
+        """Async processing for AgentInput - returns AgentOutput directly"""
+        from agents.base_agent import AgentOutput
+
+        try:
+            # Extract objective from AgentInput
+            request_str = agent_input.objective
+            context = context or {}
+
+            # Process with legacy logic
+            legacy_result = self._process_request_legacy(request_str, context)
+
+            # Return AgentOutput directly (base class expects this)
+            return AgentOutput(
+                request_id=agent_input.request_id,
+                processing_duration=1.0,
+                agent_id=self.agent_id,
+                model_used=self.capabilities.model_type,
+                artifact=legacy_result,
+                confidence=0.8,
+                quality_score=0.8,
+                completeness_score=0.9,
+            )
+
+        except Exception as e:
+            return AgentOutput(
+                request_id=agent_input.request_id,
+                processing_duration=0.1,
+                agent_id=self.agent_id,
+                model_used=self.capabilities.model_type,
+                artifact={"error": str(e)},
+                confidence=0.0,
+                quality_score=0.0,
+                completeness_score=0.0,
+            )
+
+    def _process_request_legacy(
         self, request: str, context: Dict[str, Any] = None
     ) -> Dict[str, Any]:
-        """Process code generation requests"""
+        """Legacy processing logic"""
         context = context or {}
         messages = [
             {"role": "system", "content": self.get_system_prompt()},
@@ -68,6 +116,8 @@ class CodeGeneratorAgent(BaseAgent):
             "agent": self.name,
             "files": generated_files,
         }
+
+    # _process_request method removed - using direct process_request method override instead
 
     def process_handoff(
         self, handoff_content: str, context: Dict[str, Any] = None
@@ -953,3 +1003,16 @@ if __name__ == "__main__":
         - debugger: If issues are detected in the code
         """
         )
+
+    def _validate_input(self, agent_input) -> list:
+        """Validate input for code generator specific requirements"""
+        errors = []
+
+        # Code generator can handle most input types, minimal validation
+        if not agent_input:
+            errors.append("Input cannot be empty")
+
+        return errors
+
+
+# No longer needed - using unified process_request method instead

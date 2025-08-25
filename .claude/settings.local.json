@@ -40,7 +40,22 @@
       "Bash(timeout:*)",
       "Bash(ruff:*)",
       "Bash(export CODECOMPANION_TOKEN=test123)",
-      "Bash(sqlite3:*)"
+      "Bash(sqlite3:*)",
+      "Bash(CC_FEATURE_SAFE_CLEAN=true python scripts/safe_cleanup.py)",
+      "Bash(pip --version)",
+      "Bash(pip check)",
+      "Bash(CC_DEMO_DELAY=1.5 python -c \"from core.settings import demo_sleep; print(''✅ demo_sleep with CC_DEMO_DELAY=1.5''); print(''Demo delay for 2.0s:'', demo_sleep(2.0))\")",
+      "Bash(CC_FEATURE_SAFE_CLEAN=true CC_DEMO_DELAY=2.5 CC_MONITORING_POLL=30 python -c \"\nfrom core.settings import settings, demo_sleep\n\nprint(''Testing configuration with environment variables:'')\nprint(f''CC_DEMO_DELAY=2.5 → DEMO_DELAY_SECONDS: {settings.DEMO_DELAY_SECONDS}'')\nprint(f''CC_FEATURE_SAFE_CLEAN=true → FEATURE_SAFE_CLEAN: {settings.FEATURE_SAFE_CLEAN}'')\nprint(f''CC_MONITORING_POLL=30 → MONITORING_POLL_SECONDS: {settings.MONITORING_POLL_SECONDS}'')\nprint(f''demo_sleep(3.0) with CC_DEMO_DELAY=2.5: {demo_sleep(3.0)}'')\n\")",
+      "Bash(CC_FEATURE_SAFE_CLEAN=true python scripts/safe_cleanup.py --format=json)",
+      "Bash(for file in agents/ui_designer.py agents/test_writer.py agents/debugger.py)",
+      "Bash(do)",
+      "Bash(if ! grep -q \"_validate_input\" \"$file\")",
+      "Bash(then)",
+      "Bash(echo:*)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Read(//^class DebuggerAgent/,/**)",
+      "Read(//^class DebuggerAgent/**)"
     ],
     "deny": []
   }

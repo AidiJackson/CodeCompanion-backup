@@ -15,6 +15,9 @@ from core.model_router import IntelligentRouter
 from schemas.outcomes import TaskOutcome
 from core.cost_governor import ProjectComplexity
 from schemas.routing import ModelType, TaskType, TaskComplexity
+from core.settings import (
+    demo_sleep,
+)  # NOTE(cc): configurable demo delay - use CC_DEMO_DELAY=0 for fast demos
 
 
 def create_sample_task(
@@ -186,7 +189,7 @@ async def demo_intelligent_routing():
             router.update_from_outcome(outcome.task_id, outcome)
 
             # Small delay to simulate real processing
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(demo_sleep(0.5))
 
         except Exception as e:
             print(f"   ❌ Error: {e}")

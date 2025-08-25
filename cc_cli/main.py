@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -26,6 +27,7 @@ app = typer.Typer(help="CodeCompanion CLI")
 # Utility
 # -----------------------------
 
+
 def slugify(text: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9]+", "-", text.strip()).strip("-").lower()
     return s or f"cc-{int(time.time())}"
@@ -37,7 +39,9 @@ def create_rollback_tag(prefix: str):
         ts = time.strftime("%Y%m%d-%H%M%S")
         tag = f"cc_rp_{prefix}_{ts}"
         subprocess.run(["git", "add", "-A"], check=False)
-        subprocess.run(["git", "commit", "-m", f"checkpoint before {prefix}"], check=False)
+        subprocess.run(
+            ["git", "commit", "-m", f"checkpoint before {prefix}"], check=False
+        )
         subprocess.run(["git", "tag", "-f", tag], check=False)
         return tag
     except Exception:
@@ -70,6 +74,7 @@ def _load_agent_mapping() -> Tuple[Dict[str, str], List[str]]:
 # Basic commands
 # -----------------------------
 
+
 @app.command()
 def check():
     """Print model key availability."""
@@ -94,6 +99,7 @@ def ping():
 # Run markdown/python agents
 # -----------------------------
 
+
 def _run_markdown_agent(agent_name: str, agent_file: str):
     """Read an .md prompt and run via real_e2e."""
     prompt_text = Path(agent_file).read_text(encoding="utf-8")
@@ -113,7 +119,10 @@ def _run_python_agent(module_path: str, class_name: str, question: Optional[str]
     mod = importlib.import_module(module_path)
     Cls = getattr(mod, class_name)
     agent = Cls()
-    req = question or "Project Manager: assess current task, gather opinions, decide next action."
+    req = (
+        question
+        or "Project Manager: assess current task, gather opinions, decide next action."
+    )
     result = agent.process_request(req, context={})
     content = result.get("content", "")
     typer.echo("\n--- AGENT OUTPUT ---\n")
@@ -183,12 +192,14 @@ def run(
 # Multi-LLM calls (for debate/PM synthesis if needed)
 # -----------------------------
 
+
 def _call_openai(messages: List[Dict[str, str]]) -> str:
     key = os.getenv("OPENAI_API_KEY")
     if not key:
         raise RuntimeError("Missing OPENAI_API_KEY")
     try:
         from openai import OpenAI
+
         client = OpenAI(api_key=key)
         resp = client.chat.completions.create(
             model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
@@ -198,6 +209,7 @@ def _call_openai(messages: List[Dict[str, str]]) -> str:
         return resp.choices[0].message.content
     except Exception:
         import openai
+
         openai.api_key = key
         resp = openai.ChatCompletion.create(
             model=os.getenv("OPENAI_MODEL", "gpt-4"),
@@ -212,13 +224,14 @@ def _call_anthropic(messages: List[Dict[str, str]]) -> str:
     if not key:
         raise RuntimeError("Missing ANTHROPIC_API_KEY")
     from anthropic import Anthropic
+
     client = Anthropic(api_key=key)
 
     sys_msg = ""
     user_parts: List[Dict[str, Any]] = []
     for m in messages:
         if m["role"] == "system":
-            sys_msg += (m["content"] + "\n")
+            sys_msg += m["content"] + "\n"
         else:
             user_parts.append({"type": "text", "text": m["content"]})
 
@@ -237,11 +250,13 @@ def _call_gemini(messages: List[Dict[str, str]]) -> str:
     if not key:
         raise RuntimeError("Missing GOOGLE_API_KEY or GEMINI_API_KEY")
     import google.generativeai as genai
+
     genai.configure(api_key=key)
     model_name = os.getenv("GEMINI_MODEL", "gemini-1.5-pro-latest")
     sys_texts = [m["content"] for m in messages if m["role"] == "system"]
-    user_texts = [m["content"] for m in messages if m["role"] == "user"] + \
-                 [m["content"] for m in messages if m["role"] == "assistant"]
+    user_texts = [m["content"] for m in messages if m["role"] == "user"] + [
+        m["content"] for m in messages if m["role"] == "assistant"
+    ]
     prompt = "\n".join(sys_texts + user_texts)
     model = genai.GenerativeModel(model_name)
     resp = model.generate_content(prompt)
@@ -258,19 +273,19 @@ def _call_gemini(messages: List[Dict[str, str]]) -> str:
 # Monitor helpers (Plan Sentry + Safety Guard)
 # -----------------------------
 
-def _monitor_prompt_from_file(agent_path: Path, plan: Dict[str, Any], proposal: str) -> str:
+
+def _monitor_prompt_from_file(
+    agent_path: Path, plan: Dict[str, Any], proposal: str
+) -> str:
     header = _read_text(agent_path)
     plan_json = json.dumps(plan or {}, indent=2)
-    body = (
-        f"{header}\n\n"
-        f"---\nPLAN:\n{plan_json}\n\n"
-        f"PROPOSAL:\n{proposal}\n"
-        f"---\n"
-    )
+    body = f"{header}\n\n---\nPLAN:\n{plan_json}\n\nPROPOSAL:\n{proposal}\n---\n"
     return body
 
 
-async def _run_monitor(agent_path: Path, plan: Dict[str, Any], proposal: str) -> Dict[str, Any]:
+async def _run_monitor(
+    agent_path: Path, plan: Dict[str, Any], proposal: str
+) -> Dict[str, Any]:
     """
     Calls real_e2e with the monitor prompt and returns a parsed dict:
     { 'verdict': 'APPROVE'|'REJECT', 'reasons': [..], 'suggested': '...' }
@@ -279,14 +294,23 @@ async def _run_monitor(agent_path: Path, plan: Dict[str, Any], proposal: str) ->
     res = await real_e2e(prompt)
     text = ""
     for art in res.get("artifacts", []):
-        if art.get("type", "").lower() in {"codedoc", "specdoc", "designdoc", "evalreport"}:
+        if art.get("type", "").lower() in {
+            "codedoc",
+            "specdoc",
+            "designdoc",
+            "evalreport",
+        }:
             # Monitors should output plain text; but capture any content
             text += (art.get("content") or "") + "\n"
     # Fallback: if no artifacts matched, try a generic 'content' on first artifact
     if not text and res.get("artifacts"):
         text = res["artifacts"][0].get("content") or ""
 
-    parsed = {"verdict": "REJECT", "reasons": ["Unparseable monitor output"], "suggested": "Escalate to Project Manager"}
+    parsed = {
+        "verdict": "REJECT",
+        "reasons": ["Unparseable monitor output"],
+        "suggested": "Escalate to Project Manager",
+    }
     try:
         # Expected strict format:
         # VERDICT: APPROVE | REJECT
@@ -295,9 +319,17 @@ async def _run_monitor(agent_path: Path, plan: Dict[str, Any], proposal: str) ->
         # - ...
         # SUGGESTED_NEXT_STEP:
         # - ...
-        verdict_match = re.search(r"^\s*VERDICT:\s*(APPROVE|REJECT)\s*$", text, re.MULTILINE | re.IGNORECASE)
-        reasons_block = re.search(r"REASONS:\s*(.*?)\n\s*SUGGESTED_NEXT_STEP:", text, re.DOTALL | re.IGNORECASE)
-        suggested_block = re.search(r"SUGGESTED_NEXT_STEP:\s*(.*)$", text, re.DOTALL | re.IGNORECASE)
+        verdict_match = re.search(
+            r"^\s*VERDICT:\s*(APPROVE|REJECT)\s*$", text, re.MULTILINE | re.IGNORECASE
+        )
+        reasons_block = re.search(
+            r"REASONS:\s*(.*?)\n\s*SUGGESTED_NEXT_STEP:",
+            text,
+            re.DOTALL | re.IGNORECASE,
+        )
+        suggested_block = re.search(
+            r"SUGGESTED_NEXT_STEP:\s*(.*)$", text, re.DOTALL | re.IGNORECASE
+        )
 
         if verdict_match:
             parsed["verdict"] = verdict_match.group(1).upper()
@@ -306,8 +338,14 @@ async def _run_monitor(agent_path: Path, plan: Dict[str, Any], proposal: str) ->
             parsed["reasons"] = [b.strip() for b in bullets if b.strip()]
         if suggested_block:
             # allow either a single bullet or lines
-            bullets = re.findall(r"^\s*-\s+(.*)$", suggested_block.group(1), re.MULTILINE)
-            parsed["suggested"] = "\n".join([b.strip() for b in bullets]) if bullets else suggested_block.group(1).strip()
+            bullets = re.findall(
+                r"^\s*-\s+(.*)$", suggested_block.group(1), re.MULTILINE
+            )
+            parsed["suggested"] = (
+                "\n".join([b.strip() for b in bullets])
+                if bullets
+                else suggested_block.group(1).strip()
+            )
     except Exception:
         pass
 
@@ -342,9 +380,12 @@ async def _gate_patch_with_monitors(patch_text: str) -> Dict[str, Any]:
 # Debate (kept simple; you already tested advanced pm_synth)
 # -----------------------------
 
+
 @app.command()
 def debate(
-    question: str = typer.Option(..., "--question", "-q", help="The decision question to debate"),
+    question: str = typer.Option(
+        ..., "--question", "-q", help="The decision question to debate"
+    ),
 ):
     """Run a multi-LLM debate (Claude + GPT-4 + Gemini) and save a report."""
     tag = create_rollback_tag("debate")
@@ -352,12 +393,21 @@ def debate(
         typer.echo(f"💾 Created rollback tag: {tag}")
 
     voices = [
-        ("claude-sonnet", "Claude Analyzer",
-         "You are Claude Analyzer. Focus on UX guidelines, trade-offs, and clear specs."),
-        ("gpt-4", "GPT-4 Fixer",
-         "You are GPT-4 Fixer. Focus on implementation details, migration impact, and code risks."),
-        ("gemini-pro", "Gemini EnvDoctor",
-         "You are Gemini EnvDoctor. Focus on ecosystem norms, device constraints, and best practices."),
+        (
+            "claude-sonnet",
+            "Claude Analyzer",
+            "You are Claude Analyzer. Focus on UX guidelines, trade-offs, and clear specs.",
+        ),
+        (
+            "gpt-4",
+            "GPT-4 Fixer",
+            "You are GPT-4 Fixer. Focus on implementation details, migration impact, and code risks.",
+        ),
+        (
+            "gemini-pro",
+            "Gemini EnvDoctor",
+            "You are Gemini EnvDoctor. Focus on ecosystem norms, device constraints, and best practices.",
+        ),
     ]
 
     def _llm_call(model: str, messages: List[Dict[str, str]]) -> str:
@@ -410,7 +460,9 @@ def debate(
     report_dir.mkdir(parents=True, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
     fname = report_dir / f"{slugify(question)[:60]}-{run_id}-{ts}.md"
-    _write_text(fname, json.dumps({"opinions": opinions, "decision": decision}, indent=2))
+    _write_text(
+        fname, json.dumps({"opinions": opinions, "decision": decision}, indent=2)
+    )
     typer.echo(f"\n📝 Saved report: {fname}")
     typer.echo(f"\n✅ Debate finished (run_id={run_id})")
 
@@ -418,6 +470,7 @@ def debate(
 # -----------------------------
 # Apply (NOW GUARDED BY MONITORS)
 # -----------------------------
+
 
 def _apply_patch_text(patch_text: str) -> None:
     """
@@ -428,26 +481,42 @@ def _apply_patch_text(patch_text: str) -> None:
         tmp_path = tmp.name
 
     # Try git apply
-    first = subprocess.run(["git", "apply", "--whitespace=nowarn", "--reject", tmp_path],
-                           capture_output=True, text=True)
+    first = subprocess.run(
+        ["git", "apply", "--whitespace=nowarn", "--reject", tmp_path],
+        capture_output=True,
+        text=True,
+    )
     if first.returncode == 0:
         return
 
     # Fallback to patch(1)
     with open(tmp_path, "rb") as f:
         second = subprocess.run(
-            ["patch", "-p0", "-s", "-N", "-r", os.path.join(tempfile.gettempdir(), "cc_apply.rej")],
+            [
+                "patch",
+                "-p0",
+                "-s",
+                "-N",
+                "-r",
+                os.path.join(tempfile.gettempdir(), "cc_apply.rej"),
+            ],
             input=f.read(),
-            capture_output=True
+            capture_output=True,
         )
     if second.returncode != 0:
-        err = (first.stderr or "") + "\n" + (second.stderr.decode("utf-8", errors="ignore") if second.stderr else "")
+        err = (
+            (first.stderr or "")
+            + "\n"
+            + (second.stderr.decode("utf-8", errors="ignore") if second.stderr else "")
+        )
         raise RuntimeError(f"Patch failed:\n{err}")
 
 
 @app.command("apply")
 def apply_patch(
-    file: Optional[str] = typer.Option(None, "--file", "-f", help="Path to a .diff file (if omitted, read from stdin)"),
+    file: Optional[str] = typer.Option(
+        None, "--file", "-f", help="Path to a .diff file (if omitted, read from stdin)"
+    ),
 ):
     """
     Apply a unified diff produced by agents (supports added/modified files).
@@ -519,6 +588,7 @@ def apply_patch(
 # -----------------------------
 # Auto pipeline (unchanged)
 # -----------------------------
+
 
 @app.command()
 def auto():

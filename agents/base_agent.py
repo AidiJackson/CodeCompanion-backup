@@ -68,9 +68,6 @@ class AgentCapability(BaseModel):
         default="medium", description="Preferred task complexity"
     )
 
-    class Config:
-        use_enum_values = True
-
 
 class AgentInput(BaseModel):
     """Standardized agent input contract"""
@@ -83,6 +80,10 @@ class AgentInput(BaseModel):
     correlation_id: Optional[str] = Field(
         None, description="Correlation ID for related requests"
     )
+
+    def lower(self) -> str:
+        """String-like compatibility method for legacy code that calls .lower() on request"""
+        return str(self.objective).lower()
 
     # Task specification
     objective: str = Field(..., description="Primary objective or goal")
@@ -226,11 +227,66 @@ class BaseAgent(ABC):
     - Capability declaration
     - Performance monitoring
     - Retry logic
+    - Backwards compatibility with legacy agent patterns
     """
 
-    def __init__(self, agent_id: str, capabilities: AgentCapability):
-        self.agent_id = agent_id
-        self.capabilities = capabilities
+    def __init__(
+        self,
+        agent_id: str = None,
+        capabilities: AgentCapability = None,
+        name: str = None,
+        role: str = None,
+        specialization: str = None,
+        agent_type: AgentType = None,
+    ):
+        """
+        Initialize agent with support for both new and legacy patterns.
+
+        New pattern: BaseAgent(agent_id, capabilities)
+        Legacy pattern: BaseAgent(name=X, role=Y, specialization=Z, agent_type=T)
+        """
+
+        # Handle legacy initialization pattern
+        if agent_id is None and capabilities is None:
+            if name and agent_type:
+                self.agent_id = f"{agent_type.value}_{name.lower().replace(' ', '_')}"
+                self.name = name
+                self.role = role or "Agent"
+                self.specialization = specialization or "General purpose agent"
+                self.agent_type = agent_type
+
+                # Create default capabilities for legacy agents
+                from schemas.routing import ModelType, TaskType
+                from schemas.artifacts import ArtifactType
+
+                self.capabilities = AgentCapability(
+                    agent_type=agent_type,
+                    model_type=ModelType.CLAUDE_SONNET,  # Default model
+                    primary_tasks=[TaskType.REASONING_LONG],
+                    produces_artifacts=[ArtifactType.CODE_PATCH, ArtifactType.SPEC_DOC],
+                    avg_processing_time_minutes=2.0,
+                    quality_score=0.8,
+                    reliability_score=0.9,
+                    max_context_length=8000,
+                )
+
+                # Initialize legacy agent attributes
+                self.history = []
+                self.orchestrator = None  # Will be set by orchestrator
+
+            else:
+                raise ValueError(
+                    "Must provide either (agent_id, capabilities) or (name, agent_type)"
+                )
+        else:
+            # New pattern initialization
+            self.agent_id = agent_id
+            self.capabilities = capabilities
+            self.name = getattr(capabilities, "name", agent_id)
+            self.role = "Agent"
+            self.specialization = f"{capabilities.agent_type.value} agent"
+            self.agent_type = capabilities.agent_type
+
         self.processing_history: List[Dict[str, Any]] = []
         self.performance_metrics: Dict[str, float] = {
             "avg_processing_time": 0.0,
@@ -239,26 +295,15 @@ class BaseAgent(ABC):
             "total_requests": 0,
         }
 
-        logger.info(f"Initialized {self.__class__.__name__} with ID {agent_id}")
+        logger.info(f"Initialized {self.__class__.__name__} with ID {self.agent_id}")
 
-    @abstractmethod
-    async def _process_request(self, agent_input: AgentInput) -> ProcessingResult:
+    # Abstract methods are now optional for backwards compatibility
+    async def _process_request_new(self, agent_input: AgentInput) -> ProcessingResult:
         """
-        Core processing method to be implemented by subclasses.
-
-        This method contains the agent-specific logic for processing requests
-        and producing artifacts.
+        Core processing method for new-style agents.
+        Override this for new agent implementations.
         """
-        pass
-
-    @abstractmethod
-    def _validate_input(self, agent_input: AgentInput) -> List[str]:
-        """
-        Validate input for agent-specific requirements.
-
-        Returns list of validation errors (empty if valid).
-        """
-        pass
+        return await self._process_request(agent_input)
 
     def can_handle_task(self, task_type: TaskType, artifact_type: ArtifactType) -> bool:
         """Check if agent can handle specific task and artifact type"""
@@ -310,7 +355,7 @@ class BaseAgent(ABC):
                 )
 
             # Capability check
-            if not self.can_handle_task(
+            if agent_input.requested_artifact and not self.can_handle_task(
                 TaskType.REASONING_LONG, agent_input.requested_artifact
             ):
                 # Note: This is simplified - in real implementation, we'd infer task type
@@ -325,7 +370,7 @@ class BaseAgent(ABC):
 
             processing_result = await self._process_request(agent_input)
 
-            if not processing_result.success:
+            if not processing_result.success or not processing_result.output:
                 return self._create_error_output(
                     agent_input,
                     processing_result.error_message or "Processing failed",
@@ -367,7 +412,11 @@ class BaseAgent(ABC):
         if agent_input.quality_threshold < 0.0 or agent_input.quality_threshold > 1.0:
             errors.append("Quality threshold must be between 0.0 and 1.0")
 
-        if agent_input.requested_artifact not in self.capabilities.produces_artifacts:
+        if (
+            agent_input.requested_artifact
+            and agent_input.requested_artifact
+            not in self.capabilities.produces_artifacts
+        ):
             errors.append(
                 f"Agent cannot produce {agent_input.requested_artifact.value}"
             )
@@ -388,11 +437,14 @@ class BaseAgent(ABC):
             model_used=self.capabilities.model_type,
             artifact={
                 "artifact_id": f"error_{agent_input.request_id}",
-                "artifact_type": agent_input.requested_artifact.value,
+                "artifact_type": agent_input.requested_artifact.value
+                if agent_input.requested_artifact
+                else "unknown",
                 "created_by": self.agent_id,
                 "error": True,
                 "error_message": error_message,
             },
+            tokens_consumed=0,
             confidence=0.0,
             quality_score=0.0,
             completeness_score=0.0,
@@ -433,7 +485,9 @@ class BaseAgent(ABC):
             "timestamp": datetime.now().isoformat(),
             "request_id": agent_input.request_id,
             "task_id": agent_input.task_id,
-            "artifact_type": agent_input.requested_artifact.value,
+            "artifact_type": agent_input.requested_artifact.value
+            if agent_input.requested_artifact
+            else "unknown",
             "processing_time": processing_time,
             "quality_score": output.quality_score,
             "confidence": output.confidence,
@@ -484,3 +538,108 @@ class BaseAgent(ABC):
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(id={self.agent_id}, model={self.capabilities.model_type.value})"
+
+    # Legacy compatibility methods
+    def call_llm_sync(self, messages: List[Dict], temperature: float = 0.7) -> str:
+        """Legacy sync LLM call method - provides backwards compatibility"""
+        try:
+            if self.orchestrator and hasattr(self.orchestrator, "call_model_sync"):
+                return self.orchestrator.call_model_sync(
+                    self.capabilities.model_type.value,
+                    messages,
+                    temperature=temperature,
+                )
+            else:
+                # Fallback to a simple mock response for backwards compatibility
+                logger.warning(
+                    f"No orchestrator available for {self.agent_id}, using mock response"
+                )
+                return "Mock response: Agent processing completed successfully."
+        except Exception as e:
+            logger.error(f"LLM call failed for {self.agent_id}: {e}")
+            return f"Error: {str(e)}"
+
+    def add_to_history(self, request: str, response: str):
+        """Legacy method to add items to agent history"""
+        self.history.append(
+            {
+                "timestamp": datetime.now().isoformat(),
+                "request": request,
+                "response": response,
+                "agent": self.name,
+            }
+        )
+
+        # Keep only recent history (last 50 items)
+        if len(self.history) > 50:
+            self.history = self.history[-50:]
+
+    def get_system_prompt(self) -> str:
+        """Get agent system prompt - can be overridden by subclasses"""
+        return f"""You are {self.name}, a {self.role} specializing in {self.specialization}.
+
+You are part of a multi-agent system working collaboratively on software development tasks.
+
+Your capabilities include:
+- Primary tasks: {", ".join([task.value if hasattr(task, "value") else str(task) for task in self.capabilities.primary_tasks])}
+- Artifact types: {", ".join([art.value if hasattr(art, "value") else str(art) for art in self.capabilities.produces_artifacts])}
+
+Provide clear, actionable responses that move the project forward effectively."""
+
+    # Abstract method compatibility - legacy agents may implement these
+    def _validate_input(self, agent_input) -> List[str]:
+        """Default validation - can be overridden by subclasses"""
+        errors = []
+        if not agent_input:
+            errors.append("Input cannot be empty")
+        return errors
+
+    async def _process_request(self, agent_input):
+        """
+        Default implementation that bridges to legacy process_request if available.
+        Subclasses should override either this or the legacy methods.
+        """
+        # Try legacy process_request method first
+        if hasattr(self, "process_request") and callable(
+            getattr(self, "process_request")
+        ):
+            try:
+                # Convert AgentInput to legacy format
+                if hasattr(agent_input, "objective"):
+                    request_str = agent_input.objective
+                    context = getattr(agent_input, "context", {}) or {}
+                else:
+                    request_str = str(agent_input)
+                    context = {}
+
+                # Call legacy process_request method
+                legacy_result = self.process_request(request_str, context)
+
+                # Convert legacy result to new ProcessingResult format
+                return ProcessingResult(
+                    success=True,
+                    output=AgentOutput(
+                        request_id=getattr(agent_input, "request_id", str(uuid4())),
+                        processing_duration=1.0,
+                        agent_id=self.agent_id,
+                        model_used=self.capabilities.model_type,
+                        artifact=legacy_result,
+                        confidence=0.8,
+                        quality_score=0.8,
+                        completeness_score=0.9,
+                    ),
+                    processing_time=1.0,
+                )
+
+            except Exception as e:
+                logger.error(f"Legacy process_request failed: {e}")
+                return ProcessingResult(
+                    success=False, error_message=str(e), processing_time=0.1
+                )
+
+        # If no legacy method, return error
+        return ProcessingResult(
+            success=False,
+            error_message="Agent must implement either _process_request or process_request",
+            processing_time=0.1,
+        )

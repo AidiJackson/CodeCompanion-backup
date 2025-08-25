@@ -1,11 +1,14 @@
-import os, sys, argparse
+import argparse
 from .bootstrap import ensure_bootstrap
 from . import __version__
 from .runner import run_pipeline, run_single_agent
 from .repl import chat_repl
 
+
 def main():
-    parser = argparse.ArgumentParser(prog="codecompanion", description="CodeCompanion AI Agent System")
+    parser = argparse.ArgumentParser(
+        prog="codecompanion", description="CodeCompanion AI Agent System"
+    )
     parser.add_argument("--version", action="store_true", help="Show version")
     parser.add_argument("--check", action="store_true", help="Check installation")
     parser.add_argument("--auto", action="store_true", help="Run full agent pipeline")
@@ -28,18 +31,19 @@ def main():
 
     if args.detect:
         from .detector import detect_and_configure
+
         detect_and_configure()
         return 0
 
     if args.chat:
         return chat_repl(args.provider)
-    
+
     if args.auto:
         return run_pipeline(args.provider)
-    
+
     if args.run:
         return run_single_agent(args.run, args.provider)
-    
+
     # Show help
     parser.print_help()
     print("\n🤖 Available Agents:")

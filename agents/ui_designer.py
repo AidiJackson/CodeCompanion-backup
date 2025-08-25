@@ -1,7 +1,6 @@
 from typing import Dict, Any
 import json
-from .base_agent import BaseAgent
-from core.model_orchestrator import AgentType
+from .base_agent import BaseAgent, AgentType
 
 
 class UIDesignerAgent(BaseAgent):
@@ -1956,3 +1955,28 @@ if (typeof module !== 'undefined' && module.exports) {
         - debugger: If UI issues or bugs are detected
         """
         )
+
+    def _validate_input(self, agent_input) -> list:
+        """Validate input for UI designer specific requirements"""
+        errors = []
+
+        # UI designer can handle most input types, minimal validation
+        if not agent_input:
+            errors.append("Input cannot be empty")
+
+        return errors
+
+    async def _process_request(self, agent_input):
+        """Simple stub implementation for backwards compatibility"""
+        from agents.base_agent import ProcessingResult
+
+        # Convert old-style process_request to new interface
+        try:
+            result = self.process_request(str(agent_input), {})
+            return ProcessingResult(
+                success=True, output=result, artifacts=[], metadata={}
+            )
+        except Exception as e:
+            return ProcessingResult(
+                success=False, output=str(e), artifacts=[], metadata={}
+            )

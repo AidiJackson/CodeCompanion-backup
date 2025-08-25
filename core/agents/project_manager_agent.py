@@ -1,10 +1,10 @@
 from typing import Dict, Any
 import json
 import time
-from pathlib import Path
 
 # BaseAgent at ./agents/base_agent.py
 from agents.base_agent import BaseAgent
+
 # Orchestrator enum at ./core/model_orchestrator.py
 from core.model_orchestrator import AgentType
 
@@ -23,7 +23,13 @@ class ProjectManagerAgent(BaseAgent):
             "Web Application": {
                 "structure": ["frontend/", "backend/", "database/", "tests/"],
                 "technologies": ["React/Vue", "Node.js/Python", "PostgreSQL/MongoDB"],
-                "phases": ["Requirements", "Design", "Development", "Testing", "Deployment"],
+                "phases": [
+                    "Requirements",
+                    "Design",
+                    "Development",
+                    "Testing",
+                    "Deployment",
+                ],
             },
             "API Service": {
                 "structure": ["src/", "tests/", "docs/", "config/"],
@@ -33,19 +39,28 @@ class ProjectManagerAgent(BaseAgent):
             "Data Pipeline": {
                 "structure": ["data/", "processing/", "models/", "output/"],
                 "technologies": ["Python", "Apache Airflow", "Data Storage"],
-                "phases": ["Data Analysis", "Pipeline Design", "Implementation", "Monitoring"],
+                "phases": [
+                    "Data Analysis",
+                    "Pipeline Design",
+                    "Implementation",
+                    "Monitoring",
+                ],
             },
         }
 
     # ---------------------------
     # Abstracts required by BaseAgent
     # ---------------------------
-    def _validate_input(self, request: Any, context: Dict[str, Any] | None = None) -> None:
+    def _validate_input(
+        self, request: Any, context: Dict[str, Any] | None = None
+    ) -> None:
         """Minimal validation required by BaseAgent."""
         if not isinstance(request, str) or not request.strip():
             raise ValueError("ProjectManagerAgent requires a non-empty string request.")
 
-    def _process_request(self, request: str, context: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def _process_request(
+        self, request: str, context: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         """
         Core logic required by BaseAgent. We run a multi-LLM 'debate' and synthesize a decision.
         """
@@ -60,7 +75,10 @@ class ProjectManagerAgent(BaseAgent):
         ]
         for model, label in model_map:
             messages = [
-                {"role": "system", "content": f"You are {label}. Respond to this project query."},
+                {
+                    "role": "system",
+                    "content": f"You are {label}. Respond to this project query.",
+                },
                 {"role": "user", "content": request},
             ]
             try:
@@ -103,13 +121,17 @@ Output format:
             "agent": self.name,
             "handoff_to": handoff_to,
             "opinions": opinions,
-            "files": self.generate_project_files(request) if "project" in lower_req else None,
+            "files": self.generate_project_files(request)
+            if "project" in lower_req
+            else None,
         }
 
     # ---------------------------
     # Optional: accept handoffs
     # ---------------------------
-    def process_handoff(self, handoff_content: str, context: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def process_handoff(
+        self, handoff_content: str, context: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         """Process handoff from another agent (optional convenience)."""
         context = context or {}
         messages = [
@@ -121,7 +143,10 @@ Output format:
         ]
         response_content = self.call_llm_sync(messages, temperature=0.5)
         self.add_to_history(f"Handoff: {handoff_content}", response_content)
-        return {"content": f"**Project Manager Update:**\n\n{response_content}", "agent": self.name}
+        return {
+            "content": f"**Project Manager Update:**\n\n{response_content}",
+            "agent": self.name,
+        }
 
     # ---------------------------
     # Helpers
@@ -136,7 +161,9 @@ Output format:
         else:
             template = self.project_templates["Web Application"]
 
-        structure = "```\n" + "\n".join(f"📁 {f}" for f in template["structure"]) + "\n```\n"
+        structure = (
+            "```\n" + "\n".join(f"📁 {f}" for f in template["structure"]) + "\n```\n"
+        )
         structure += f"\n**Technologies:** {', '.join(template['technologies'])}\n"
         structure += f"**Development Phases:** {' → '.join(template['phases'])}"
         return structure
@@ -186,7 +213,9 @@ Output format:
     def get_system_prompt(self) -> str:
         """System prompt for PM agent."""
         base_prompt = super().get_system_prompt()
-        return base_prompt + """
+        return (
+            base_prompt
+            + """
 As the Project Manager agent, you:
 - Analyze project requirements and create structured plans
 - Gather opinions from specialist agents (Claude, GPT-4, Gemini)
@@ -203,3 +232,4 @@ Always return output in the requested format:
 - Reasoning
 - Next Action
 """
+        )

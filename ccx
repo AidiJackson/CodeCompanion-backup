@@ -1,19 +1,154 @@
 #!/usr/bin/env bash
+#
+# ccx — project wrapper that makes CodeCompanion feel like Claude Code.
+# - Bootstraps .cc/ if missing
+# - Runs a lightweight scan if stale/missing
+# - Then forwards your args to the CodeCompanion CLI
+#
 set -euo pipefail
 
-# 1) Decide whether a scan is needed
-REPO_LAST_COMMIT="$(git log -1 --format=%ct 2>/dev/null || echo 0)"
-SCAN_FILE=".cc/plan/scan.json"
-SCAN_MTIME=0
-if [[ -f "$SCAN_FILE" ]]; then
-  SCAN_MTIME="$(python3 -c 'import os,sys; print(int(os.stat(sys.argv[1]).st_mtime))' "$SCAN_FILE" 2>/dev/null || echo 0)"
+say() { printf "%b\n" "$*"; }
+die() { printf "❌ %s\n" "$*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null 2>&1 || die "Missing dependency: $1"; }
+
+# locate repo root
+if git rev-parse --show-toplevel >/dev/null 2>&1; then
+  ROOT="$(git rev-parse --show-toplevel)"
+else
+  ROOT="$(pwd)"
+fi
+cd "$ROOT"
+
+CC_DIR=".cc"
+PLAN_DIR="$CC_DIR/plan"
+SCRIPTS_DIR="$CC_DIR/scripts"
+SCAN_JSON="$PLAN_DIR/scan.json"
+CUR_JSON="$PLAN_DIR/current.json"
+AUTO_SCAN="$SCRIPTS_DIR/auto_scan.py"
+
+# ensure folders
+mkdir -p "$PLAN_DIR" "$SCRIPTS_DIR" "$CC_DIR/agents" "$CC_DIR/prompts" "$CC_DIR/logs"
+
+# seed minimal plan if missing
+if [[ ! -f "$CUR_JSON" ]]; then
+  PROJECT_NAME="$(basename "$ROOT")"
+  TS="$(date '+%Y-%m-%d %H:%M:%S')"
+  cat >"$CUR_JSON" <<JSON
+{
+  "project": "$PROJECT_NAME",
+  "version": "1.0",
+  "milestone": "Bootstrap",
+  "scope": { "in": ["Bootstrap & local scan"], "out": [] },
+  "acceptance_criteria": [
+    "No destructive actions in bootstrap",
+    "Scan writes .cc/plan/scan.json",
+    "Monitors gate code changes via ./cc apply"
+  ],
+  "owners": { "pm": "ProjectManager" },
+  "detected": {},
+  "approvals": ["Auto-created plan at $TS"]
+}
+JSON
 fi
 
-# 2) Run the scan if repo is newer than scan, or scan missing
-if [[ ! -f "$SCAN_FILE" || "$REPO_LAST_COMMIT" -gt "$SCAN_MTIME" ]]; then
-  echo "🔍 No recent scan found — running bootstrap scan..."
-  python3 .cc/scripts/auto_scan.py || true
+# tiny fallback auto-scan (if real one missing)
+if [[ ! -f "$AUTO_SCAN" ]]; then
+  cat >"$AUTO_SCAN" <<'PY'
+#!/usr/bin/env python3
+import os, json, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = ROOT/".cc"/"plan"
+EXCLUDE = {".git",".venv","venv","node_modules","__pycache__",".cc",".cache",".pytest_cache",".mypy_cache",".next",".nuxt","dist","build"}
+PLAN.mkdir(parents=True, exist_ok=True)
+scan = {"ok": True, "scanned_at": int(time.time()), "file_count": 0, "files_sample": []}
+for dirpath, dirnames, filenames in os.walk(ROOT):
+  rel = os.path.relpath(dirpath, ROOT)
+  parts = [] if rel == "." else rel.split(os.sep)
+  if any(p in EXCLUDE for p in parts): 
+    continue
+  for f in filenames:
+    scan["file_count"] += 1
+    if len(scan["files_sample"]) < 20:
+      scan["files_sample"].append(os.path.join(rel, f))
+with open(PLAN/"scan.json","w",encoding="utf-8") as fh:
+  json.dump(scan, fh, indent=2)
+print(json.dumps({"ok": True, "scanned_at": scan["scanned_at"], "files": scan["file_count"]}))
+PY
+  chmod +x "$AUTO_SCAN"
 fi
 
-# 3) Forward the original command to ./cc
-exec ./cc "$@"
+# decide if we need a fresh scan (older than 6h)
+need_scan="no"
+if [[ ! -f "$SCAN_JSON" ]]; then
+  need_scan="yes"
+else
+  now=$(date +%s); mtime=$(date +%s -r "$SCAN_JSON"); age=$(( now - mtime ))
+  [[ $age -gt 21600 ]] && need_scan="yes"
+fi
+
+if [[ "$need_scan" == "yes" ]]; then
+  say "🔍 No recent scan found — running bootstrap scan..."
+  python3 "$AUTO_SCAN" || say "⚠️  scan failed (continuing)"
+fi
+
+# ensure monitors exist (stubs okay)
+[[ -f "$CC_DIR/agents/plan_sentry.md" ]] || cat >"$CC_DIR/agents/plan_sentry.md" <<'MD'
+You are **Plan Sentry**, a blocking monitor. You do not generate code. Your only job is to verify that a proposed change (patch, command, or file operations) aligns with the **active project plan**.
+
+INPUT:
+- PLAN: JSON describing current scope, milestones, out-of-scope items, and acceptance criteria.
+- PROPOSAL: the proposed action (natural language request and/or unified diff).
+
+RULES:
+- If the proposal contradicts the PLAN (scope creep, out-of-scope, wrong milestone, violates acceptance criteria), you must BLOCK.
+- If unsure, BLOCK and escalate to Project Manager.
+- Be strict: preventing the wrong change is more important than speed.
+
+OUTPUT FORMAT (STRICT):
+VERDICT: APPROVE | REJECT
+REASONS:
+- <bullet 1>
+- <bullet 2>
+SUGGESTED_NEXT_STEP:
+- <who to call / what to do next>
+
+Do not produce any other text.
+MD
+
+[[ -f "$CC_DIR/agents/safety_guard.md" ]] || cat >"$CC_DIR/agents/safety_guard.md" <<'MD'
+You are **Safety Guard**, a blocking monitor. You do not generate code. Your only job is to assess the **technical safety** of a proposed change (patch, command, or file ops).
+
+INPUT:
+- CONTEXT: brief environment info (stack, app type)
+- PROPOSAL: the proposed action (request and/or unified diff)
+
+CHECKS (non-exhaustive):
+- Obvious bugs (syntax errors, missing imports, wrong paths)
+- Dangerous commands (rm -rf, chmod 777, dropping prod tables)
+- Breaking changes (API contracts, migrations without code changes, removed routes)
+- Security (exposing keys, PII logs, weak auth)
+- Test impact (changed logic without tests)
+- Rollback (is it easy to undo safely)
+
+POLICY:
+- If there is a notable risk and no mitigation/rollback, BLOCK.
+- If unsure, BLOCK and escalate to Project Manager.
+
+OUTPUT FORMAT (STRICT):
+VERDICT: APPROVE | REJECT
+REASONS:
+- <bullet 1>
+- <bullet 2>
+SUGGESTED_NEXT_STEP:
+- <mitigation/owner>
+MD
+
+# forward to CodeCompanion CLI
+if python3 -c "import cc_cli" 2>/dev/null; then
+  exec python3 -m cc_cli.main "$@"
+fi
+if [[ -x "./cc" ]]; then
+  exec ./cc "$@"
+fi
+die "Cannot find CodeCompanion CLI. Install your project or run via python -m cc_cli.main"

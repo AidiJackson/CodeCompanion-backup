@@ -39,7 +39,8 @@
       "Bash(pip show:*)",
       "Bash(timeout:*)",
       "Bash(ruff:*)",
-      "Bash(export CODECOMPANION_TOKEN=test123)"
+      "Bash(export CODECOMPANION_TOKEN=test123)",
+      "Bash(sqlite3:*)"
     ],
     "deny": []
   }

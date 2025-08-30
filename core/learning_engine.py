@@ -12,7 +12,7 @@ import numpy as np
 from datetime import datetime, timezone
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional, Tuple, Union, cast, TypedDict
 import json
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import cross_val_score
@@ -433,8 +433,16 @@ class ContinuousLearner:
 
     def _update_model_performance_from_history(self, history: List[RoutingDecision]):
         """Update model performance metrics from historical data"""
+        
+        class ModelStats(TypedDict):
+            quality_scores: List[float]
+            processing_times: List[float] 
+            successes: int
+            total: int
 
-        model_stats = {}
+        # The per-(model, task) metrics we aggregate during analysis. Keys are (model_name, task_type).
+        # Each entry holds numeric series and counters. Explicit types stop mypy from inferring "object".
+        model_stats: Dict[Tuple[str, str], ModelStats] = {}
 
         for decision in history:
             if decision.outcome_type and decision.quality_score is not None:
@@ -485,7 +493,8 @@ class ContinuousLearner:
         task_episodes = []
 
         # Simple grouping by task type and complexity
-        grouped_decisions = {}
+        # Avoid untyped dicts here too; keys are (task_type, complexity_level) tuples.
+        grouped_decisions: Dict[Tuple[str, float], List[Any]] = {}
         for decision in history:
             if decision.quality_score is not None:
                 task_key = (

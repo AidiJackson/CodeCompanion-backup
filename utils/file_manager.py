@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 class FileManager:
     """Comprehensive file management system for projects"""
 
-    def __init__(self, base_directory: str = None):
+    def __init__(self, base_directory: Optional[str] = None):
         self.base_directory = base_directory or tempfile.gettempdir()
         self.project_files: Dict[str, Dict[str, Any]] = {}
         self.file_history: List[Dict[str, Any]] = []
@@ -93,8 +93,8 @@ class FileManager:
         self,
         filepath: str,
         content: str,
-        project_name: str = None,
-        metadata: Dict[str, Any] = None,
+        project_name: Optional[str] = None,
+        metadata: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Add or update a file in the project"""
 
@@ -143,7 +143,7 @@ class FileManager:
         return self.project_files.get(filepath)
 
     def update_file(
-        self, filepath: str, new_content: str, update_metadata: Dict[str, Any] = None
+        self, filepath: str, new_content: str, update_metadata: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
         """Update existing file content"""
 
@@ -209,8 +209,8 @@ class FileManager:
 
     def list_files(
         self,
-        project_name: str = None,
-        file_type: str = None,
+        project_name: Optional[str] = None,
+        file_type: Optional[str] = None,
         sort_by: str = "created_at",
     ) -> List[Dict[str, Any]]:
         """List files with optional filtering"""
@@ -252,8 +252,8 @@ class FileManager:
 
     def create_archive(
         self,
-        files: Dict[str, str] = None,
-        project_name: str = None,
+        files: Optional[Dict[str, str]] = None,
+        project_name: Optional[str] = None,
         format_type: str = "zip",
     ) -> bytes:
         """Create archive from files"""
@@ -275,7 +275,7 @@ class FileManager:
             raise ValueError(f"Unsupported archive format: {format_type}")
 
     def _create_zip_archive(
-        self, files: Dict[str, str], project_name: str = None
+        self, files: Dict[str, str], project_name: Optional[str] = None
     ) -> bytes:
         """Create ZIP archive from files"""
         zip_buffer = io.BytesIO()
@@ -384,7 +384,7 @@ class FileManager:
             return {"error": str(e)}
 
     def backup_project(
-        self, project_name: str, backup_path: str = None
+        self, project_name: str, backup_path: Optional[str] = None
     ) -> Dict[str, Any]:
         """Create backup of project files"""
 
@@ -429,7 +429,7 @@ class FileManager:
             return {"error": str(e)}
 
     def restore_project(
-        self, backup_path: str, project_name: str = None
+        self, backup_path: str, project_name: Optional[str] = None
     ) -> Dict[str, Any]:
         """Restore project from backup"""
 
@@ -461,7 +461,7 @@ class FileManager:
             logger.error(f"Failed to restore backup: {e}")
             return {"error": str(e)}
 
-    def analyze_project(self, project_name: str = None) -> Dict[str, Any]:
+    def analyze_project(self, project_name: Optional[str] = None) -> Dict[str, Any]:
         """Analyze project files and structure"""
 
         # Get project files
@@ -544,7 +544,7 @@ class FileManager:
         """Get file operation history"""
         return self.file_history[-limit:] if self.file_history else []
 
-    def cleanup_old_files(self, days_old: int = 30, project_name: str = None):
+    def cleanup_old_files(self, days_old: int = 30, project_name: Optional[str] = None):
         """Clean up old files"""
         cutoff_time = datetime.now().timestamp() - (days_old * 24 * 60 * 60)
 
@@ -764,7 +764,7 @@ file_manager = FileManager()
 
 # Helper functions for easy access
 def add_project_file(
-    filepath: str, content: str, project_name: str = None
+    filepath: str, content: str, project_name: Optional[str] = None
 ) -> Dict[str, Any]:
     """Helper function to add file to project"""
     return file_manager.add_file(filepath, content, project_name)
@@ -775,11 +775,11 @@ def get_project_file(filepath: str) -> Optional[Dict[str, Any]]:
     return file_manager.get_file(filepath)
 
 
-def create_project_archive(files: Dict[str, str], project_name: str = None) -> bytes:
+def create_project_archive(files: Dict[str, str], project_name: Optional[str] = None) -> bytes:
     """Helper function to create project archive"""
     return file_manager.create_archive(files, project_name)
 
 
-def analyze_project_files(project_name: str = None) -> Dict[str, Any]:
+def analyze_project_files(project_name: Optional[str] = None) -> Dict[str, Any]:
     """Helper function to analyze project"""
     return file_manager.analyze_project(project_name)

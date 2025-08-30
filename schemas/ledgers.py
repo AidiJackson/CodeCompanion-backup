@@ -320,6 +320,10 @@ EXAMPLE_TASK_LEDGER = TaskLedger(
     title="Build Product Catalog API",
     goal="Create REST API for e-commerce product management",
     description="Build comprehensive API with CRUD operations, search, and filtering",
+    estimated_duration=16,  # Example: 16 hours estimated
+    actual_duration=None,   # Not completed yet
+    started_at=None,        # Not started yet
+    completed_at=None,      # Not completed yet
     acceptance_tests=[
         {
             "test_id": "test-001",
@@ -358,6 +362,10 @@ EXAMPLE_PROGRESS_LEDGER = ProgressLedger(
             description="Create PostgreSQL schema for products",
             assigned_agent="claude-agent",
             status=TaskStatus.COMPLETED,
+            estimated_effort=4,    # Example: 4 hours
+            actual_effort=3,       # Actually took 3 hours
+            started_at=None,       # Example: started 
+            completed_at=None,     # Example: completed
         ),
         WorkItem(
             item_id="item-002",
@@ -365,6 +373,10 @@ EXAMPLE_PROGRESS_LEDGER = ProgressLedger(
             description="Build FastAPI endpoints for CRUD operations",
             assigned_agent="gpt4-agent",
             status=TaskStatus.IN_PROGRESS,
+            estimated_effort=8,    # Example: 8 hours estimated
+            actual_effort=None,    # Still in progress
+            started_at=None,       # Example: started
+            completed_at=None,     # Not completed yet
         ),
     ],
 )

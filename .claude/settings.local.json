@@ -55,7 +55,12 @@
       "Bash(fi)",
       "Bash(done)",
       "Read(//^class DebuggerAgent/,/**)",
-      "Read(//^class DebuggerAgent/**)"
+      "Read(//^class DebuggerAgent/**)",
+      "Bash(bash:*)",
+      "Bash(mypy:*)",
+      "Bash(flake8:*)",
+      "Bash(/dev/null)",
+      "Bash(tree:*)"
     ],
     "deny": []
   }

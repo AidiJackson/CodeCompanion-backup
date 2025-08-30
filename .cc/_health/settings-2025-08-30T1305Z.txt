@@ -1,0 +1,55 @@
+     1	from pydantic_settings import BaseSettings
+     2	from typing import Optional, Dict
+     3	
+     4	
+     5	class Settings(BaseSettings):
+     6	    # API keys
+     7	    OPENAI_API_KEY: Optional[str] = None  # for GPT-4 direct API
+     8	    ANTHROPIC_API_KEY: Optional[str] = None  # Claude
+     9	    GEMINI_API_KEY: Optional[str] = None  # Gemini
+    10	    OPENROUTER_API_KEY: Optional[str] = None  # OpenRouter unified API
+    11	
+    12	    # Feature flags
+    13	    USE_REAL_API: bool = True  # Enable real API calls vs simulation
+    14	    USE_OPENROUTER: bool = False  # Use OpenRouter as primary API
+    15	    SIMULATION_MODE: bool = False  # Force simulation for testing
+    16	
+    17	    # Bus (kept for later; not used in this path)
+    18	    EVENT_BUS: str = "mock"
+    19	    REDIS_URL: Optional[str] = None
+    20	
+    21	    # App
+    22	    DATABASE_URL: str = "sqlite:///./data/codecompanion.db"
+    23	    STREAMLIT_DEBUG: bool = True
+    24	    LOG_LEVEL: str = "INFO"
+    25	
+    26	    def scrub_url(self, url: Optional[str] = None) -> str:
+    27	        val = url or self.DATABASE_URL
+    28	        try:
+    29	            if "://" in val and "@" in val:
+    30	                scheme, rest = val.split("://", 1)
+    31	                after_at = rest.split("@", 1)[1]
+    32	                return f"{scheme}://***:***@{after_at}"
+    33	        except Exception:
+    34	            pass
+    35	        return val
+    36	
+    37	    def get_database_url(self) -> str:
+    38	        return self.DATABASE_URL
+    39	
+    40	    def get_available_models(self) -> Dict[str, bool]:
+    41	        return {
+    42	            "claude": bool(self.ANTHROPIC_API_KEY),
+    43	            "gpt4": bool(self.OPENAI_API_KEY),
+    44	            "gemini": bool(self.GEMINI_API_KEY),
+    45	            "openrouter": bool(self.OPENROUTER_API_KEY),
+    46	        }
+    47	
+    48	    def should_use_real_api(self) -> bool:
+    49	        """Determine if real API calls should be used based on feature flags"""
+    50	        if self.SIMULATION_MODE:
+    51	            return False
+    52	        return self.USE_REAL_API and any(self.get_available_models().values())
+    53	
+    54	
+    55	settings = Settings()

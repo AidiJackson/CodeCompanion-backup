@@ -339,7 +339,8 @@ class PerformanceStore:
             LIMIT ?
         """
 
-        params.append(limit)
+        # mypy: params expects str values for the SQL driver
+        params.append(str(limit))
         cursor.execute(query, params)
         rows = cursor.fetchall()
         conn.close()
@@ -396,7 +397,9 @@ class PerformanceStore:
             return []
 
         # Group by model, task type, and metric type
-        grouped_data = {}
+        # Values are accumulated as Python lists first, then converted to NumPy arrays
+        # for analytics. Make this explicit in typing to avoid mypy conflicts later.
+        grouped_data: dict[tuple[str, str, str], list[Any]] = {}
         for row in raw_data:
             model_name, task_type, metric_type, value = row
             key = (model_name, task_type, metric_type)
@@ -412,7 +415,8 @@ class PerformanceStore:
             if len(values) < 2:  # Skip if insufficient data
                 continue
 
-            values = np.array(values)
+            # Do not reassign a list-typed variable to an ndarray; keep a distinct name.
+            values_array = np.array(values)
 
             aggregated = AggregatedMetrics(
                 model_name=model_name,
@@ -421,15 +425,15 @@ class PerformanceStore:
                 period=period,
                 start_time=start_time,
                 end_time=end_time,
-                mean_value=float(np.mean(values)),
-                median_value=float(np.median(values)),
-                std_deviation=float(np.std(values)),
-                min_value=float(np.min(values)),
-                max_value=float(np.max(values)),
+                mean_value=float(np.mean(values_array)),
+                median_value=float(np.median(values_array)),
+                std_deviation=float(np.std(values_array)),
+                min_value=float(np.min(values_array)),
+                max_value=float(np.max(values_array)),
                 sample_count=len(values),
-                percentile_25=float(np.percentile(values, 25)),
-                percentile_75=float(np.percentile(values, 75)),
-                percentile_95=float(np.percentile(values, 95)),
+                percentile_25=float(np.percentile(values_array, 25)),
+                percentile_75=float(np.percentile(values_array, 75)),
+                percentile_95=float(np.percentile(values_array, 95)),
             )
 
             aggregated_metrics.append(aggregated)
@@ -505,7 +509,8 @@ class PerformanceStore:
         conn.close()
 
         # Group trends by model
-        trends = {}
+        # mypy: declare key/value types for accumulator
+        trends: dict[str, list] = {}
         for row in rows:
             model, task_type, metric_type, value, timestamp = row
 

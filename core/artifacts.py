@@ -646,7 +646,7 @@ class ArtifactHandler:
     def get_artifact_stats(self) -> Dict[str, Any]:
         """Get statistics about stored artifacts"""
 
-        type_counts = {}
+        type_counts: Dict[str, int] = {}
         for artifact in self.artifact_store.values():
             artifact_type = artifact.get("artifact_type", "unknown")
             type_counts[artifact_type] = type_counts.get(artifact_type, 0) + 1

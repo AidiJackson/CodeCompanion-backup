@@ -1,0 +1,90 @@
+core/agents/project_manager_agent.py:141:101: E501 line too long (128 > 100 characters)
+core/ai_clients.py:55:101: E501 line too long (103 > 100 characters)
+core/ai_clients.py:81:101: E501 line too long (120 > 100 characters)
+core/ai_clients.py:108:101: E501 line too long (116 > 100 characters)
+core/ai_clients.py:135:101: E501 line too long (105 > 100 characters)
+core/ai_clients.py:342:101: E501 line too long (119 > 100 characters)
+core/artifact_handler.py:616:101: E501 line too long (103 > 100 characters)
+core/bandit_learning.py:203:55: W291 trailing whitespace
+core/bandit_learning.py:204:69: W291 trailing whitespace
+core/bandit_learning.py:227:52: W291 trailing whitespace
+core/conflict_resolver.py:328:101: E501 line too long (118 > 100 characters)
+core/conflict_resolver.py:434:101: E501 line too long (113 > 100 characters)
+core/conflict_resolver.py:506:101: E501 line too long (101 > 100 characters)
+core/conflict_resolver.py:566:101: E501 line too long (107 > 100 characters)
+core/conflict_resolver.py:574:101: E501 line too long (109 > 100 characters)
+core/conflict_resolver.py:840:101: E501 line too long (104 > 100 characters)
+core/consensus_validator.py:159:101: E501 line too long (104 > 100 characters)
+core/consensus_validator.py:282:101: E501 line too long (104 > 100 characters)
+core/consensus_validator.py:292:101: E501 line too long (105 > 100 characters)
+core/consensus_validator.py:297:101: E501 line too long (109 > 100 characters)
+core/cost_governor.py:326:46: W291 trailing whitespace
+core/cost_governor.py:327:73: W291 trailing whitespace
+core/cost_governor.py:432:50: W291 trailing whitespace
+core/cost_governor.py:461:51: W291 trailing whitespace
+core/cost_governor.py:462:66: W291 trailing whitespace
+core/direct_ui_updater.py:151:5: E722 do not use bare 'except'
+core/handoff_protocol.py:364:101: E501 line too long (102 > 100 characters)
+core/intelligent_router.py:155:101: E501 line too long (116 > 100 characters)
+core/intelligent_router.py:263:101: E501 line too long (111 > 100 characters)
+core/isolated_real_execution.py:135:32: W291 trailing whitespace
+core/learning_engine.py:324:101: E501 line too long (102 > 100 characters)
+core/live_orchestrator.py:481:101: E501 line too long (111 > 100 characters)
+core/memory.py:227:49: W291 trailing whitespace
+core/memory.py:286:49: W291 trailing whitespace
+core/memory.py:288:44: W291 trailing whitespace
+core/memory.py:336:49: W291 trailing whitespace
+core/memory.py:373:50: W291 trailing whitespace
+core/memory.py:412:48: W291 trailing whitespace
+core/memory.py:443:59: W291 trailing whitespace
+core/memory.py:464:61: W291 trailing whitespace
+core/memory.py:494:48: W291 trailing whitespace
+core/memory.py:495:40: W291 trailing whitespace
+core/memory.py:503:54: W291 trailing whitespace
+core/memory.py:504:40: W291 trailing whitespace
+core/memory.py:513:56: W291 trailing whitespace
+core/memory.py:541:47: W291 trailing whitespace
+core/memory.py:542:101: E501 line too long (102 > 100 characters)
+core/memory.py:621:53: W291 trailing whitespace
+core/memory.py:662:66: W291 trailing whitespace
+core/memory.py:663:101: E501 line too long (110 > 100 characters)
+core/model_orchestrator.py:16:5: F401 'openai' imported but unused
+core/model_orchestrator.py:24:5: F401 'anthropic' imported but unused
+core/model_orchestrator.py:42:101: E501 line too long (150 > 100 characters)
+core/model_orchestrator.py:43:101: E501 line too long (164 > 100 characters)
+core/model_orchestrator.py:332:101: E501 line too long (123 > 100 characters)
+core/model_router.py:496:61: W291 trailing whitespace
+core/model_router.py:497:75: W291 trailing whitespace
+core/model_router.py:519:57: W291 trailing whitespace
+core/parallel_execution.py:140:101: E501 line too long (123 > 100 characters)
+core/parallel_execution.py:270:101: E501 line too long (104 > 100 characters)
+core/quality_cascade.py:535:101: E501 line too long (103 > 100 characters)
+core/real_execution_engine.py:73:9: E722 do not use bare 'except'
+core/real_execution_engine.py:144:47: W291 trailing whitespace
+core/real_execution_engine.py:146:1: W293 blank line contains whitespace
+core/real_execution_engine.py:147:101: E501 line too long (101 > 100 characters)
+core/real_execution_engine.py:171:1: W293 blank line contains whitespace
+core/real_execution_engine.py:174:46: W291 trailing whitespace
+core/real_execution_engine.py:201:1: W293 blank line contains whitespace
+core/real_execution_engine.py:326:1: W293 blank line contains whitespace
+core/real_execution_engine.py:327:101: E501 line too long (113 > 100 characters)
+core/real_execution_engine.py:340:1: W293 blank line contains whitespace
+core/real_execution_engine.py:343:34: W291 trailing whitespace
+core/real_execution_engine.py:359:1: W293 blank line contains whitespace
+core/real_execution_engine.py:473:101: E501 line too long (105 > 100 characters)
+core/real_execution_engine.py:520:1: W293 blank line contains whitespace
+core/real_execution_engine.py:522:1: W293 blank line contains whitespace
+core/real_execution_engine.py:545:101: E501 line too long (105 > 100 characters)
+core/real_execution_engine.py:564:1: W293 blank line contains whitespace
+core/real_execution_engine.py:566:1: W293 blank line contains whitespace
+core/real_execution_engine.py:589:101: E501 line too long (102 > 100 characters)
+core/real_execution_engine.py:621:101: E501 line too long (116 > 100 characters)
+core/real_execution_engine.py:637:101: E501 line too long (113 > 100 characters)
+core/real_execution_engine.py:650:101: E501 line too long (144 > 100 characters)
+core/router.py:312:101: E501 line too long (103 > 100 characters)
+core/router.py:398:101: E501 line too long (101 > 100 characters)
+core/router.py:439:1: W293 blank line contains whitespace
+core/router.py:447:101: E501 line too long (130 > 100 characters)
+core/router.py:448:101: E501 line too long (104 > 100 characters)
+core/workflow_orchestrator.py:213:101: E501 line too long (111 > 100 characters)
+core/workflow_orchestrator.py:470:101: E501 line too long (133 > 100 characters)

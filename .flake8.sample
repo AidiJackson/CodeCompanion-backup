@@ -1,0 +1,26 @@
+[flake8]
+max-line-length = 100
+extend-ignore = 
+    E203,  ; whitespace before ':' (conflicts with Black style)
+    W503   ; line break before binary operator
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    .cache,
+    .pythonlibs,
+    node_modules,
+    build,
+    dist,
+    .cc/_health,
+    .mypy_cache,
+    .pytest_cache,
+    .ruff_cache,
+    coverage,
+    htmlcov,
+    test-fresh
+per-file-ignores =
+    tests/*: D, S101
+select = E,F,W
+; If we add plugins later (bugbear, import-order), we'll list them explicitly.

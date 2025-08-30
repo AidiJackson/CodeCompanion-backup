@@ -1,0 +1,1386 @@
+core/settings.py:22: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/settings.py:25: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/settings.py:30: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/settings.py:33: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/settings.py:34: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/communication.py:47: error: Incompatible types in assignment (expression
+has type "None", variable has type "datetime")  [assignment]
+        timestamp: datetime = None
+                              ^~~~
+core/communication.py:48: error: Incompatible types in assignment (expression
+has type "None", variable has type "str")  [assignment]
+        correlation_id: str = None
+                              ^~~~
+core/communication.py:111: error: Incompatible default for argument "recipient"
+(default has type "None", argument has type "str")  [assignment]
+            self, recipient: str = None, message_type: MessageType = None
+                                   ^~~~
+core/communication.py:111: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:111: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:111: error: Incompatible default for argument
+"message_type" (default has type "None", argument has type "MessageType") 
+[assignment]
+            self, recipient: str = None, message_type: MessageType = None
+                                                                     ^~~~
+core/communication.py:141: error: Incompatible default for argument
+"agent_name" (default has type "None", argument has type "str")  [assignment]
+        def process_messages(self, agent_name: str = None):
+                                                     ^~~~
+core/communication.py:141: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:141: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:165: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/communication.py:166: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/communication.py:167: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/communication.py:168: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/communication.py:177: error: Incompatible default for argument
+"correlation_id" (default has type "None", argument has type "str") 
+[assignment]
+            correlation_id: str = None,
+                                  ^~~~
+core/communication.py:177: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:177: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:208: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            context: Dict[str, Any] = None,
+                                      ^~~~
+core/communication.py:208: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:208: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:271: error: Incompatible default for argument
+"current_task" (default has type "None", argument has type "str")  [assignment]
+            current_task: str = None,
+                                ^~~~
+core/communication.py:271: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:271: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:273: error: Incompatible default for argument
+"additional_info" (default has type "None", argument has type "dict[str, Any]") 
+[assignment]
+            additional_info: Dict[str, Any] = None,
+                                              ^~~~
+core/communication.py:273: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:273: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:301: error: Incompatible default for argument
+"agent_name" (default has type "None", argument has type "str")  [assignment]
+        def get_agent_status(self, agent_name: str = None) -> Dict[str, An...
+                                                     ^~~~
+core/communication.py:301: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:301: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:308: error: Incompatible default for argument "agent2"
+(default has type "None", argument has type "str")  [assignment]
+            self, agent1: str, agent2: str = None, limit: int = 50
+                                             ^~~~
+core/communication.py:308: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:308: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:389: error: Need type annotation for
+"message_type_counts" (hint: "message_type_counts: dict[<type>, <type>] = ...") 
+[var-annotated]
+            message_type_counts = {}
+            ^~~~~~~~~~~~~~~~~~~
+core/communication.py:459: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+    ...gent: str, to_agent: str, content: str, context: Dict[str, Any] = None
+                                                                         ^~~~
+core/communication.py:459: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:459: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/communication.py:465: error: Incompatible default for argument "task"
+(default has type "None", argument has type "str")  [assignment]
+    ...status(agent_name: str, status: str, task: str = None, progress: int =...
+                                                        ^~~~
+core/communication.py:465: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/communication.py:465: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:29: error: Incompatible types in assignment (expression has type
+"None", variable has type "str")  [assignment]
+        project_id: str = None
+                          ^~~~
+core/memory.py:111: error: Incompatible default for argument "project_id"
+(default has type "None", argument has type "str")  [assignment]
+            project_id: str = None,
+                              ^~~~
+core/memory.py:111: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:111: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:112: error: Incompatible default for argument "metadata"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            metadata: Dict[str, Any] = None,
+                                       ^~~~
+core/memory.py:112: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:112: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:147: error: Incompatible default for argument "context" (default
+has type "None", argument has type "dict[str, Any]")  [assignment]
+            context: Dict[str, Any] = None,
+                                      ^~~~
+core/memory.py:147: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:147: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:148: error: Incompatible default for argument "project_id"
+(default has type "None", argument has type "str")  [assignment]
+            project_id: str = None,
+                              ^~~~
+core/memory.py:148: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:148: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:178: error: Incompatible default for argument "agent_name"
+(default has type "None", argument has type "str")  [assignment]
+    ...ef update_context(self, key: str, value: Any, agent_name: str = None):
+                                                                       ^~~~
+core/memory.py:178: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:178: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:199: error: Incompatible default for argument "key" (default has
+type "None", argument has type "str")  [assignment]
+        def get_context(self, key: str = None) -> Any:
+                                         ^~~~
+core/memory.py:199: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:199: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:209: error: Incompatible default for argument "interaction_type"
+(default has type "None", argument has type "str")  [assignment]
+    ...  self, agent_name: str, limit: int = 50, interaction_type: str = None
+                                                                         ^~~~
+core/memory.py:209: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:209: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:237: error: Argument 1 to "append" of "list" has incompatible
+type "int"; expected "str"  [arg-type]
+                    params.append(limit)
+                                  ^~~~~
+core/memory.py:318: error: Incompatible default for argument "agent_name"
+(default has type "None", argument has type "str")  [assignment]
+            self, query: str, agent_name: str = None, limit: int = 20
+                                                ^~~~
+core/memory.py:318: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:318: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/memory.py:346: error: Argument 1 to "append" of "list" has incompatible
+type "int"; expected "str"  [arg-type]
+                    params.append(limit)
+                                  ^~~~~
+core/memory.py:380: error: Need type annotation for "knowledge" (hint:
+"knowledge: dict[<type>, <type>] = ...")  [var-annotated]
+                    knowledge = {}
+                    ^~~~~~~~~
+core/memory.py:606: error: Incompatible default for argument "project_id"
+(default has type "None", argument has type "str")  [assignment]
+    ...f export_memory(self, file_path: str, project_id: str = None) -> bool:
+                                                               ^~~~
+core/memory.py:606: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/memory.py:606: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/learning_engine.py:454: error: "object" has no attribute "append" 
+[attr-defined]
+                    stats["quality_scores"].append(decision.quality_score)
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/learning_engine.py:456: error: "object" has no attribute "append" 
+[attr-defined]
+                        stats["processing_times"].append(decision.processi...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/learning_engine.py:459: error: Unsupported operand types for + ("object"
+and "int")  [operator]
+                        stats["successes"] += 1
+                        ^
+core/learning_engine.py:460: error: Unsupported operand types for + ("object"
+and "int")  [operator]
+                    stats["total"] += 1
+                    ^
+core/learning_engine.py:465: error: No overload variant of "mean" matches
+argument type "object"  [call-overload]
+                    "avg_quality_score": np.mean(stats["quality_scores"]),
+                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/learning_engine.py:465: note: Possible overload variants:
+core/learning_engine.py:465: note:     def mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]]] | float | _NestedSequence[float], axis: None = ..., dtype: None = ..., out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> floating[Any]
+core/learning_engine.py:465: note:     def mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex], axis: None = ..., dtype: None = ..., out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> complexfloating[Any, Any]
+core/learning_engine.py:465: note:     def mean(a: _SupportsArray[dtype[timedelta64[timedelta | int | None]]] | _NestedSequence[_SupportsArray[dtype[timedelta64[timedelta | int | None]]]], axis: None = ..., dtype: None = ..., out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> timedelta64[timedelta | int | None]
+core/learning_engine.py:465: note:     def [_ArrayT <: ndarray[Any, Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None, dtype: type[Any] | dtype[Any] | _SupportsDType[dtype[Any]] | tuple[Any, Any] | list[Any] | _DTypeDict | str | None, out: _ArrayT, keepdims: bool | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ArrayT
+core/learning_engine.py:465: note:     def [_ArrayT <: ndarray[Any, Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None = ..., dtype: type[Any] | dtype[Any] | _SupportsDType[dtype[Any]] | tuple[Any, Any] | list[Any] | _DTypeDict | str | None | None = ..., *, out: _ArrayT, keepdims: bool | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ArrayT
+core/learning_engine.py:465: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: None, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT
+core/learning_engine.py:465: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: None = ..., *, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., keepdims: Literal[False] | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT
+core/learning_engine.py:465: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None, keepdims: Literal[True, 1], *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> ndarray[tuple[Any, ...], dtype[_ScalarT]]
+core/learning_engine.py:465: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., *, keepdims: bool | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT | ndarray[tuple[Any, ...], dtype[_ScalarT]]
+core/learning_engine.py:465: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None = ..., *, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., keepdims: bool | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT | ndarray[tuple[Any, ...], dtype[_ScalarT]]
+core/learning_engine.py:465: note:     def mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None = ..., dtype: type[Any] | dtype[Any] | _SupportsDType[dtype[Any]] | tuple[Any, Any] | list[Any] | _DTypeDict | str | None | None = ..., out: None = ..., keepdims: bool | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> Any
+core/learning_engine.py:466: error: No overload variant of "mean" matches
+argument type "object"  [call-overload]
+                    "avg_processing_time": np.mean(stats["processing_times...
+                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/learning_engine.py:466: note: Possible overload variants:
+core/learning_engine.py:466: note:     def mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]]] | float | _NestedSequence[float], axis: None = ..., dtype: None = ..., out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> floating[Any]
+core/learning_engine.py:466: note:     def mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex], axis: None = ..., dtype: None = ..., out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> complexfloating[Any, Any]
+core/learning_engine.py:466: note:     def mean(a: _SupportsArray[dtype[timedelta64[timedelta | int | None]]] | _NestedSequence[_SupportsArray[dtype[timedelta64[timedelta | int | None]]]], axis: None = ..., dtype: None = ..., out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> timedelta64[timedelta | int | None]
+core/learning_engine.py:466: note:     def [_ArrayT <: ndarray[Any, Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None, dtype: type[Any] | dtype[Any] | _SupportsDType[dtype[Any]] | tuple[Any, Any] | list[Any] | _DTypeDict | str | None, out: _ArrayT, keepdims: bool | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ArrayT
+core/learning_engine.py:466: note:     def [_ArrayT <: ndarray[Any, Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None = ..., dtype: type[Any] | dtype[Any] | _SupportsDType[dtype[Any]] | tuple[Any, Any] | list[Any] | _DTypeDict | str | None | None = ..., *, out: _ArrayT, keepdims: bool | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ArrayT
+core/learning_engine.py:466: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: None, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., keepdims: Literal[False] | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT
+core/learning_engine.py:466: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: None = ..., *, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., keepdims: Literal[False] | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT
+core/learning_engine.py:466: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None, keepdims: Literal[True, 1], *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> ndarray[tuple[Any, ...], dtype[_ScalarT]]
+core/learning_engine.py:466: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., *, keepdims: bool | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT | ndarray[tuple[Any, ...], dtype[_ScalarT]]
+core/learning_engine.py:466: note:     def [_ScalarT <: generic[Any]] mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None = ..., *, dtype: type[_ScalarT] | dtype[_ScalarT] | _SupportsDType[dtype[_ScalarT]], out: None = ..., keepdims: bool | _NoValueType = ..., where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> _ScalarT | ndarray[tuple[Any, ...], dtype[_ScalarT]]
+core/learning_engine.py:466: note:     def mean(a: _SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | number[Any, int | float | complex]]]] | complex | _NestedSequence[complex] | _SupportsArray[dtype[object_]] | _NestedSequence[_SupportsArray[dtype[object_]]], axis: SupportsIndex | Sequence[SupportsIndex] | None = ..., dtype: type[Any] | dtype[Any] | _SupportsDType[dtype[Any]] | tuple[Any, Any] | list[Any] | _DTypeDict | str | None | None = ..., out: None = ..., keepdims: bool | _NoValueType = ..., *, where: _SupportsArray[dtype[numpy.bool[builtins.bool]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool]]]] | builtins.bool | _NestedSequence[builtins.bool] | _NoValueType = ...) -> Any
+core/learning_engine.py:469: error: Unsupported left operand type for /
+("object")  [operator]
+                    "success_rate": stats["successes"] / stats["total"],
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/learning_engine.py:488: error: Need type annotation for
+"grouped_decisions" (hint: "grouped_decisions: dict[<type>, <type>] = ...") 
+[var-annotated]
+            grouped_decisions = {}
+            ^~~~~~~~~~~~~~~~~
+core/learning_engine.py:514: error: Argument 1 to "meta_train" of "MAMLLearner"
+has incompatible type "list[list[tuple[list[float], float | None]]]"; expected
+"list[list[tuple[list[float], float]]]"  [arg-type]
+                result = self.meta_learner.meta_train(task_episodes)
+                                                      ^~~~~~~~~~~~~
+core/learning_engine.py:515: error: Incompatible types in assignment
+(expression has type "str", target has type "float | None")  [assignment]
+    ...   self.learning_metrics["last_meta_training"] = datetime.now().isofor...
+                                                        ^~~~~~~~~~~~~~~~~~~~~...
+core/learning_engine.py:564: error: Unsupported operand types for + ("None" and
+"int")  [operator]
+            self.learning_metrics["total_decisions"] += 1
+            ^
+core/learning_engine.py:564: note: Left operand is of type "float | None"
+core/learning_engine.py:646: error: Unsupported operand types for + ("None" and
+"int")  [operator]
+                    self.learning_metrics["successful_adaptations"] += 1
+                    ^
+core/learning_engine.py:646: note: Left operand is of type "float | None"
+core/learning_engine.py:792: error: Unsupported target for indexed assignment
+("dict[str, float] | str | float | None")  [index]
+                stats["model_performance_summary"][model] = model_summary
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/learning_engine.py:792: error: Incompatible types in assignment
+(expression has type "dict[str, Any]", target has type "float")  [assignment]
+                stats["model_performance_summary"][model] = model_summary
+                                                            ^~~~~~~~~~~~~
+core/consensus_validator.py:119: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/consensus_validator.py:660: error: Argument "final_quality_score" to
+"ConsensusResult" has incompatible type "floating[Any]"; expected "float" 
+[arg-type]
+                final_quality_score=mean_quality,
+                                    ^~~~~~~~~~~~
+core/consensus_validator.py:726: error: Argument "statistical_metrics" to
+"ConsensusResult" has incompatible type "dict[str, object]"; expected
+"dict[str, float]"  [arg-type]
+                statistical_metrics=combined_metrics,
+                                    ^~~~~~~~~~~~~~~~
+core/consensus_validator.py:784: error: Need type annotation for
+"domain_counts" (hint: "domain_counts: dict[<type>, <type>] = ...") 
+[var-annotated]
+            domain_counts = {}
+            ^~~~~~~~~~~~~
+core/consensus_validator.py:802: error: Incompatible types in assignment
+(expression has type "float", target has type "int")  [assignment]
+                    stats["passed"] / stats["total"] if stats["total"] > 0...
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/bandit_learning.py:23: error: Incompatible types in assignment (expression
+has type "None", variable has type Module)  [assignment]
+        np = None
+             ^~~~
+schemas/routing.py:436: error: Missing named argument "max_cost_per_task" for
+"ModelRouter"  [call-arg]
+    EXAMPLE_ROUTER = ModelRouter(available_models=MODEL_CAPABILITIES)
+                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+schemas/routing.py:436: error: Missing named argument "max_latency_ms" for
+"ModelRouter"  [call-arg]
+    EXAMPLE_ROUTER = ModelRouter(available_models=MODEL_CAPABILITIES)
+                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+schemas/ledgers.py:318: error: Missing named argument "estimated_duration" for
+"TaskLedger"  [call-arg]
+    EXAMPLE_TASK_LEDGER = TaskLedger(
+                          ^
+schemas/ledgers.py:318: error: Missing named argument "actual_duration" for
+"TaskLedger"  [call-arg]
+    EXAMPLE_TASK_LEDGER = TaskLedger(
+                          ^
+schemas/ledgers.py:318: error: Missing named argument "started_at" for
+"TaskLedger"  [call-arg]
+    EXAMPLE_TASK_LEDGER = TaskLedger(
+                          ^
+schemas/ledgers.py:318: error: Missing named argument "completed_at" for
+"TaskLedger"  [call-arg]
+    EXAMPLE_TASK_LEDGER = TaskLedger(
+                          ^
+schemas/ledgers.py:355: error: Missing named argument "estimated_effort" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:355: error: Missing named argument "actual_effort" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:355: error: Missing named argument "started_at" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:355: error: Missing named argument "completed_at" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:362: error: Missing named argument "estimated_effort" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:362: error: Missing named argument "actual_effort" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:362: error: Missing named argument "started_at" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+schemas/ledgers.py:362: error: Missing named argument "completed_at" for
+"WorkItem"  [call-arg]
+            WorkItem(
+            ^
+agents/base_agent.py:235: error: Incompatible default for argument "agent_id"
+(default has type "None", argument has type "str")  [assignment]
+            agent_id: str = None,
+                            ^~~~
+agents/base_agent.py:235: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:235: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:236: error: Incompatible default for argument
+"capabilities" (default has type "None", argument has type "AgentCapability") 
+[assignment]
+            capabilities: AgentCapability = None,
+                                            ^~~~
+agents/base_agent.py:236: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:236: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:237: error: Incompatible default for argument "name"
+(default has type "None", argument has type "str")  [assignment]
+            name: str = None,
+                        ^~~~
+agents/base_agent.py:237: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:237: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:238: error: Incompatible default for argument "role"
+(default has type "None", argument has type "str")  [assignment]
+            role: str = None,
+                        ^~~~
+agents/base_agent.py:238: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:238: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:239: error: Incompatible default for argument
+"specialization" (default has type "None", argument has type "str") 
+[assignment]
+            specialization: str = None,
+                                  ^~~~
+agents/base_agent.py:239: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:239: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:240: error: Incompatible default for argument "agent_type"
+(default has type "None", argument has type "AgentType")  [assignment]
+            agent_type: AgentType = None,
+                                    ^~~~
+agents/base_agent.py:240: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:240: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:250: error: Right operand of "and" is never evaluated 
+[unreachable]
+            if agent_id is None and capabilities is None:
+                                    ^~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:251: error: Statement is unreachable  [unreachable]
+                if name and agent_type:
+                ^
+agents/base_agent.py:283: error: Cannot determine type of "agent_id" 
+[has-type]
+                self.agent_id = agent_id
+                ^~~~~~~~~~~~~
+agents/base_agent.py:284: error: Cannot determine type of "capabilities" 
+[has-type]
+                self.capabilities = capabilities
+                ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:285: error: Cannot determine type of "name"  [has-type]
+                self.name = getattr(capabilities, "name", agent_id)
+                ^~~~~~~~~
+agents/base_agent.py:286: error: Cannot determine type of "role"  [has-type]
+                self.role = "Agent"
+                ^~~~~~~~~
+agents/base_agent.py:287: error: Cannot determine type of "specialization" 
+[has-type]
+                self.specialization = f"{capabilities.agent_type.value} ag...
+                ^~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:288: error: Cannot determine type of "agent_type" 
+[has-type]
+                self.agent_type = capabilities.agent_type
+                ^~~~~~~~~~~~~~~
+agents/base_agent.py:298: error: Cannot determine type of "agent_id" 
+[has-type]
+            logger.info(f"Initialized {self.__class__.__name__} with ID {s...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+agents/base_agent.py:312: error: Cannot determine type of "capabilities" 
+[has-type]
+                task_type in self.capabilities.primary_tasks
+                             ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:313: error: Cannot determine type of "capabilities" 
+[has-type]
+                or task_type in self.capabilities.secondary_tasks
+                                ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:316: error: Cannot determine type of "capabilities" 
+[has-type]
+            artifact_compatible = artifact_type in self.capabilities.produ...
+                                                   ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:323: error: Cannot determine type of "capabilities" 
+[has-type]
+            base_time = self.capabilities.avg_processing_time_minutes
+                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:363: error: Cannot determine type of "agent_id" 
+[has-type]
+                        f"Agent {self.agent_id} may not be optimal for {ag...
+                        ^~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:418: error: Cannot determine type of "capabilities" 
+[has-type]
+                not in self.capabilities.produces_artifacts
+                       ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:436: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/base_agent.py:437: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:443: error: Cannot determine type of "agent_id" 
+[has-type]
+                    "created_by": self.agent_id,
+                                  ^~~~~~~~~~~~~
+agents/base_agent.py:511: error: Cannot determine type of "agent_id" 
+[has-type]
+                "agent_id": self.agent_id,
+                            ^~~~~~~~~~~~~
+agents/base_agent.py:512: error: Cannot determine type of "capabilities" 
+[has-type]
+                "agent_type": self.capabilities.agent_type.value,
+                              ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:513: error: Cannot determine type of "capabilities" 
+[has-type]
+                "model_type": self.capabilities.model_type.value,
+                              ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:530: error: Cannot determine type of "capabilities" 
+[has-type]
+                        task.value for task in self.capabilities.primary_t...
+                                               ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:533: error: Cannot determine type of "capabilities" 
+[has-type]
+                        art.value for art in self.capabilities.produces_ar...
+                                             ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:535: error: Cannot determine type of "capabilities" 
+[has-type]
+                    "max_context_length": self.capabilities.max_context_le...
+                                          ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:540: error: Cannot determine type of "agent_id" 
+[has-type]
+            return f"{self.__class__.__name__}(id={self.agent_id}, model={...
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:540: error: Cannot determine type of "capabilities" 
+[has-type]
+    ...f.__class__.__name__}(id={self.agent_id}, model={self.capabilities.mod...
+                                                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:546: error: Cannot determine type of "orchestrator" 
+[has-type]
+                if self.orchestrator and hasattr(self.orchestrator, "call_...
+                   ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:547: error: Cannot determine type of "orchestrator" 
+[has-type]
+                    return self.orchestrator.call_model_sync(
+                           ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:548: error: Cannot determine type of "capabilities" 
+[has-type]
+                        self.capabilities.model_type.value,
+                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:555: error: Cannot determine type of "agent_id" 
+[has-type]
+                        f"No orchestrator available for {self.agent_id}, u...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:559: error: Cannot determine type of "agent_id" 
+[has-type]
+                logger.error(f"LLM call failed for {self.agent_id}: {e}")
+                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:564: error: Cannot determine type of "history"  [has-type]
+            self.history.append(
+            ^~~~~~~~~~~~
+agents/base_agent.py:569: error: Cannot determine type of "name"  [has-type]
+                    "agent": self.name,
+                             ^~~~~~~~~
+agents/base_agent.py:574: error: Cannot determine type of "history"  [has-type]
+            if len(self.history) > 50:
+                   ^~~~~~~~~~~~
+agents/base_agent.py:575: error: Cannot determine type of "history"  [has-type]
+                self.history = self.history[-50:]
+                ^~~~~~~~~~~~
+agents/base_agent.py:579: error: Cannot determine type of "name"  [has-type]
+            return f"""You are {self.name}, a {self.role} specializing in ...
+                   ^~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:579: error: Cannot determine type of "role"  [has-type]
+            return f"""You are {self.name}, a {self.role} specializing in ...
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:579: error: Cannot determine type of "specialization" 
+[has-type]
+            return f"""You are {self.name}, a {self.role} specializing in ...
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+agents/base_agent.py:584: error: Cannot determine type of "capabilities" 
+[has-type]
+    ...asattr(task, "value") else str(task) for task in self.capabilities.pri...
+                                                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:585: error: Cannot determine type of "capabilities" 
+[has-type]
+    ...f hasattr(art, "value") else str(art) for art in self.capabilities.pro...
+                                                        ^~~~~~~~~~~~~~~~~
+core/artifacts.py:575: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/artifacts.py:576: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/artifacts.py:649: error: Need type annotation for "type_counts" (hint:
+"type_counts: dict[<type>, <type>] = ...")  [var-annotated]
+            type_counts = {}
+            ^~~~~~~~~~~
+agents/claude_agent.py:72: error: Cannot determine type of "capabilities" 
+[has-type]
+            if len(agent_input.context) > self.capabilities.max_context_le...
+                                          ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:74: error: Cannot determine type of "capabilities" 
+[has-type]
+    ..."Context too long: {len(agent_input.context)} > {self.capabilities.max...
+                                                        ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:78: error: Cannot determine type of "capabilities" 
+[has-type]
+            if agent_input.requested_artifact not in self.capabilities.pro...
+                                                     ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:79: error: Item "None" of "ArtifactType | None" has no
+attribute "value"  [union-attr]
+                errors.append(f"Cannot produce {agent_input.requested_arti...
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+agents/claude_agent.py:105: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                    return ProcessingResult(
+                           ^
+agents/claude_agent.py:113: error: Missing named argument "error_message" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/claude_agent.py:128: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/claude_agent.py:149: error: Cannot determine type of "agent_id" 
+[has-type]
+                created_by=self.agent_id,
+                           ^~~~~~~~~~~~~
+agents/claude_agent.py:174: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:175: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:205: error: Cannot determine type of "agent_id" 
+[has-type]
+                created_by=self.agent_id,
+                           ^~~~~~~~~~~~~
+agents/claude_agent.py:228: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:229: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:258: error: Cannot determine type of "agent_id" 
+[has-type]
+                created_by=self.agent_id,
+                           ^~~~~~~~~~~~~
+agents/claude_agent.py:272: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:273: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:291: error: Cannot determine type of "agent_id" 
+[has-type]
+                "created_by": self.agent_id,
+                              ^~~~~~~~~~~~~
+agents/claude_agent.py:330: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:331: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+core/router.py:119: error: Missing named argument "max_cost_per_task" for
+"ModelRouter"  [call-arg]
+            self.model_router = ModelRouter(
+                                ^
+core/router.py:119: error: Missing named argument "max_latency_ms" for
+"ModelRouter"  [call-arg]
+            self.model_router = ModelRouter(
+                                ^
+core/router.py:377: error: Missing named argument "remaining_budget" for
+"RoutingContext"  [call-arg]
+            context = RoutingContext(
+                      ^
+core/router.py:377: error: Missing named argument "max_latency_tolerance" for
+"RoutingContext"  [call-arg]
+            context = RoutingContext(
+                      ^
+core/router.py:527: error: Need type annotation for "model_usage" (hint:
+"model_usage: dict[<type>, <type>] = ...")  [var-annotated]
+            model_usage = {}
+            ^~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "started_at" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "completed_at" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "progress_ledger" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:197: error: Missing named argument "caused_by_event" for
+"WorkflowEvent"  [call-arg]
+            event = WorkflowEvent(
+                    ^
+core/orchestrator.py:233: error: Missing named argument "task_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "agent_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "correlation_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "caused_by_event" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:545: error: Incompatible types in assignment (expression
+has type "dict[str, Any]", target has type "ArtifactBase")  [assignment]
+            self.state.produced_artifacts[artifact_id] = artifact_data
+                                                         ^~~~~~~~~~~~~
+core/model_router.py:561: error: Need type annotation for "summary" (hint:
+"summary: dict[<type>, <type>] = ...")  [var-annotated]
+                    summary = {}
+                    ^~~~~~~
+core/artifact_handler.py:154: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/artifact_handler.py:155: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/artifact_handler.py:408: error: Incompatible types in assignment
+(expression has type "float", variable has type "int")  [assignment]
+                        nested_count += len(value) * 0.1  # Small penalty ...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/artifact_handler.py:474: error: "Sequence[str]" has no attribute "append" 
+[attr-defined]
+                        impact["required_updates"].append("api_documentati...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/handoff_protocol.py:329: error: No overload variant of "set" matches
+argument type "object"  [call-overload]
+            can_produce = set(from_capabilities.get("produces", []))
+                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/handoff_protocol.py:329: note: Possible overload variants:
+core/handoff_protocol.py:329: note:     def [_T] set(self) -> set[_T]
+core/handoff_protocol.py:329: note:     def [_T] set(self, Iterable[_T], /) -> set[_T]
+core/handoff_protocol.py:337: error: No overload variant of "set" matches
+argument type "object"  [call-overload]
+            can_consume = set(to_capabilities.get("consumes", []))
+                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/handoff_protocol.py:337: note: Possible overload variants:
+core/handoff_protocol.py:337: note:     def [_T] set(self) -> set[_T]
+core/handoff_protocol.py:337: note:     def [_T] set(self, Iterable[_T], /) -> set[_T]
+core/handoff_protocol.py:483: error: "object" has no attribute "__iter__";
+maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+    ...               "produces": [art.value for art in capabilities.get("pro...
+                                                        ^~~~~~~~~~~~~~~~~~~~~...
+core/handoff_protocol.py:484: error: "object" has no attribute "__iter__";
+maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+    ...               "consumes": [art.value for art in capabilities.get("con...
+                                                        ^~~~~~~~~~~~~~~~~~~~~...
+core/handoff_protocol.py:579: error: Need type annotation for "error_counts"
+(hint: "error_counts: dict[<type>, <type>] = ...")  [var-annotated]
+            error_counts = {}
+            ^~~~~~~~~~~~
+core/conflict_resolver.py:255: error: Need type annotation for "conflicts"
+(hint: "conflicts: list[<type>] = ...")  [var-annotated]
+            conflicts = []
+            ^~~~~~~~~
+core/conflict_resolver.py:723: error: Argument "key" to "max" has incompatible
+type overloaded function; expected
+"Callable[[str], SupportsDunderLT[Any] | SupportsDunderGT[Any]]"  [arg-type]
+                winning_artifact_id = max(weights, key=weights.get)
+                                                       ^~~~~~~~~~~
+core/conflict_resolver.py:1003: error: Need type annotation for
+"conflict_types" (hint: "conflict_types: dict[<type>, <type>] = ...") 
+[var-annotated]
+            conflict_types = {}
+            ^~~~~~~~~~~~~~
+core/conflict_resolver.py:1010: error: Need type annotation for
+"severity_levels" (hint: "severity_levels: dict[<type>, <type>] = ...") 
+[var-annotated]
+            severity_levels = {}
+            ^~~~~~~~~~~~~~~
+core/conflict_resolver.py:1040: error: Incompatible types in assignment
+(expression has type "float", target has type "int")  [assignment]
+                strategy_stats[strategy]["avg_quality"] += resolution.reso...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/conflict_resolver.py:1046: error: Incompatible types in assignment
+(expression has type "float", target has type "int")  [assignment]
+                    strategy_stats[strategy]["success"] / count
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/conflict_resolver.py:1049: error: Incompatible types in assignment
+(expression has type "float", target has type "int")  [assignment]
+                    strategy_stats[strategy]["avg_quality"] / count
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bus.py:14: error: Incompatible types in assignment (expression has type "None",
+variable has type "float")  [assignment]
+        timestamp: float = None
+                           ^~~~
+bus.py:22: error: Missing return statement  [empty-body]
+        async def publish(self, event: Event) -> str: ...
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator_v2.py:60: error: Incompatible default for argument
+"dependencies" (default has type "None", argument has type "list[str]") 
+[assignment]
+            dependencies: List[str] = None,
+                                      ^~~~
+core/orchestrator_v2.py:60: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/orchestrator_v2.py:60: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/orchestrator_v2.py:95: error: Incompatible default for argument
+"artifacts" (default has type "None", argument has type "list[ArtifactBase]") 
+[assignment]
+    ..._id: str, output: Dict[str, Any], artifacts: List[ArtifactBase] = None
+                                                                         ^~~~
+core/orchestrator_v2.py:95: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/orchestrator_v2.py:95: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/orchestrator_v2.py:125: error: Incompatible default for argument "task_id"
+(default has type "None", argument has type "str")  [assignment]
+    ...    self, artifact: ArtifactBase, created_by: str, task_id: str = None
+                                                                         ^~~~
+core/orchestrator_v2.py:125: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/orchestrator_v2.py:125: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/orchestrator_v2.py:133: error: "ArtifactBase" has no attribute "id" 
+[attr-defined]
+                    "artifact_id": artifact.id,
+                                   ^~~~~~~~~~~
+core/orchestrator_v2.py:134: error: "ArtifactBase" has no attribute "type" 
+[attr-defined]
+                    "artifact_type": artifact.type.value,
+                                     ^~~~~~~~~~~~~
+core/orchestrator_v2.py:138: error: "ArtifactBase" has no attribute "content" 
+[attr-defined]
+                    "content": artifact.content,
+                               ^~~~~~~~~~~~~~~~
+core/orchestrator_v2.py:139: error: "ArtifactBase" has no attribute "metadata" 
+[attr-defined]
+                    "metadata": artifact.metadata,
+                                ^~~~~~~~~~~~~~~~~
+core/orchestrator_v2.py:145: error: "ArtifactBase" has no attribute "id" 
+[attr-defined]
+            logger.info(f"🎨 Artifact published: {artifact.id} -> {message_...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:124: error: "BaseBus" has no attribute
+"create_consumer_group"  [attr-defined]
+            await self.event_bus.create_consumer_group(stream_type, group_...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:128: error: "BaseBus" has no attribute "consume_stream"
+ [attr-defined]
+                    events = await self.event_bus.consume_stream(
+                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:233: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/event_streaming.py:313: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/event_streaming.py:314: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/event_streaming.py:315: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/event_streaming.py:338: error: Missing named argument "agent_id" for
+"StreamEvent"  [call-arg]
+            enhanced_event = StreamEvent(
+                             ^
+core/event_streaming.py:338: error: Missing named argument "task_id" for
+"StreamEvent"  [call-arg]
+            enhanced_event = StreamEvent(
+                             ^
+core/event_streaming.py:338: error: Missing named argument "artifact_id" for
+"StreamEvent"  [call-arg]
+            enhanced_event = StreamEvent(
+                             ^
+core/event_streaming.py:371: error: Function "builtins.callable" is not valid
+as a type  [valid-type]
+        async def consume_events(self, stream: str, callback: callable):
+                                                              ^
+core/event_streaming.py:371: note: Perhaps you meant "typing.Callable" instead of "callable"?
+core/event_streaming.py:394: error: callable? not callable  [misc]
+                        await callback(event)
+                              ^~~~~~~~~~~~~~~
+core/event_streaming.py:461: error: Need type annotation for "ui_update" 
+[var-annotated]
+            ui_update = {
+                        ^
+core/event_streaming.py:473: error: Item "dict[str, Any]" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("agent_status_panel")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:473: error: Item "str" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("agent_status_panel")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:473: error: Item "None" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("agent_status_panel")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:474: error: Item "dict[str, Any]" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("live_activity_feed")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:474: error: Item "str" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("live_activity_feed")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:474: error: Item "None" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("live_activity_feed")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:477: error: Item "dict[str, Any]" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("artifact_timeline")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:477: error: Item "str" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("artifact_timeline")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:477: error: Item "None" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("artifact_timeline")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:478: error: Item "dict[str, Any]" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("progress_indicators")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:478: error: Item "str" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("progress_indicators")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:478: error: Item "None" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("progress_indicators")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:481: error: Item "dict[str, Any]" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("completion_metrics")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:481: error: Item "str" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("completion_metrics")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:481: error: Item "None" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("completion_metrics")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:482: error: Item "dict[str, Any]" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("collaboration_summary")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:482: error: Item "str" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("collaboration_summary")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:482: error: Item "None" of
+"list[Any] | dict[str, Any] | str | None" has no attribute "append" 
+[union-attr]
+                ui_update["ui_components"].append("collaboration_summary")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:485: error: Missing named argument "agent_id" for
+"StreamEvent"  [call-arg]
+            ui_event = StreamEvent(
+                       ^
+core/event_streaming.py:485: error: Missing named argument "task_id" for
+"StreamEvent"  [call-arg]
+            ui_event = StreamEvent(
+                       ^
+core/event_streaming.py:485: error: Missing named argument "artifact_id" for
+"StreamEvent"  [call-arg]
+            ui_event = StreamEvent(
+                       ^
+core/event_streaming.py:627: error: Missing named argument "agent_id" for
+"StreamEvent"  [call-arg]
+            workflow_event = StreamEvent(
+                             ^
+core/event_streaming.py:627: error: Missing named argument "task_id" for
+"StreamEvent"  [call-arg]
+            workflow_event = StreamEvent(
+                             ^
+core/event_streaming.py:627: error: Missing named argument "artifact_id" for
+"StreamEvent"  [call-arg]
+            workflow_event = StreamEvent(
+                             ^
+core/event_streaming.py:637: error: "BaseBus" has no attribute "publish_event" 
+[attr-defined]
+            await self.event_bus.publish_event(EventStreamType.TASKS, work...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:650: error: Missing named argument "task_id" for
+"StreamEvent"  [call-arg]
+            event = StreamEvent(
+                    ^
+core/event_streaming.py:663: error: "BaseBus" has no attribute "publish_event" 
+[attr-defined]
+            await self.event_bus.publish_event(EventStreamType.ARTIFACTS, ...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:670: error: "BaseBus" has no attribute "replay_events" 
+[attr-defined]
+                async for event in self.event_bus.replay_events(
+                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:690: error: Unsupported target for indexed assignment
+("Collection[Collection[str]]")  [index]
+                stats["stream_info"][stream_type.value] = self.event_bus.g...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/event_streaming.py:690: error: "BaseBus" has no attribute
+"get_stream_info"  [attr-defined]
+    ...       stats["stream_info"][stream_type.value] = self.event_bus.get_st...
+                                                        ^~~~~~~~~~~~~~~~~~~~~...
+core/quality_cascade.py:132: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/quality_cascade.py:187: error: Unexpected keyword argument "data" for
+"StreamEvent"  [call-arg]
+                    StreamEvent(
+                    ^
+core/quality_cascade.py:189: error: Argument "event_type" to "StreamEvent" has
+incompatible type "str"; expected "EventType"  [arg-type]
+                        event_type="cascade_started",
+                                   ^~~~~~~~~~~~~~~~~
+core/quality_cascade.py:387: error: Item "None" of "QualityMetrics | None" has
+no attribute "overall_score"  [union-attr]
+                base_score = cascade_artifact.quality_metrics.overall_scor...
+                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/quality_cascade.py:590: error: Need type annotation for "stage_counts"
+(hint: "stage_counts: dict[<type>, <type>] = ...")  [var-annotated]
+            stage_counts = {}
+            ^~~~~~~~~~~~
+core/quality_cascade.py:591: error: Need type annotation for
+"complexity_counts" (hint: "complexity_counts: dict[<type>, <type>] = ...") 
+[var-annotated]
+            complexity_counts = {}
+            ^~~~~~~~~~~~~~~~~
+core/progress_tracker.py:91: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/progress_tracker.py:92: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/progress_tracker.py:93: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/progress_tracker.py:96: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/progress_tracker.py:97: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/progress_tracker.py:154: error: Unsupported operand types for + ("None"
+and "timedelta")  [operator]
+            progress.estimated_completion = progress.start_time + timedelt...
+                                            ^
+core/progress_tracker.py:154: note: Left operand is of type "datetime | None"
+core/progress_tracker.py:154: error: Incompatible types in assignment
+(expression has type "datetime | timedelta", variable has type
+"datetime | None")  [assignment]
+            progress.estimated_completion = progress.start_time + timedelt...
+                                            ^
+core/progress_tracker.py:327: error: Missing named argument "agent_id" for
+"StreamEvent"  [call-arg]
+            progress_update = StreamEvent(
+                              ^
+core/progress_tracker.py:327: error: Missing named argument "task_id" for
+"StreamEvent"  [call-arg]
+            progress_update = StreamEvent(
+                              ^
+core/progress_tracker.py:327: error: Missing named argument "artifact_id" for
+"StreamEvent"  [call-arg]
+            progress_update = StreamEvent(
+                              ^
+core/progress_tracker.py:529: error: Function "builtins.callable" is not valid
+as a type  [valid-type]
+    ...ef subscribe_to_updates(self, subscriber_id: str, callback: callable):
+                                                                   ^
+core/progress_tracker.py:529: note: Perhaps you meant "typing.Callable" instead of "callable"?
+core/intelligent_router.py:72: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/intelligent_router.py:73: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+agents/live_agent_workers.py:101: error: "type[ModelType]" has no attribute
+"CLAUDE"  [attr-defined]
+            model_type: ModelType = ModelType.CLAUDE,
+                                    ^~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:105: error: Too many arguments for "__init__" of
+"StreamConsumer"  [call-arg]
+            super().__init__(bus, f"{agent_id}_worker")
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:105: error: Argument 1 to "__init__" of
+"StreamConsumer" has incompatible type "BaseBus"; expected "str"  [arg-type]
+            super().__init__(bus, f"{agent_id}_worker")
+                             ^~~
+agents/live_agent_workers.py:109: error: Need type annotation for
+"task_assignments" (hint: "task_assignments: dict[<type>, <type>] = ...") 
+[var-annotated]
+            self.task_assignments = {}  # Track assigned tasks
+            ^~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:132: error: Argument 1 to "_can_handle_task_type"
+of "LiveAgentWorker" has incompatible type "Any | None"; expected "str" 
+[arg-type]
+            if self._can_handle_task_type(task_type):
+                                          ^~~~~~~~~
+agents/live_agent_workers.py:136: error: Missing named argument "artifact_id"
+for "StreamEvent"  [call-arg]
+                interest_event = StreamEvent(
+                                 ^
+agents/live_agent_workers.py:149: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+                await self.event_bus.publish_event(
+                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:167: error: Missing named argument "artifact_id"
+for "StreamEvent"  [call-arg]
+            start_event = StreamEvent(
+                          ^
+agents/live_agent_workers.py:175: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+            await self.event_bus.publish_event(EventStreamType.TASKS, star...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:188: error: Item "None" of "AgentOutput | None"
+has no attribute "artifact"  [union-attr]
+                        artifact_id=result.output.artifact["artifact_id"],
+                                    ^~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:189: error: Item "None" of "AgentOutput | None"
+has no attribute "artifact"  [union-attr]
+                        payload=result.output.artifact,
+                                ^~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:194: error: Item "None" of "AgentOutput | None"
+has no attribute "quality_score"  [union-attr]
+                            "quality_score": result.output.quality_score,
+                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:195: error: Item "None" of "AgentOutput | None"
+has no attribute "confidence"  [union-attr]
+                            "confidence": result.output.confidence,
+                                          ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:199: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+                    await self.event_bus.publish_event(
+                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:204: error: Missing named argument "artifact_id"
+for "StreamEvent"  [call-arg]
+                    completion_event = StreamEvent(
+                                       ^
+agents/live_agent_workers.py:211: error: Item "None" of "AgentOutput | None"
+has no attribute "artifact"  [union-attr]
+                            "artifact_id": result.output.artifact["artifac...
+                                           ^~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:212: error: Item "None" of "AgentOutput | None"
+has no attribute "quality_score"  [union-attr]
+                            "quality_score": result.output.quality_score,
+                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:216: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+                    await self.event_bus.publish_event(
+                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:226: error: Item "None" of "AgentOutput | None"
+has no attribute "quality_score"  [union-attr]
+                        quality_score=result.output.quality_score,
+                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:234: error: Argument 3 to "_handle_task_failure"
+of "LiveAgentWorker" has incompatible type "str | None"; expected "str" 
+[arg-type]
+    ...                   event.correlation_id, task_id, result.error_message
+                                                         ^~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:249: error: Missing named argument "artifact_id"
+for "StreamEvent"  [call-arg]
+            failure_event = StreamEvent(
+                            ^
+agents/live_agent_workers.py:257: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+            await self.event_bus.publish_event(EventStreamType.TASKS, fail...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:364: error: Item "ThinkingBlock" of
+"TextBlock | ThinkingBlock | RedactedThinkingBlock | ToolUseBlock | ServerToolUseBlock | WebSearchToolResultBlock"
+has no attribute "text"  [union-attr]
+                content = response.content[0].text if response.content els...
+                          ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:364: error: Item "RedactedThinkingBlock" of
+"TextBlock | ThinkingBlock | RedactedThinkingBlock | ToolUseBlock | ServerToolUseBlock | WebSearchToolResultBlock"
+has no attribute "text"  [union-attr]
+                content = response.content[0].text if response.content els...
+                          ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:364: error: Item "ToolUseBlock" of
+"TextBlock | ThinkingBlock | RedactedThinkingBlock | ToolUseBlock | ServerToolUseBlock | WebSearchToolResultBlock"
+has no attribute "text"  [union-attr]
+                content = response.content[0].text if response.content els...
+                          ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:364: error: Item "ServerToolUseBlock" of
+"TextBlock | ThinkingBlock | RedactedThinkingBlock | ToolUseBlock | ServerToolUseBlock | WebSearchToolResultBlock"
+has no attribute "text"  [union-attr]
+                content = response.content[0].text if response.content els...
+                          ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:364: error: Item "WebSearchToolResultBlock" of
+"TextBlock | ThinkingBlock | RedactedThinkingBlock | ToolUseBlock | ServerToolUseBlock | WebSearchToolResultBlock"
+has no attribute "text"  [union-attr]
+                content = response.content[0].text if response.content els...
+                          ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:397: error: Missing named argument "error_message"
+for "ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/live_agent_workers.py:411: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/live_agent_workers.py:634: error: Argument 2 to "_create_code_artifact"
+of "GPT4Worker" has incompatible type "str | None"; expected "str"  [arg-type]
+                artifact = self._create_code_artifact(task_data, content)
+                                                                 ^~~~~~~
+agents/live_agent_workers.py:649: error: Missing named argument "error_message"
+for "ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/live_agent_workers.py:663: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/live_agent_workers.py:806: error: Missing named argument "error_message"
+for "ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/live_agent_workers.py:815: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/live_agent_workers.py:876: error: Need type annotation for
+"task_assignments" (hint: "task_assignments: dict[<type>, <type>] = ...") 
+[var-annotated]
+            self.task_assignments = {}
+            ^~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:999: error: Argument "key" to "max" has
+incompatible type "Callable[[dict[str, object]], object]"; expected
+"Callable[[dict[str, object]], SupportsDunderLT[Any] | SupportsDunderGT[Any]]" 
+[arg-type]
+            best_candidate = max(candidates, key=lambda c: c["score"])
+                                                 ^
+agents/live_agent_workers.py:999: error: Incompatible return value type (got
+"object", expected "SupportsDunderLT[Any] | SupportsDunderGT[Any]") 
+[return-value]
+            best_candidate = max(candidates, key=lambda c: c["score"])
+                                                           ^~~~~~~~~~
+agents/live_agent_workers.py:1007: error: Missing named argument "artifact_id"
+for "StreamEvent"  [call-arg]
+            assignment_event = StreamEvent(
+                               ^
+agents/live_agent_workers.py:1010: error: "object" has no attribute "agent_id" 
+[attr-defined]
+                agent_id=selected_worker.agent_id,
+                         ^~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:1021: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+            await self.event_bus.publish_event(EventStreamType.TASKS, assi...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/live_agent_workers.py:1023: error: "object" has no attribute "agent_id" 
+[attr-defined]
+            return selected_worker.agent_id
+                   ^~~~~~~~~~~~~~~~~~~~~~~~
+core/model_orchestrator.py:64: error: Need type annotation for "response_times"
+(hint: "response_times: list[<type>] = ...")  [var-annotated]
+            self.response_times = []
+            ^~~~~~~~~~~~~~~~~~~
+core/model_orchestrator.py:69: error: Incompatible types in assignment
+(expression has type "datetime", variable has type "None")  [assignment]
+            self.last_used = datetime.now()
+                             ^~~~~~~~~~~~~~
+core/model_orchestrator.py:218: error: Incompatible default for argument
+"task_id" (default has type "None", argument has type "str")  [assignment]
+            task_id: str = None,
+                           ^~~~
+core/model_orchestrator.py:218: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/model_orchestrator.py:218: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/model_orchestrator.py:310: error: Incompatible default for argument
+"models" (default has type "None", argument has type "list[str]")  [assignment]
+            self, question: str, models: List[str] = None, consensus_thres...
+                                                     ^~~~
+core/model_orchestrator.py:310: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/model_orchestrator.py:310: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/model_orchestrator.py:314: error: Statement is unreachable  [unreachable]
+                models = [
+                ^
+core/model_orchestrator.py:359: error: Value of type
+"dict[str, Any] | BaseException" is not indexable  [index]
+                    responses[model_name] = result["content"]
+                                            ^~~~~~~~~~~~~~~~~
+core/model_orchestrator.py:360: error: Value of type
+"dict[str, Any] | BaseException" is not indexable  [index]
+                    valid_responses.append(result["content"])
+                                           ^~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:56: error: Need type annotation for
+"workflow_steps" (hint: "workflow_steps: list[<type>] = ...")  [var-annotated]
+            self.workflow_steps = []
+            ^~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:57: error: Need type annotation for
+"agent_communications" (hint: "agent_communications: list[<type>] = ...") 
+[var-annotated]
+            self.agent_communications = []
+            ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:58: error: Need type annotation for
+"project_outputs"  [var-annotated]
+            self.project_outputs = {
+                                   ^
+core/workflow_orchestrator.py:65: error: Need type annotation for
+"collaboration_log" (hint: "collaboration_log: list[<type>] = ...") 
+[var-annotated]
+            self.collaboration_log = []
+            ^~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:321: error: Value of type "str | None" is not
+indexable  [index]
+                        "output_summary": step.output[:200] + "..."
+                                          ^~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:322: error: Argument 1 to "len" has incompatible
+type "str | None"; expected "Sized"  [arg-type]
+                        if len(step.output) > 200
+                               ^~~~~~~~~~~
+core/workflow_orchestrator.py:343: error: Incompatible types in assignment
+(expression has type "dict[str, Any]", variable has type "None")  [assignment]
+            self.current_project = self.analyze_project_requirements(
+                                   ^
+core/workflow_orchestrator.py:348: error: Argument 1 to
+"create_intelligent_workflow" of "WorkflowOrchestrator" has incompatible type
+"None"; expected "dict[str, Any]"  [arg-type]
+    ...orkflow_steps = self.create_intelligent_workflow(self.current_project)
+                                                        ^~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:351: error: Need type annotation for
+"execution_context"  [var-annotated]
+            execution_context = {
+                                ^
+core/workflow_orchestrator.py:356: error: Need type annotation for
+"completed_steps" (hint: "completed_steps: list[<type>] = ...")  [var-annotated]
+            completed_steps = []
+            ^~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:398: error: Item "None" of "list[Any] | None" has
+no attribute "append"  [union-attr]
+                            execution_context["collaboration_history"].app...
+                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:437: error: Item "None" of
+"dict[Any, Any] | None" has no attribute "update"  [union-attr]
+                self.project_outputs["code_files"].update(result.get("file...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:439: error: Item "None" of
+"dict[Any, Any] | None" has no attribute "update"  [union-attr]
+                self.project_outputs["ui_designs"].update(result.get("file...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:441: error: Item "None" of
+"dict[Any, Any] | None" has no attribute "update"  [union-attr]
+                self.project_outputs["test_suites"].update(result.get("fil...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:443: error: Unsupported target for indexed
+assignment ("dict[Any, Any] | None")  [index]
+                self.project_outputs["debug_reports"][datetime.now().isofo...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/workflow_orchestrator.py:451: error: Generator has incompatible item type
+"int"; expected "bool"  [misc]
+                len(files)
+                ^~~~~~~~~~
+core/workflow_orchestrator.py:451: error: Argument 1 to "len" has incompatible
+type "dict[Any, Any] | None"; expected "Sized"  [arg-type]
+                len(files)
+                    ^~~~~
+core/agents/project_manager_agent.py:54: error: Signature of "_validate_input"
+incompatible with supertype "BaseAgent"  [override]
+        def _validate_input(
+        ^
+core/agents/project_manager_agent.py:54: note:      Superclass:
+core/agents/project_manager_agent.py:54: note:          def _validate_input(self, agent_input: Any) -> list[str]
+core/agents/project_manager_agent.py:54: note:      Subclass:
+core/agents/project_manager_agent.py:54: note:          def _validate_input(self, request: Any, context: dict[str, Any] | None = ...) -> None
+core/agents/project_manager_agent.py:86: error: Cannot determine type of
+"orchestrator"  [has-type]
+                    opinions[label] = self.orchestrator.call_model_sync(mo...
+                                      ^~~~~~~~~~~~~~~~~
+core/agents/project_manager_agent.py:121: error: Cannot determine type of
+"name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+core/agents/project_manager_agent.py:148: error: Cannot determine type of
+"name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+core/ai_clients.py:231: error: Statement is unreachable  [unreachable]
+            try:
+            ^
+core/ai_clients.py:309: error: Statement is unreachable  [unreachable]
+            try:
+            ^
+core/ai_clients.py:394: error: Statement is unreachable  [unreachable]
+            try:
+            ^
+core/ai_clients.py:480: error: Statement is unreachable  [unreachable]
+                available.extend([AgentType.PROJECT_MANAGER, AgentType.DEB...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/ai_clients.py:483: error: Statement is unreachable  [unreachable]
+                available.extend([AgentType.CODE_GENERATOR, AgentType.TEST...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/ai_clients.py:486: error: Statement is unreachable  [unreachable]
+                available.append(AgentType.UI_DESIGNER)
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/real_execution_engine.py:42: error: Need type annotation for
+"current_artifacts" (hint: "current_artifacts: list[<type>] = ...") 
+[var-annotated]
+            self.current_artifacts = []
+            ^~~~~~~~~~~~~~~~~~~~~~
+core/real_execution_engine.py:111: error: Incompatible types in assignment
+(expression has type "str", variable has type "None")  [assignment]
+            self.execution_id = f"real_execution_{datetime.now().strftime(...
+                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/real_execution_engine.py:310: error: Incompatible types in assignment
+(expression has type "str", variable has type "None")  [assignment]
+                f"simple_execution_{datetime.now().strftime('%Y%m%d_%H%M%S...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/real_execution_engine.py:406: error: Statement is unreachable 
+[unreachable]
+                response = self.ai_clients.openai_client.chat.completions....
+                ^
+core/real_execution_engine.py:650: error: Statement is unreachable 
+[unreachable]
+                return f"🤖 **REAL AI {title} RESULT**\n\n{str(artifact)}\n...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/real_execution_engine.py:657: error: Statement is unreachable 
+[unreachable]
+                available.extend(["Project Manager (Claude)", "Debugger (C...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/real_execution_engine.py:659: error: Statement is unreachable 
+[unreachable]
+                available.extend(["Code Generator (GPT-4)", "Test Writer (...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/real_execution_engine.py:661: error: Statement is unreachable 
+[unreachable]
+                available.append("UI Designer (Gemini)")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/parallel_execution.py:69: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/parallel_execution.py:70: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/parallel_execution.py:538: error: Missing named argument "agent_id" for
+"StreamEvent"  [call-arg]
+            StreamEvent(
+            ^
+core/parallel_execution.py:538: error: Missing named argument "task_id" for
+"StreamEvent"  [call-arg]
+            StreamEvent(
+            ^
+core/parallel_execution.py:538: error: Missing named argument "artifact_id" for
+"StreamEvent"  [call-arg]
+            StreamEvent(
+            ^
+core/parallel_execution.py:595: error: List comprehension has incompatible type
+List[dict[str, Any] | None]; expected List[dict[str, Any]]  [misc]
+                self.get_execution_status(execution_id)
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/live_orchestrator.py:128: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+            await self.event_bus.publish_event(EventStreamType.TASKS, proj...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/live_orchestrator.py:421: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+                    await self.event_bus.publish_event(EventStreamType.TAS...
+                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/live_orchestrator.py:500: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+                await self.event_bus.publish_event(EventStreamType.TASKS, ...
+                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/live_orchestrator.py:555: error: "BaseBus" has no attribute
+"publish_event"  [attr-defined]
+            await self.event_bus.publish_event(EventStreamType.TASKS, comp...
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/live_orchestrator.py:644: error: List comprehension has incompatible type
+List[dict[str, Any] | None]; expected List[dict[str, Any]]  [misc]
+                self.get_live_project_status(correlation_id)
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Found 306 errors in 29 files (checked 31 source files)

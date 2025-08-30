@@ -151,7 +151,12 @@ class EventSourcedOrchestrator:
     def __init__(self, workflow_id: str):
         self.workflow_id = workflow_id
         self.events: List[WorkflowEvent] = []
-        self.state = OrchestratorState(workflow_id=workflow_id)
+        self.state = OrchestratorState(
+            workflow_id=workflow_id,
+            started_at=None,
+            completed_at=None,
+            progress_ledger=None,
+        )
         self.event_handlers: Dict[EventType, List[Callable]] = defaultdict(list)
         self.snapshots: Dict[
             int, OrchestratorState
@@ -201,6 +206,7 @@ class EventSourcedOrchestrator:
             agent_id=agent_id,
             data=data,
             correlation_id=correlation_id,
+            caused_by_event=None,
         )
 
         self.events.append(event)
@@ -234,6 +240,10 @@ class EventSourcedOrchestrator:
             event_type=EventType.ERROR_OCCURRED,
             workflow_id=self.workflow_id,
             data=error_data,
+            task_id=None,
+            agent_id=None,
+            correlation_id=None,
+            caused_by_event=None,
         )
         self.events.append(error_event)
 
@@ -538,11 +548,15 @@ class EventSourcedOrchestrator:
 
     def _handle_artifact_produced(self, event: WorkflowEvent):
         """Handle artifact produced event"""
+        # Local import keeps this patch minimal and avoids touching top import blocks.
+        from typing import cast
         artifact_data = event.data
         artifact_id = artifact_data["artifact_id"]
 
         # Store artifact (would need factory to reconstruct proper type)
-        self.state.produced_artifacts[artifact_id] = artifact_data
+        # Static typing only: until a real factory constructs an ArtifactBase from the dict,
+        # tell mypy that we are intentionally placing an ArtifactBase-shaped object here.
+        self.state.produced_artifacts[artifact_id] = cast(ArtifactBase, artifact_data)
 
         # Update task with produced artifact
         if event.task_id and event.task_id in self.state.tasks:

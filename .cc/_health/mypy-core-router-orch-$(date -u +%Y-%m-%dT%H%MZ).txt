@@ -1,0 +1,55 @@
+core/artifacts.py:575: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/artifacts.py:576: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/orchestrator.py:154: error: Missing named argument "started_at" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "completed_at" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "progress_ledger" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:197: error: Missing named argument "caused_by_event" for
+"WorkflowEvent"  [call-arg]
+            event = WorkflowEvent(
+                    ^
+core/orchestrator.py:233: error: Missing named argument "task_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "agent_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "correlation_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "caused_by_event" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:545: error: Incompatible types in assignment (expression
+has type "dict[str, Any]", target has type "ArtifactBase")  [assignment]
+            self.state.produced_artifacts[artifact_id] = artifact_data
+                                                         ^~~~~~~~~~~~~
+core/router.py:119: error: Missing named argument "max_cost_per_task" for
+"ModelRouter"  [call-arg]
+            self.model_router = ModelRouter(
+                                ^
+core/router.py:119: error: Missing named argument "max_latency_ms" for
+"ModelRouter"  [call-arg]
+            self.model_router = ModelRouter(
+                                ^
+core/router.py:377: error: Missing named argument "remaining_budget" for
+"RoutingContext"  [call-arg]
+            context = RoutingContext(
+                      ^
+core/router.py:377: error: Missing named argument "max_latency_tolerance" for
+"RoutingContext"  [call-arg]
+            context = RoutingContext(
+                      ^
+Found 13 errors in 2 files (checked 2 source files)

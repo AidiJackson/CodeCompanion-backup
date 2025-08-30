@@ -137,7 +137,8 @@ class DatabaseManager:
                 params.extend([f"%{task_id}%", f"%{task_id}%"])
 
             query += " ORDER BY created_at DESC LIMIT ?"
-            params.append(limit)
+            # mypy: params is List[str]; ensure limit is str for SQL parameterization
+            params.append(str(limit))
 
             cursor.execute(query, params)
             rows = cursor.fetchall()

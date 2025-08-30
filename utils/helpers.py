@@ -500,7 +500,7 @@ def parse_agent_response(response: str) -> Dict[str, Any]:
 
 
 def calculate_project_complexity(
-    files: Dict[str, str], features: List[str] = None
+    files: Dict[str, str], features: Optional[List[str]] = None
 ) -> Dict[str, Any]:
     """Calculate estimated project complexity"""
     complexity_score = 0

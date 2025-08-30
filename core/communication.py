@@ -3,7 +3,7 @@ Agent communication protocols and message handling
 """
 
 import uuid
-from typing import Dict, List, Any, Callable
+from typing import Dict, List, Any, Callable, Optional
 from datetime import datetime
 from dataclasses import dataclass, asdict
 from enum import Enum
@@ -44,8 +44,8 @@ class Message:
     message_type: MessageType
     content: Dict[str, Any]
     priority: MessagePriority = MessagePriority.NORMAL
-    timestamp: datetime = None
-    correlation_id: str = None
+    timestamp: Optional[datetime] = None
+    correlation_id: Optional[str] = None
     requires_response: bool = False
 
     def __post_init__(self):
@@ -57,7 +57,7 @@ class Message:
     def to_dict(self) -> Dict[str, Any]:
         """Convert message to dictionary"""
         data = asdict(self)
-        data["timestamp"] = self.timestamp.isoformat()
+        data["timestamp"] = self.timestamp.isoformat() if self.timestamp else None
         data["message_type"] = self.message_type.value
         data["priority"] = self.priority.value
         return data
@@ -108,7 +108,7 @@ class MessageQueue:
         return True
 
     def get_messages(
-        self, recipient: str = None, message_type: MessageType = None
+        self, recipient: Optional[str] = None, message_type: Optional[MessageType] = None
     ) -> List[Message]:
         """Get messages from queue with optional filtering"""
         messages = self.messages.copy()
@@ -138,7 +138,7 @@ class MessageQueue:
             self.handlers[message_type] = []
         self.handlers[message_type].append(handler)
 
-    def process_messages(self, agent_name: str = None):
+    def process_messages(self, agent_name: Optional[str] = None):
         """Process messages for a specific agent or all messages"""
         messages_to_process = self.get_messages(agent_name)
 
@@ -174,7 +174,7 @@ class AgentCommunication:
         message_type: MessageType,
         content: Dict[str, Any],
         priority: MessagePriority = MessagePriority.NORMAL,
-        correlation_id: str = None,
+        correlation_id: Optional[str] = None,
     ) -> str:
         """Send a message between agents"""
 
@@ -205,7 +205,7 @@ class AgentCommunication:
         from_agent: str,
         to_agent: str,
         content: str,
-        context: Dict[str, Any] = None,
+        context: Optional[Dict[str, Any]] = None,
     ) -> str:
         """Send handoff message between agents"""
 
@@ -268,9 +268,9 @@ class AgentCommunication:
         self,
         agent_name: str,
         status: str,
-        current_task: str = None,
+        current_task: Optional[str] = None,
         progress: int = 0,
-        additional_info: Dict[str, Any] = None,
+        additional_info: Optional[Dict[str, Any]] = None,
     ):
         """Update agent status"""
 
@@ -298,14 +298,14 @@ class AgentCommunication:
 
         logger.debug(f"Updated status for {agent_name}: {status}")
 
-    def get_agent_status(self, agent_name: str = None) -> Dict[str, Any]:
+    def get_agent_status(self, agent_name: Optional[str] = None) -> Dict[str, Any]:
         """Get agent status"""
         if agent_name:
             return self.agent_status.get(agent_name, {})
         return self.agent_status.copy()
 
     def get_conversation_history(
-        self, agent1: str, agent2: str = None, limit: int = 50
+        self, agent1: str, agent2: Optional[str] = None, limit: int = 50
     ) -> List[Dict[str, Any]]:
         """Get conversation history between agents"""
 
@@ -324,8 +324,8 @@ class AgentCommunication:
                 if agent1 in conv_key:
                     messages.extend(conv_messages)
 
-        # Sort by timestamp and limit
-        messages.sort(key=lambda m: m.timestamp, reverse=True)
+        # Sort by timestamp and limit (None timestamps go to end)
+        messages.sort(key=lambda m: m.timestamp or datetime.min, reverse=True)
         messages = messages[:limit]
 
         return [message.to_dict() for message in messages]
@@ -386,7 +386,8 @@ class AgentCommunication:
         total_messages = sum(len(msgs) for msgs in self.active_conversations.values())
 
         # Count messages by type
-        message_type_counts = {}
+        # mypy: explicit key/value types for message tally
+        message_type_counts: dict[str, int] = {}
         for messages in self.active_conversations.values():
             for message in messages:
                 msg_type = message.message_type.value
@@ -420,7 +421,7 @@ class AgentCommunication:
         for conv_key in list(self.active_conversations.keys()):
             messages = self.active_conversations[conv_key]
             recent_messages = [
-                msg for msg in messages if msg.timestamp.timestamp() > cutoff_time
+                msg for msg in messages if msg.timestamp and msg.timestamp.timestamp() > cutoff_time
             ]
 
             if recent_messages:
@@ -456,12 +457,12 @@ def send_agent_message(
 
 
 def send_agent_handoff(
-    from_agent: str, to_agent: str, content: str, context: Dict[str, Any] = None
+    from_agent: str, to_agent: str, content: str, context: Optional[Dict[str, Any]] = None
 ) -> str:
     """Helper function to send handoff"""
     return communication_system.send_handoff(from_agent, to_agent, content, context)
 
 
-def update_status(agent_name: str, status: str, task: str = None, progress: int = 0):
+def update_status(agent_name: str, status: str, task: Optional[str] = None, progress: int = 0):
     """Helper function to update agent status"""
     return communication_system.update_agent_status(agent_name, status, task, progress)

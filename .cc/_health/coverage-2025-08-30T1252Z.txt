@@ -1,0 +1,193 @@
+..................................................................       [100%]
+=============================== warnings summary ===============================
+<unknown>:1065
+<unknown>:1065
+  <unknown>:1065: DeprecationWarning: invalid escape sequence '\S'
+
+agents/test_writer.py:6
+  /home/runner/workspace/agents/test_writer.py:6: PytestCollectionWarning: cannot collect test class 'TestWriterAgent' because it has a __init__ constructor (from: agents/test_writer.py)
+    class TestWriterAgent(BaseAgent):
+
+agents/test_writer.py:6
+  /home/runner/workspace/agents/test_writer.py:6: PytestCollectionWarning: cannot collect test class 'TestWriterAgent' because it has a __init__ constructor (from: tests/test_agent_foundation.py)
+    class TestWriterAgent(BaseAgent):
+
+schemas/ledgers.py:64
+  /home/runner/workspace/schemas/ledgers.py:64: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+    @validator("estimated_effort", "actual_effort")
+
+schemas/ledgers.py:136
+  /home/runner/workspace/schemas/ledgers.py:136: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+    @validator("acceptance_tests")
+
+schemas/ledgers.py:147
+  /home/runner/workspace/schemas/ledgers.py:147: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+    @validator("risks")
+
+schemas/ledgers.py:232
+  /home/runner/workspace/schemas/ledgers.py:232: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+    @validator("blockers")
+
+.pythonlibs/lib/python3.11/site-packages/pydantic/_internal/_config.py:323
+  /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+test_strict_config.py::test_settings_import
+  /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/_pytest/python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but test_strict_config.py::test_settings_import returned <class 'bool'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+test_strict_config.py::test_event_bus_configuration
+  /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/_pytest/python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but test_strict_config.py::test_event_bus_configuration returned <class 'bool'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+test_strict_config.py::test_startup_logging
+  /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/_pytest/python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but test_strict_config.py::test_startup_logging returned <class 'bool'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+test_strict_config.py::test_ai_client_configuration
+  /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/_pytest/python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but test_strict_config.py::test_ai_client_configuration returned <class 'bool'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+test_vector_fallback.py::test_tfidf_fallback
+  /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/_pytest/python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but test_vector_fallback.py::test_tfidf_fallback returned <class 'memory.vector_store.VectorStore'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.13-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+agents/__init__.py                         6      0   100%
+agents/base_agent.py                     202     87    57%   86, 278-288, 306, 311-318, 323-336, 343-395, 401-424, 431-433, 458-474, 484-503, 508-510, 540, 547, 558-560, 575, 592-595, 603-641
+agents/claude_agent.py                    86     58    33%   39-63, 69-87, 92-128, 140-171, 200-225, 253-269, 288-327, 344-370, 376, 388, 407, 416, 425, 454, 475, 489, 500, 528, 557, 566
+agents/code_generator.py                  87     28    68%   68-69, 103, 107, 109, 126-142, 156, 162, 170-386, 573-786, 965-975
+agents/debugger.py                       187    162    13%   53-89, 101-124, 133-171, 175-183, 187-226, 230-268, 272-323, 329-348, 352-379, 384-386, 390-406, 411-426, 431-434, 439-444, 448-454, 458-467, 473-781
+agents/gemini_agent.py                     5      2    60%   12, 16
+agents/gpt4_agent.py                       5      2    60%   12, 16
+agents/live_agent_workers.py             344    344     0%   8-1023
+agents/project_manager.py                 65     33    49%   105-117, 128-145, 149-190, 218-224, 228-237
+agents/test_writer.py                     70     54    23%   33-66, 77-93, 103-119, 125-827, 833-1327, 1333-1391, 1395-1396, 1426-1432, 1436-1445
+agents/ui_designer.py                     78     61    22%   41-68, 79-95, 105-115, 119-601, 605-853, 857-1911, 1917-1927, 1931-1932, 1961-1967, 1971-1980
+api.py                                    40     40     0%   3-100
+app.py                                  1925   1925     0%   12-4415
+bus.py                                    82     26    68%   43-49, 52-53, 62-78, 110, 121, 133-141
+cc_cli/__init__.py                         0      0   100%
+cc_cli/main.py                           348    348     0%   1-663
+check_db.py                               11     11     0%   3-19
+cli.py                                    51     51     0%   1-82
+codecompanion/__init__.py                  1      1     0%   1
+codecompanion/bootstrap.py                19     19     0%   1-41
+codecompanion/cc.py                       45     45     0%   1-71
+codecompanion/cli.py                      39     39     0%   1-52
+codecompanion/defaults/__init__.py         0      0   100%
+codecompanion/detector.py                 16     16     0%   1-22
+codecompanion/engine.py                   24     24     0%   1-33
+codecompanion/llm.py                      48     48     0%   1-103
+codecompanion/project_detector.py         68     68     0%   1-203
+codecompanion/repl.py                     20     20     0%   1-29
+codecompanion/runner.py                   76     76     0%   1-115
+constants.py                               4      0   100%
+core/__init__.py                           5      0   100%
+core/agents/__init__.py                    0      0   100%
+core/agents/project_manager_agent.py      58     58     0%   1-216
+core/ai_clients.py                       131     94    28%   194-201, 205-222, 228-290, 306-375, 391-445, 461-473, 477-488, 492
+core/api_health_checker.py                99     99     0%   1-231
+core/artifact_handler.py                 221    221     0%   8-652
+core/artifacts.py                        260    225    13%   72-82, 96-163, 180-237, 246-304, 313-367, 376-431, 440-488, 497-554, 574-576, 584-613, 617, 623, 631, 635-639, 643-644, 649-654
+core/bandit_learning.py                  195    195     0%   8-430
+core/communication.py                    197    197     0%   5-468
+core/conflict_resolver.py                327    327     0%   9-1052
+core/consensus_validator.py              248    248     0%   8-805
+core/cost_governor.py                    192    192     0%   8-544
+core/direct_ui_updater.py                 54     54     0%   8-153
+core/event_streaming.py                  259    259     0%   11-700
+core/handoff_protocol.py                 175    175     0%   8-587
+core/intelligent_router.py               189    189     0%   8-530
+core/isolated_real_execution.py           85     85     0%   7-225
+core/learning_engine.py                  329    329     0%   9-818
+core/live_orchestrator.py                190    190     0%   8-699
+core/memory.py                           268    268     0%   5-686
+core/model_orchestrator.py               182    182     0%   6-421
+core/model_router.py                     186    186     0%   8-591
+core/orchestrator.py                     215    135    37%   152-167, 172-188, 202-227, 233-248, 252-253, 259-274, 279-295, 302-309, 320-336, 343-355, 366-393, 404-419, 431, 447-456, 474-475, 479-485, 489-499, 503-514, 518-532, 536-547, 552-564, 568-575, 579-586
+core/orchestrator_v2.py                   70     24    66%   129-147, 176-191, 197-231, 235
+core/parallel_execution.py               197    197     0%   6-594
+core/progress_tracker.py                 201    201     0%   6-541
+core/quality_cascade.py                  247    247     0%   8-607
+core/real_execution_engine.py            231    231     0%   8-667
+core/router.py                           133     93    30%   118-136, 142-208, 223-301, 308-338, 348-361, 372-505, 509, 513-526, 531-538
+core/settings.py                          15      0   100%
+core/workflow_orchestrator.py            161    161     0%   1-533
+database/__init__.py                       2      2     0%   5-7
+database/setup.py                         40     40     0%   7-207
+demo_intelligent_router.py               134    134     0%   9-329
+demo_live_agents.py                      130    130     0%   8-274
+demo_live_collaboration.py               130    130     0%   6-414
+demo_streamlit_vector.py                 105    105     0%   5-238
+demo_system_integration.py                64     64     0%   6-186
+demo_typed_artifacts.py                  155    155     0%   11-411
+demo_vector_store.py                      51     51     0%   6-128
+health/__init__.py                         2      2     0%   7-17
+health/api_monitor.py                    124    124     0%   8-213
+install-codecompanion.py                  53     53     0%   11-108
+integration_typed_artifacts.py           182    182     0%   8-572
+memory/__init__.py                         0      0   100%
+memory/integration.py                     68     68     0%   6-241
+memory/vector_store.py                   163     76    53%   23-25, 32-35, 64-69, 82-83, 142-149, 159-176, 193, 217-262, 278, 292, 299-309, 333-344, 363-383, 399-416
+monitoring/__init__.py                     0      0   100%
+monitoring/performance_tracker.py        288    288     0%   8-753
+monitoring/quality_dashboard.py          307    307     0%   8-837
+schemas/__init__.py                        4      0   100%
+schemas/artifact_schemas.py              271    271     0%   8-662
+schemas/artifacts.py                     136     15    89%   81, 121, 156, 189-195, 255-263
+schemas/ledgers.py                       142     19    87%   68, 142, 153, 158-164, 235-241, 245-255, 307, 311
+schemas/outcomes.py                       17     17     0%   8-35
+schemas/routing.py                       122     32    74%   82-92, 127-134, 244-264, 275-316
+server.py                                  5      5     0%   2-7
+server_launcher.py                        39     39     0%   1-66
+services/__init__.py                       0      0   100%
+services/httpwrap.py                      28     28     0%   1-39
+services/real_models.py                  128    128     0%   1-232
+settings.py                               34      6    82%   33-35, 50-52
+startup_logs.py                           55     24    56%   32-33, 50-63, 80, 84-91, 98, 102-106, 113-117
+startup_logs_strict.py                    25     25     0%   5-43
+storage/__init__.py                        0      0   100%
+storage/database_manager.py              274    274     0%   12-782
+storage/performance_store.py             255    255     0%   8-796
+storage/runs.py                           71     71     0%   1-145
+test_api_endpoints.py                     63     38    40%   17-28, 33-35, 53-61, 66-68, 83-104
+test_production_bus.py                   121     54    55%   65-66, 75-76, 87-120, 146-148, 183-185, 190-230, 234-235
+test_runner.py                            28     23    18%   18-60, 64-65
+test_strict_bus.py                        54     22    59%   38-40, 64-66, 71-93, 97
+test_strict_config.py                     85     40    53%   40-42, 56-58, 76-78, 92-95, 104-146, 150-151
+test_vector_fallback.py                   31      2    94%   75, 82
+tests/__init__.py                          0      0   100%
+tests/test_agent_foundation.py           133     23    83%   200-233
+tests/test_artifact_schema.py             80      3    96%   25-26, 270
+tests/test_bus.py                         77      1    99%   193
+tests/test_settings.py                   117      1    99%   203
+ui/__init__.py                             0      0   100%
+ui/live_monitoring.py                    283    283     0%   6-649
+ui/live_status_panel.py                  187    187     0%   11-364
+utils/__init__.py                          2      2     0%   5-17
+utils/error_handler.py                   152    152     0%   5-334
+utils/file_manager.py                    266    266     0%   5-785
+utils/helpers.py                         243    243     0%   5-678
+utils/session_manager.py                 138    138     0%   5-319
+workers/__init__.py                        0      0   100%
+workers/log_consumer.py                   12     12     0%   1-17
+--------------------------------------------------------------------
+TOTAL                                  14948  13260    11%
+Coverage HTML written to dir .cc/_health/htmlcov-2025-08-30T1252Z
+66 passed, 14 warnings in 15.96s

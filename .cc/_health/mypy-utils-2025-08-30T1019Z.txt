@@ -1,0 +1,754 @@
+utils/helpers.py:386: error: "object" has no attribute "append"  [attr-defined]
+            validation["warnings"].append(
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:391: error: Need type annotation for "file_types" (hint:
+"file_types: dict[<type>, <type>] = ...")  [var-annotated]
+        file_types = {}
+        ^~~~~~~~~~
+utils/helpers.py:396: error: Unsupported target for indexed assignment
+("object")  [index]
+        validation["file_analysis"]["file_types"] = file_types
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:415: error: "object" has no attribute "append"  [attr-defined]
+            validation["suggestions"].append(
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:423: error: "object" has no attribute "append"  [attr-defined]
+            validation["suggestions"].append(
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:435: error: "object" has no attribute "append"  [attr-defined]
+            validation["suggestions"].append("Consider adding more documen...
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:459: error: "Sequence[Collection[str]]" has no attribute
+"extend"  [attr-defined]
+            parsed["suggestions"].extend(matches)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:470: error: "Sequence[Collection[str]]" has no attribute
+"extend"  [attr-defined]
+            parsed["next_steps"].extend(matches)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:497: error: "Sequence[Collection[str]]" has no attribute
+"append"  [attr-defined]
+                parsed["technologies_mentioned"].append(tech)
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/helpers.py:503: error: Incompatible default for argument "features"
+(default has type "None", argument has type "list[str]")  [assignment]
+        files: Dict[str, str], features: List[str] = None
+                                                     ^~~~
+utils/helpers.py:503: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/helpers.py:503: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/helpers.py:603: error: Need type annotation for "directories" (hint:
+"directories: dict[<type>, <type>] = ...")  [var-annotated]
+        directories = {}
+        ^~~~~~~~~~~
+utils/file_manager.py:24: error: Incompatible default for argument
+"base_directory" (default has type "None", argument has type "str") 
+[assignment]
+        def __init__(self, base_directory: str = None):
+                                                 ^~~~
+utils/file_manager.py:24: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:24: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:96: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+            project_name: str = None,
+                                ^~~~
+utils/file_manager.py:96: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:96: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:97: error: Incompatible default for argument "metadata"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            metadata: Dict[str, Any] = None,
+                                       ^~~~
+utils/file_manager.py:97: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:97: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:146: error: Incompatible default for argument
+"update_metadata" (default has type "None", argument has type "dict[str, Any]") 
+[assignment]
+    ...ilepath: str, new_content: str, update_metadata: Dict[str, Any] = None
+                                                                         ^~~~
+utils/file_manager.py:146: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:146: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:212: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+            project_name: str = None,
+                                ^~~~
+utils/file_manager.py:212: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:212: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:213: error: Incompatible default for argument "file_type"
+(default has type "None", argument has type "str")  [assignment]
+            file_type: str = None,
+                             ^~~~
+utils/file_manager.py:213: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:213: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:255: error: Incompatible default for argument "files"
+(default has type "None", argument has type "dict[str, str]")  [assignment]
+            files: Dict[str, str] = None,
+                                    ^~~~
+utils/file_manager.py:255: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:255: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:256: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+            project_name: str = None,
+                                ^~~~
+utils/file_manager.py:256: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:256: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:263: error: Statement is unreachable  [unreachable]
+                if project_name:
+                ^
+utils/file_manager.py:278: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+            self, files: Dict[str, str], project_name: str = None
+                                                             ^~~~
+utils/file_manager.py:278: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:278: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:338: error: "list[ZipInfo]" not callable  [operator]
+                    for file_info in zip_file.filelist():
+                                     ^~~~~~~~~~~~~~~~~~~
+utils/file_manager.py:387: error: Incompatible default for argument
+"backup_path" (default has type "None", argument has type "str")  [assignment]
+            self, project_name: str, backup_path: str = None
+                                                        ^~~~
+utils/file_manager.py:387: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:387: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:392: error: Statement is unreachable  [unreachable]
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+utils/file_manager.py:432: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+            self, backup_path: str, project_name: str = None
+                                                        ^~~~
+utils/file_manager.py:432: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:432: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:464: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+    ...   def analyze_project(self, project_name: str = None) -> Dict[str, An...
+                                                        ^~~~
+utils/file_manager.py:464: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:464: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:547: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+    ...cleanup_old_files(self, days_old: int = 30, project_name: str = None):
+                                                                       ^~~~
+utils/file_manager.py:547: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:547: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:767: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+        filepath: str, content: str, project_name: str = None
+                                                         ^~~~
+utils/file_manager.py:767: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:767: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:778: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+    ...ect_archive(files: Dict[str, str], project_name: str = None) -> bytes:
+                                                              ^~~~
+utils/file_manager.py:778: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:778: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+utils/file_manager.py:783: error: Incompatible default for argument
+"project_name" (default has type "None", argument has type "str")  [assignment]
+    def analyze_project_files(project_name: str = None) -> Dict[str, Any]:
+                                                  ^~~~
+utils/file_manager.py:783: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/file_manager.py:783: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/artifacts.py:575: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+core/artifacts.py:576: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+agents/base_agent.py:235: error: Incompatible default for argument "agent_id"
+(default has type "None", argument has type "str")  [assignment]
+            agent_id: str = None,
+                            ^~~~
+agents/base_agent.py:235: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:235: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:236: error: Incompatible default for argument
+"capabilities" (default has type "None", argument has type "AgentCapability") 
+[assignment]
+            capabilities: AgentCapability = None,
+                                            ^~~~
+agents/base_agent.py:236: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:236: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:237: error: Incompatible default for argument "name"
+(default has type "None", argument has type "str")  [assignment]
+            name: str = None,
+                        ^~~~
+agents/base_agent.py:237: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:237: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:238: error: Incompatible default for argument "role"
+(default has type "None", argument has type "str")  [assignment]
+            role: str = None,
+                        ^~~~
+agents/base_agent.py:238: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:238: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:239: error: Incompatible default for argument
+"specialization" (default has type "None", argument has type "str") 
+[assignment]
+            specialization: str = None,
+                                  ^~~~
+agents/base_agent.py:239: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:239: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:240: error: Incompatible default for argument "agent_type"
+(default has type "None", argument has type "AgentType")  [assignment]
+            agent_type: AgentType = None,
+                                    ^~~~
+agents/base_agent.py:240: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/base_agent.py:240: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/base_agent.py:250: error: Right operand of "and" is never evaluated 
+[unreachable]
+            if agent_id is None and capabilities is None:
+                                    ^~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:251: error: Statement is unreachable  [unreachable]
+                if name and agent_type:
+                ^
+agents/base_agent.py:283: error: Cannot determine type of "agent_id" 
+[has-type]
+                self.agent_id = agent_id
+                ^~~~~~~~~~~~~
+agents/base_agent.py:284: error: Cannot determine type of "capabilities" 
+[has-type]
+                self.capabilities = capabilities
+                ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:285: error: Cannot determine type of "name"  [has-type]
+                self.name = getattr(capabilities, "name", agent_id)
+                ^~~~~~~~~
+agents/base_agent.py:286: error: Cannot determine type of "role"  [has-type]
+                self.role = "Agent"
+                ^~~~~~~~~
+agents/base_agent.py:287: error: Cannot determine type of "specialization" 
+[has-type]
+                self.specialization = f"{capabilities.agent_type.value} ag...
+                ^~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:288: error: Cannot determine type of "agent_type" 
+[has-type]
+                self.agent_type = capabilities.agent_type
+                ^~~~~~~~~~~~~~~
+agents/base_agent.py:298: error: Cannot determine type of "agent_id" 
+[has-type]
+            logger.info(f"Initialized {self.__class__.__name__} with ID {s...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+agents/base_agent.py:312: error: Cannot determine type of "capabilities" 
+[has-type]
+                task_type in self.capabilities.primary_tasks
+                             ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:313: error: Cannot determine type of "capabilities" 
+[has-type]
+                or task_type in self.capabilities.secondary_tasks
+                                ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:316: error: Cannot determine type of "capabilities" 
+[has-type]
+            artifact_compatible = artifact_type in self.capabilities.produ...
+                                                   ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:323: error: Cannot determine type of "capabilities" 
+[has-type]
+            base_time = self.capabilities.avg_processing_time_minutes
+                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:363: error: Cannot determine type of "agent_id" 
+[has-type]
+                        f"Agent {self.agent_id} may not be optimal for {ag...
+                        ^~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:418: error: Cannot determine type of "capabilities" 
+[has-type]
+                not in self.capabilities.produces_artifacts
+                       ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:436: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/base_agent.py:437: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:443: error: Cannot determine type of "agent_id" 
+[has-type]
+                    "created_by": self.agent_id,
+                                  ^~~~~~~~~~~~~
+agents/base_agent.py:511: error: Cannot determine type of "agent_id" 
+[has-type]
+                "agent_id": self.agent_id,
+                            ^~~~~~~~~~~~~
+agents/base_agent.py:512: error: Cannot determine type of "capabilities" 
+[has-type]
+                "agent_type": self.capabilities.agent_type.value,
+                              ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:513: error: Cannot determine type of "capabilities" 
+[has-type]
+                "model_type": self.capabilities.model_type.value,
+                              ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:530: error: Cannot determine type of "capabilities" 
+[has-type]
+                        task.value for task in self.capabilities.primary_t...
+                                               ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:533: error: Cannot determine type of "capabilities" 
+[has-type]
+                        art.value for art in self.capabilities.produces_ar...
+                                             ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:535: error: Cannot determine type of "capabilities" 
+[has-type]
+                    "max_context_length": self.capabilities.max_context_le...
+                                          ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:540: error: Cannot determine type of "agent_id" 
+[has-type]
+            return f"{self.__class__.__name__}(id={self.agent_id}, model={...
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:540: error: Cannot determine type of "capabilities" 
+[has-type]
+    ...f.__class__.__name__}(id={self.agent_id}, model={self.capabilities.mod...
+                                                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:546: error: Cannot determine type of "orchestrator" 
+[has-type]
+                if self.orchestrator and hasattr(self.orchestrator, "call_...
+                   ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:547: error: Cannot determine type of "orchestrator" 
+[has-type]
+                    return self.orchestrator.call_model_sync(
+                           ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:548: error: Cannot determine type of "capabilities" 
+[has-type]
+                        self.capabilities.model_type.value,
+                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:555: error: Cannot determine type of "agent_id" 
+[has-type]
+                        f"No orchestrator available for {self.agent_id}, u...
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:559: error: Cannot determine type of "agent_id" 
+[has-type]
+                logger.error(f"LLM call failed for {self.agent_id}: {e}")
+                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:564: error: Cannot determine type of "history"  [has-type]
+            self.history.append(
+            ^~~~~~~~~~~~
+agents/base_agent.py:569: error: Cannot determine type of "name"  [has-type]
+                    "agent": self.name,
+                             ^~~~~~~~~
+agents/base_agent.py:574: error: Cannot determine type of "history"  [has-type]
+            if len(self.history) > 50:
+                   ^~~~~~~~~~~~
+agents/base_agent.py:575: error: Cannot determine type of "history"  [has-type]
+                self.history = self.history[-50:]
+                ^~~~~~~~~~~~
+agents/base_agent.py:579: error: Cannot determine type of "name"  [has-type]
+            return f"""You are {self.name}, a {self.role} specializing in ...
+                   ^~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:579: error: Cannot determine type of "role"  [has-type]
+            return f"""You are {self.name}, a {self.role} specializing in ...
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agents/base_agent.py:579: error: Cannot determine type of "specialization" 
+[has-type]
+            return f"""You are {self.name}, a {self.role} specializing in ...
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+agents/base_agent.py:584: error: Cannot determine type of "capabilities" 
+[has-type]
+    ...asattr(task, "value") else str(task) for task in self.capabilities.pri...
+                                                        ^~~~~~~~~~~~~~~~~
+agents/base_agent.py:585: error: Cannot determine type of "capabilities" 
+[has-type]
+    ...f hasattr(art, "value") else str(art) for art in self.capabilities.pro...
+                                                        ^~~~~~~~~~~~~~~~~
+core/router.py:119: error: Missing named argument "max_cost_per_task" for
+"ModelRouter"  [call-arg]
+            self.model_router = ModelRouter(
+                                ^
+core/router.py:119: error: Missing named argument "max_latency_ms" for
+"ModelRouter"  [call-arg]
+            self.model_router = ModelRouter(
+                                ^
+core/router.py:377: error: Missing named argument "remaining_budget" for
+"RoutingContext"  [call-arg]
+            context = RoutingContext(
+                      ^
+core/router.py:377: error: Missing named argument "max_latency_tolerance" for
+"RoutingContext"  [call-arg]
+            context = RoutingContext(
+                      ^
+agents/claude_agent.py:72: error: Cannot determine type of "capabilities" 
+[has-type]
+            if len(agent_input.context) > self.capabilities.max_context_le...
+                                          ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:74: error: Cannot determine type of "capabilities" 
+[has-type]
+    ..."Context too long: {len(agent_input.context)} > {self.capabilities.max...
+                                                        ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:78: error: Cannot determine type of "capabilities" 
+[has-type]
+            if agent_input.requested_artifact not in self.capabilities.pro...
+                                                     ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:79: error: Item "None" of "ArtifactType | None" has no
+attribute "value"  [union-attr]
+                errors.append(f"Cannot produce {agent_input.requested_arti...
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+agents/claude_agent.py:105: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                    return ProcessingResult(
+                           ^
+agents/claude_agent.py:113: error: Missing named argument "error_message" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/claude_agent.py:128: error: Missing named argument "output" for
+"ProcessingResult"  [call-arg]
+                return ProcessingResult(
+                       ^
+agents/claude_agent.py:149: error: Cannot determine type of "agent_id" 
+[has-type]
+                created_by=self.agent_id,
+                           ^~~~~~~~~~~~~
+agents/claude_agent.py:174: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:175: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:205: error: Cannot determine type of "agent_id" 
+[has-type]
+                created_by=self.agent_id,
+                           ^~~~~~~~~~~~~
+agents/claude_agent.py:228: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:229: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:258: error: Cannot determine type of "agent_id" 
+[has-type]
+                created_by=self.agent_id,
+                           ^~~~~~~~~~~~~
+agents/claude_agent.py:272: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:273: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+agents/claude_agent.py:291: error: Cannot determine type of "agent_id" 
+[has-type]
+                "created_by": self.agent_id,
+                              ^~~~~~~~~~~~~
+agents/claude_agent.py:330: error: Cannot determine type of "agent_id" 
+[has-type]
+                agent_id=self.agent_id,
+                         ^~~~~~~~~~~~~
+agents/claude_agent.py:331: error: Cannot determine type of "capabilities" 
+[has-type]
+                model_used=self.capabilities.model_type,
+                           ^~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "started_at" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "completed_at" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:154: error: Missing named argument "progress_ledger" for
+"OrchestratorState"  [call-arg]
+            self.state = OrchestratorState(workflow_id=workflow_id)
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/orchestrator.py:197: error: Missing named argument "caused_by_event" for
+"WorkflowEvent"  [call-arg]
+            event = WorkflowEvent(
+                    ^
+core/orchestrator.py:233: error: Missing named argument "task_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "agent_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "correlation_id" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:233: error: Missing named argument "caused_by_event" for
+"WorkflowEvent"  [call-arg]
+            error_event = WorkflowEvent(
+                          ^
+core/orchestrator.py:545: error: Incompatible types in assignment (expression
+has type "dict[str, Any]", target has type "ArtifactBase")  [assignment]
+            self.state.produced_artifacts[artifact_id] = artifact_data
+                                                         ^~~~~~~~~~~~~
+agents/debugger.py:51: error: Signature of "process_request" incompatible with
+supertype "BaseAgent"  [override]
+        def process_request(self, request: str, context: Dict[str, Any]) -...
+        ^
+agents/debugger.py:51: note:      Superclass:
+agents/debugger.py:51: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/debugger.py:51: note:      Subclass:
+agents/debugger.py:51: note:          def process_request(self, request: str, context: dict[str, Any]) -> dict[str, Any]
+agents/debugger.py:51: note:      Superclass:
+agents/debugger.py:51: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/debugger.py:51: note:      Subclass:
+agents/debugger.py:51: note:          def process_request(self, request: str, context: dict[str, Any]) -> dict[str, Any]
+agents/debugger.py:92: error: Cannot determine type of "name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/debugger.py:126: error: Cannot determine type of "name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/debugger.py:133: error: Need type annotation for "analysis" 
+[var-annotated]
+            analysis = {
+                       ^
+agents/test_writer.py:29: error: Signature of "process_request" incompatible
+with supertype "BaseAgent"  [override]
+        def process_request(
+        ^
+agents/test_writer.py:29: note:      Superclass:
+agents/test_writer.py:29: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/test_writer.py:29: note:      Subclass:
+agents/test_writer.py:29: note:          def process_request(self, request: str, context: dict[str, Any] = ...) -> dict[str, Any]
+agents/test_writer.py:29: note:      Superclass:
+agents/test_writer.py:29: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/test_writer.py:29: note:      Subclass:
+agents/test_writer.py:29: note:          def process_request(self, request: str, context: dict[str, Any] = ...) -> dict[str, Any]
+agents/test_writer.py:30: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            self, request: str, context: Dict[str, Any] = None
+                                                          ^~~~
+agents/test_writer.py:30: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/test_writer.py:30: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/test_writer.py:69: error: Cannot determine type of "name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/test_writer.py:74: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            self, handoff_content: str, context: Dict[str, Any] = None
+                                                                  ^~~~
+agents/test_writer.py:74: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/test_writer.py:74: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/test_writer.py:95: error: Cannot determine type of "name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/ui_designer.py:37: error: Signature of "process_request" incompatible
+with supertype "BaseAgent"  [override]
+        def process_request(
+        ^
+agents/ui_designer.py:37: note:      Superclass:
+agents/ui_designer.py:37: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/ui_designer.py:37: note:      Subclass:
+agents/ui_designer.py:37: note:          def process_request(self, request: str, context: dict[str, Any] = ...) -> dict[str, Any]
+agents/ui_designer.py:37: note:      Superclass:
+agents/ui_designer.py:37: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/ui_designer.py:37: note:      Subclass:
+agents/ui_designer.py:37: note:          def process_request(self, request: str, context: dict[str, Any] = ...) -> dict[str, Any]
+agents/ui_designer.py:38: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            self, request: str, context: Dict[str, Any] = None
+                                                          ^~~~
+agents/ui_designer.py:38: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/ui_designer.py:38: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/ui_designer.py:71: error: Cannot determine type of "name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/ui_designer.py:76: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            self, handoff_content: str, context: Dict[str, Any] = None
+                                                                  ^~~~
+agents/ui_designer.py:76: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/ui_designer.py:76: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/ui_designer.py:97: error: Cannot determine type of "name"  [has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/code_generator.py:31: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+    ...   def process_request(self, request, context: Dict[str, Any] = None):
+                                                                       ^~~~
+agents/code_generator.py:31: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/code_generator.py:31: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/code_generator.py:43: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            self, agent_input, context: Dict[str, Any] = None
+                                                         ^~~~
+agents/code_generator.py:43: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/code_generator.py:43: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/code_generator.py:57: error: Missing named argument "tokens_consumed"
+for "AgentOutput"  [call-arg]
+                return AgentOutput(
+                       ^
+agents/code_generator.py:60: error: Cannot determine type of "agent_id" 
+[has-type]
+                    agent_id=self.agent_id,
+                             ^~~~~~~~~~~~~
+agents/code_generator.py:61: error: Cannot determine type of "capabilities" 
+[has-type]
+                    model_used=self.capabilities.model_type,
+                               ^~~~~~~~~~~~~~~~~
+agents/code_generator.py:69: error: Missing named argument "tokens_consumed"
+for "AgentOutput"  [call-arg]
+                return AgentOutput(
+                       ^
+agents/code_generator.py:72: error: Cannot determine type of "agent_id" 
+[has-type]
+                    agent_id=self.agent_id,
+                             ^~~~~~~~~~~~~
+agents/code_generator.py:73: error: Cannot determine type of "capabilities" 
+[has-type]
+                    model_used=self.capabilities.model_type,
+                               ^~~~~~~~~~~~~~~~~
+agents/code_generator.py:81: error: Incompatible default for argument "context"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+            self, request: str, context: Dict[str, Any] = None
+                                                          ^~~~
+agents/code_generator.py:81: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/code_generator.py:81: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/code_generator.py:116: error: Cannot determine type of "name" 
+[has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/code_generator.py:123: error: Incompatible default for argument
+"context" (default has type "None", argument has type "dict[str, Any]") 
+[assignment]
+            self, handoff_content: str, context: Dict[str, Any] = None
+                                                                  ^~~~
+agents/code_generator.py:123: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/code_generator.py:123: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/code_generator.py:144: error: Cannot determine type of "name" 
+[has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/project_manager.py:46: error: Signature of "process_request"
+incompatible with supertype "BaseAgent"  [override]
+        def process_request(
+        ^
+agents/project_manager.py:46: note:      Superclass:
+agents/project_manager.py:46: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/project_manager.py:46: note:      Subclass:
+agents/project_manager.py:46: note:          def process_request(self, request: str, context: dict[str, Any] = ...) -> dict[str, Any]
+agents/project_manager.py:46: note:      Superclass:
+agents/project_manager.py:46: note:          def process_request(self, agent_input: AgentInput) -> Coroutine[Any, Any, AgentOutput]
+agents/project_manager.py:46: note:      Subclass:
+agents/project_manager.py:46: note:          def process_request(self, request: str, context: dict[str, Any] = ...) -> dict[str, Any]
+agents/project_manager.py:47: error: Incompatible default for argument
+"context" (default has type "None", argument has type "dict[str, Any]") 
+[assignment]
+            self, request: str, context: Dict[str, Any] = None
+                                                          ^~~~
+agents/project_manager.py:47: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/project_manager.py:47: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/project_manager.py:96: error: Cannot determine type of "name" 
+[has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/project_manager.py:102: error: Incompatible default for argument
+"context" (default has type "None", argument has type "dict[str, Any]") 
+[assignment]
+            self, handoff_content: str, context: Dict[str, Any] = None
+                                                                  ^~~~
+agents/project_manager.py:102: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+agents/project_manager.py:102: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+agents/project_manager.py:119: error: Cannot determine type of "name" 
+[has-type]
+                "agent": self.name,
+                         ^~~~~~~~~
+agents/project_manager.py:124: error: Cannot determine type of "orchestrator" 
+[has-type]
+            return self.orchestrator.call_model_sync(model, messages)
+                   ^~~~~~~~~~~~~~~~~
+utils/error_handler.py:303: error: Incompatible default for argument "details"
+(default has type "None", argument has type "dict[str, Any]")  [assignment]
+    def log_user_action(action: str, details: Dict[str, Any] = None):
+                                                               ^~~~
+utils/error_handler.py:303: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+utils/error_handler.py:303: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/model_orchestrator.py:64: error: Need type annotation for "response_times"
+(hint: "response_times: list[<type>] = ...")  [var-annotated]
+            self.response_times = []
+            ^~~~~~~~~~~~~~~~~~~
+core/model_orchestrator.py:69: error: Incompatible types in assignment
+(expression has type "datetime", variable has type "None")  [assignment]
+            self.last_used = datetime.now()
+                             ^~~~~~~~~~~~~~
+core/model_orchestrator.py:218: error: Incompatible default for argument
+"task_id" (default has type "None", argument has type "str")  [assignment]
+            task_id: str = None,
+                           ^~~~
+core/model_orchestrator.py:218: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/model_orchestrator.py:218: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/model_orchestrator.py:310: error: Incompatible default for argument
+"models" (default has type "None", argument has type "list[str]")  [assignment]
+            self, question: str, models: List[str] = None, consensus_thres...
+                                                     ^~~~
+core/model_orchestrator.py:310: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+core/model_orchestrator.py:310: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+core/model_orchestrator.py:314: error: Statement is unreachable  [unreachable]
+                models = [
+                ^
+core/model_orchestrator.py:359: error: Value of type
+"dict[str, Any] | BaseException" is not indexable  [index]
+                    responses[model_name] = result["content"]
+                                            ^~~~~~~~~~~~~~~~~
+core/model_orchestrator.py:360: error: Value of type
+"dict[str, Any] | BaseException" is not indexable  [index]
+                    valid_responses.append(result["content"])
+                                           ^~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:56: error: Need type annotation for
+"workflow_steps" (hint: "workflow_steps: list[<type>] = ...")  [var-annotated]
+            self.workflow_steps = []
+            ^~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:57: error: Need type annotation for
+"agent_communications" (hint: "agent_communications: list[<type>] = ...") 
+[var-annotated]
+            self.agent_communications = []
+            ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:58: error: Need type annotation for
+"project_outputs"  [var-annotated]
+            self.project_outputs = {
+                                   ^
+core/workflow_orchestrator.py:65: error: Need type annotation for
+"collaboration_log" (hint: "collaboration_log: list[<type>] = ...") 
+[var-annotated]
+            self.collaboration_log = []
+            ^~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:321: error: Value of type "str | None" is not
+indexable  [index]
+                        "output_summary": step.output[:200] + "..."
+                                          ^~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:322: error: Argument 1 to "len" has incompatible
+type "str | None"; expected "Sized"  [arg-type]
+                        if len(step.output) > 200
+                               ^~~~~~~~~~~
+core/workflow_orchestrator.py:343: error: Incompatible types in assignment
+(expression has type "dict[str, Any]", variable has type "None")  [assignment]
+            self.current_project = self.analyze_project_requirements(
+                                   ^
+core/workflow_orchestrator.py:348: error: Argument 1 to
+"create_intelligent_workflow" of "WorkflowOrchestrator" has incompatible type
+"None"; expected "dict[str, Any]"  [arg-type]
+    ...orkflow_steps = self.create_intelligent_workflow(self.current_project)
+                                                        ^~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:351: error: Need type annotation for
+"execution_context"  [var-annotated]
+            execution_context = {
+                                ^
+core/workflow_orchestrator.py:356: error: Need type annotation for
+"completed_steps" (hint: "completed_steps: list[<type>] = ...")  [var-annotated]
+            completed_steps = []
+            ^~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:398: error: Item "None" of "list[Any] | None" has
+no attribute "append"  [union-attr]
+                            execution_context["collaboration_history"].app...
+                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:437: error: Item "None" of
+"dict[Any, Any] | None" has no attribute "update"  [union-attr]
+                self.project_outputs["code_files"].update(result.get("file...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:439: error: Item "None" of
+"dict[Any, Any] | None" has no attribute "update"  [union-attr]
+                self.project_outputs["ui_designs"].update(result.get("file...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:441: error: Item "None" of
+"dict[Any, Any] | None" has no attribute "update"  [union-attr]
+                self.project_outputs["test_suites"].update(result.get("fil...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/workflow_orchestrator.py:443: error: Unsupported target for indexed
+assignment ("dict[Any, Any] | None")  [index]
+                self.project_outputs["debug_reports"][datetime.now().isofo...
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+core/workflow_orchestrator.py:451: error: Generator has incompatible item type
+"int"; expected "bool"  [misc]
+                len(files)
+                ^~~~~~~~~~
+core/workflow_orchestrator.py:451: error: Argument 1 to "len" has incompatible
+type "dict[Any, Any] | None"; expected "Sized"  [arg-type]
+                len(files)
+                    ^~~~~
+Found 165 errors in 14 files (checked 5 source files)

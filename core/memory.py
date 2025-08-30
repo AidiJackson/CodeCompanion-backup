@@ -5,7 +5,7 @@ Project memory system for storing and retrieving agent interactions and context
 import json
 import sqlite3
 import os
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
 from datetime import datetime, timedelta
 from dataclasses import dataclass, asdict
 import uuid
@@ -26,7 +26,7 @@ class MemoryEntry:
     interaction_type: str  # 'request', 'response', 'handoff', 'context'
     content: str
     metadata: Dict[str, Any]
-    project_id: str = None
+    project_id: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary for JSON serialization"""
@@ -108,8 +108,8 @@ class ProjectMemory:
         request: str,
         response: str,
         agent_name: str,
-        project_id: str = None,
-        metadata: Dict[str, Any] = None,
+        project_id: Optional[str] = None,
+        metadata: Optional[Dict[str, Any]] = None,
     ) -> str:
         """Add an agent interaction to memory"""
 
@@ -144,8 +144,8 @@ class ProjectMemory:
         from_agent: str,
         to_agent: str,
         content: str,
-        context: Dict[str, Any] = None,
-        project_id: str = None,
+        context: Optional[Dict[str, Any]] = None,
+        project_id: Optional[str] = None,
     ) -> str:
         """Add agent handoff to memory"""
 
@@ -175,7 +175,7 @@ class ProjectMemory:
         logger.info(f"Added handoff to memory: {from_agent} -> {to_agent}")
         return entry_id
 
-    def update_context(self, key: str, value: Any, agent_name: str = None):
+    def update_context(self, key: str, value: Any, agent_name: Optional[str] = None):
         """Update current context"""
         self.current_context[key] = {
             "value": value,
@@ -196,7 +196,7 @@ class ProjectMemory:
             self.session_memory.append(entry)
             self._store_memory_entry(entry)
 
-    def get_context(self, key: str = None) -> Any:
+    def get_context(self, key: Optional[str] = None) -> Any:
         """Get current context or specific key"""
         if key:
             context_item = self.current_context.get(key)
@@ -206,7 +206,7 @@ class ProjectMemory:
         return {k: v["value"] for k, v in self.current_context.items()}
 
     def get_agent_history(
-        self, agent_name: str, limit: int = 50, interaction_type: str = None
+        self, agent_name: str, limit: int = 50, interaction_type: Optional[str] = None
     ) -> List[Dict[str, Any]]:
         """Get interaction history for a specific agent"""
 
@@ -234,7 +234,8 @@ class ProjectMemory:
                     params.append(interaction_type)
 
                 query += " ORDER BY timestamp DESC LIMIT ?"
-                params.append(limit)
+                # mypy: SQL params are strings; cast limit to str
+                params.append(str(limit))
 
                 rows = conn.execute(query, params).fetchall()
 
@@ -315,7 +316,7 @@ class ProjectMemory:
             return recent_session[:limit]
 
     def search_memory(
-        self, query: str, agent_name: str = None, limit: int = 20
+        self, query: str, agent_name: Optional[str] = None, limit: int = 20
     ) -> List[Dict[str, Any]]:
         """Search memory for specific content"""
         query_lower = query.lower()
@@ -343,7 +344,8 @@ class ProjectMemory:
                     params.append(agent_name)
 
                 sql_query += " ORDER BY timestamp DESC LIMIT ?"
-                params.append(limit)
+                # mypy: SQL params are strings; cast limit to str
+                params.append(str(limit))
 
                 rows = conn.execute(sql_query, params).fetchall()
 
@@ -377,7 +379,8 @@ class ProjectMemory:
                     (agent_name,),
                 ).fetchall()
 
-                knowledge = {}
+                # mypy: make accumulator key/value types explicit
+                knowledge: dict[str, list] = {}
                 for row in rows:
                     knowledge_type = row["knowledge_type"]
                     if knowledge_type not in knowledge:
@@ -603,7 +606,7 @@ class ProjectMemory:
                 agent_name,
             )
 
-    def export_memory(self, file_path: str, project_id: str = None) -> bool:
+    def export_memory(self, file_path: str, project_id: Optional[str] = None) -> bool:
         """Export memory to JSON file"""
         try:
             export_data = {

@@ -433,7 +433,11 @@ MODEL_CAPABILITIES = [
 ]
 
 # Example usage
-EXAMPLE_ROUTER = ModelRouter(available_models=MODEL_CAPABILITIES)
+EXAMPLE_ROUTER = ModelRouter(
+    available_models=MODEL_CAPABILITIES,
+    max_cost_per_task=0.01,  # Example: 1 cent per task
+    max_latency_ms=5000.0    # Example: 5 second timeout
+)
 
 EXAMPLE_TASK_COMPLEXITY = TaskComplexity(
     technical_complexity=0.8,

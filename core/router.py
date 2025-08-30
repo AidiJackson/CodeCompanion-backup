@@ -121,6 +121,8 @@ class DataDrivenRouter:
             quality_weight=quality_weight,
             cost_weight=cost_weight,
             latency_weight=latency_weight,
+            max_cost_per_task=None,
+            max_latency_ms=None,
         )
 
         # Historical performance tracking
@@ -382,6 +384,8 @@ class DataDrivenRouter:
             available_models=[model.model_type for model in self.models],
             constraints=constraints or {},
             preferences=preferences or {},
+            remaining_budget=None,
+            max_latency_tolerance=None,
         )
 
         # Get base routing decision
@@ -524,7 +528,7 @@ Key factors: {"High complexity task requiring strong reasoning" if complexity.re
     def get_routing_stats(self) -> Dict[str, Any]:
         """Get routing statistics and performance metrics"""
 
-        model_usage = {}
+        model_usage: Dict[ModelType, int] = {}
         for selection in self.routing_history:
             model = selection.routing_decision.selected_model
             model_usage[model] = model_usage.get(model, 0) + 1

@@ -1,7 +1,7 @@
 {
-  "scanned_at": 1756143336,
-  "repo_last_commit": 1756142866,
-  "file_count": 18047,
+  "scanned_at": 1756849262,
+  "repo_last_commit": 1756571110,
+  "file_count": 21058,
   "files": [
     {
       "path": "uv.lock",
@@ -431,9 +431,9 @@
     },
     {
       "path": "ccx",
-      "size": 651,
-      "mtime": 1756067196,
-      "sha256_256k": "e703d8db046e36c7fb7df8a83114224758385aeee95a79110ce359a7d8435ece"
+      "size": 5092,
+      "mtime": 1756146293,
+      "sha256_256k": "2593c1a93d90ee223696ac8ca4824197089f5c7e3f9c7cb43f36d04464d3d631"
     },
     {
       "path": "codecompanion-minimal.tgz",
@@ -472,12 +472,6 @@
       "sha256_256k": "a57aaefe80652db6304d331e0bd21950073a8aba4fa1161c1abeb7f4ac69d0c5"
     },
     {
-      "path": ".replit",
-      "size": 789,
-      "mtime": 1756136845,
-      "sha256_256k": "e79293ff75afa04572d4b17ab06f8f6364a99770e0be953405dfbc81b2970070"
-    },
-    {
       "path": "pytest.ini",
       "size": 164,
       "mtime": 1756137912,
@@ -496,12 +490,6 @@
       "sha256_256k": "36db9ab63efc6323cc869de07f93fb20416c661857c63918edfbbce26922d2de"
     },
     {
-      "path": ".coverage",
-      "size": 69632,
-      "mtime": 1756142465,
-      "sha256_256k": "f539471fa5ce46a1debe26f41f3345d91fd0a30c8a1975eb6e2a38eade449c8d"
-    },
-    {
       "path": "handoff.test_report",
       "size": 2011,
       "mtime": 1756142491,
@@ -512,6 +500,48 @@
       "size": 2006,
       "mtime": 1756142506,
       "sha256_256k": "3c436bbc06ee42e8725d98d361c44c7e79064278d19539d5e6223cc332ca5782"
+    },
+    {
+      "path": ".replit",
+      "size": 789,
+      "mtime": 1756504293,
+      "sha256_256k": "e79293ff75afa04572d4b17ab06f8f6364a99770e0be953405dfbc81b2970070"
+    },
+    {
+      "path": "CODECOMPANION_REFERENCE.md",
+      "size": 4358,
+      "mtime": 1756504817,
+      "sha256_256k": "9a972650d8d980a1f447c7dd1502c8063cf9aaa4dd4c26bc042e15fad4f6c2e1"
+    },
+    {
+      "path": "mypy.ini.sample",
+      "size": 1168,
+      "mtime": 1756546485,
+      "sha256_256k": "ca08c3c35fffaf213883ea5cb51c00f4d1480ecc0d64eb81316fcecd1feef212"
+    },
+    {
+      "path": ".flake8.sample",
+      "size": 530,
+      "mtime": 1756546489,
+      "sha256_256k": "f41ba4ff866bb686534b971974b01af66e97e848e70d0e95c1ad49a6a100a178"
+    },
+    {
+      "path": "mypy.ini",
+      "size": 1168,
+      "mtime": 1756546499,
+      "sha256_256k": "ca08c3c35fffaf213883ea5cb51c00f4d1480ecc0d64eb81316fcecd1feef212"
+    },
+    {
+      "path": ".flake8",
+      "size": 363,
+      "mtime": 1756546540,
+      "sha256_256k": "2583bd97120a8115db0132e1246a7a9edc4527d3eb394b61d317d496ff73bc3d"
+    },
+    {
+      "path": ".coverage",
+      "size": 53248,
+      "mtime": 1756565906,
+      "sha256_256k": "8ab2c6cca0e9e04991b017bc3afbf7fa9f6b66d33fc169e87fca1384ed0fe807"
     },
     {
       "path": ".local/state/replit/agent/rapid_build_started",
@@ -1548,20 +1578,128 @@
     {
       "path": ".pythonlibs/bin/pip",
       "size": 281,
-      "mtime": 1755208125,
+      "mtime": 1756556356,
       "sha256_256k": "c617cf56c1408819cf1f4684542331a068949b7d8b71671dd46fd7798f9a2f3d"
     },
     {
       "path": ".pythonlibs/bin/pip3",
       "size": 281,
-      "mtime": 1755208125,
+      "mtime": 1756556356,
       "sha256_256k": "c617cf56c1408819cf1f4684542331a068949b7d8b71671dd46fd7798f9a2f3d"
     },
     {
       "path": ".pythonlibs/bin/pip3.11",
       "size": 281,
-      "mtime": 1755208125,
+      "mtime": 1756556356,
       "sha256_256k": "c617cf56c1408819cf1f4684542331a068949b7d8b71671dd46fd7798f9a2f3d"
+    },
+    {
+      "path": ".pythonlibs/bin/pyflakes",
+      "size": 271,
+      "mtime": 1756556356,
+      "sha256_256k": "b53b162ae895d3cb462ff83e62714ba2b366bcdf1f17ef9789c8ef7682bf0145"
+    },
+    {
+      "path": ".pythonlibs/bin/pycodestyle",
+      "size": 272,
+      "mtime": 1756556356,
+      "sha256_256k": "aee551d4ad9735b3dbfbf8e858347f15b57c461239d7022871a126d88f6e2aee"
+    },
+    {
+      "path": ".pythonlibs/bin/dmypy",
+      "size": 294,
+      "mtime": 1756556356,
+      "sha256_256k": "b712a7ade0fb96d2d1f8d7414fd9a41ff55e5f8feabafed6e0b8c5ff89043d0a"
+    },
+    {
+      "path": ".pythonlibs/bin/mypy",
+      "size": 290,
+      "mtime": 1756556356,
+      "sha256_256k": "e9d119b924229c04134b8fa4172f5e3bb8ab53bd25709e17bce3ac6b35ef8e50"
+    },
+    {
+      "path": ".pythonlibs/bin/mypyc",
+      "size": 273,
+      "mtime": 1756556356,
+      "sha256_256k": "0dc55b438846498425edd124558f739d350b07fadafe49835355253295af1d2e"
+    },
+    {
+      "path": ".pythonlibs/bin/stubgen",
+      "size": 271,
+      "mtime": 1756556356,
+      "sha256_256k": "3dc49860f2cc508f8a961fddcacab6d7fed30295c180f9ad06f85aecd375ff93"
+    },
+    {
+      "path": ".pythonlibs/bin/stubtest",
+      "size": 272,
+      "mtime": 1756556356,
+      "sha256_256k": "1cb1807b4002c25a93e6559abd9796fc03c7483be4807343c75d4b4b75e84023"
+    },
+    {
+      "path": ".pythonlibs/bin/flake8",
+      "size": 274,
+      "mtime": 1756556356,
+      "sha256_256k": "dbdb18a51fe038b4b0705a93c691fcf1cd55dc2ddc7accb8f962abf5db7c9753"
+    },
+    {
+      "path": ".pythonlibs/bin/isort",
+      "size": 269,
+      "mtime": 1756578741,
+      "sha256_256k": "d0b48a65d0f567d0b425f4581a97519f1b6014a8ed998f0673f9541dfa42dd76"
+    },
+    {
+      "path": ".pythonlibs/bin/isort-identify-imports",
+      "size": 303,
+      "mtime": 1756578741,
+      "sha256_256k": "096fa4e4d5ac542ea543c4612ca351bf10087485f8f946e059b06e17b970b387"
+    },
+    {
+      "path": ".pythonlibs/bin/get_gprof",
+      "size": 2517,
+      "mtime": 1756570255,
+      "sha256_256k": "67cc13ce96d6cb476f2d0ca30b2d4942dc951d678fece1590aea77bcd1984a0c"
+    },
+    {
+      "path": ".pythonlibs/bin/get_objgraph",
+      "size": 1711,
+      "mtime": 1756570255,
+      "sha256_256k": "2f0b7a0f3791af29c59cd6bce748b166816a5ae56ed805e1d51fa4ab93032dcd"
+    },
+    {
+      "path": ".pythonlibs/bin/undill",
+      "size": 647,
+      "mtime": 1756570255,
+      "sha256_256k": "9e4655ff06a0626929f4c3ef57e365e66c794feaec6b32cb68fef3483d3b63a9"
+    },
+    {
+      "path": ".pythonlibs/bin/pylint",
+      "size": 277,
+      "mtime": 1756578741,
+      "sha256_256k": "196c562f487b6c967e30472b887c69e17bef0478f245fbe27360d43f515e6b19"
+    },
+    {
+      "path": ".pythonlibs/bin/pylint-config",
+      "size": 293,
+      "mtime": 1756578741,
+      "sha256_256k": "c349fe32c1452c2f3987bba8a775a4f976466d319768ffabdb33de806fd4d459"
+    },
+    {
+      "path": ".pythonlibs/bin/pyreverse",
+      "size": 283,
+      "mtime": 1756578741,
+      "sha256_256k": "3a0a02e772b9945e88a814e0adb4e8878773699a91614f4a2225e2f34cefb5ce"
+    },
+    {
+      "path": ".pythonlibs/bin/symilar",
+      "size": 279,
+      "mtime": 1756578741,
+      "sha256_256k": "5f5016b7a756fcd2170db9ae4cbdd4ecbad0a5db2547005f265285ecafa6d25a"
+    },
+    {
+      "path": ".pythonlibs/bin/cc",
+      "size": 276,
+      "mtime": 1755040231,
+      "sha256_256k": "d543098c024579c43758ae45ee6267aab0689e2e90dbf4d44cb290944c16b70a"
     },
     {
       "path": ".pythonlibs/bin/python3",
@@ -1670,6 +1808,36 @@
       "size": 377,
       "mtime": 1755109231,
       "sha256_256k": "f47446a60fdf5905e84e7d7c892baf92f8d5a3226d0da1599b9c014eab6c7ddb"
+    },
+    {
+      "path": ".pythonlibs/lib/python3.11/site-packages/pycodestyle.py",
+      "size": 99725,
+      "mtime": 1756545953,
+      "sha256_256k": "4997c525a32ca26d4b4853563447afdfcf04327408eee3d81be6e386b3e4de8a"
+    },
+    {
+      "path": ".pythonlibs/lib/python3.11/site-packages/mypy_extensions.py",
+      "size": 7754,
+      "mtime": 1756545953,
+      "sha256_256k": "198ee22e5da53ea6cb0fdd0f4e6d94fd2c40e0c6afbf0bf3a4cf0c112620a919"
+    },
+    {
+      "path": ".pythonlibs/lib/python3.11/site-packages/mccabe.py",
+      "size": 10654,
+      "mtime": 1756545953,
+      "sha256_256k": "83f901f283e294d2de99d3a2acf699ca6432ca3a801f4928c2b9dc51069ac34d"
+    },
+    {
+      "path": ".pythonlibs/lib/python3.11/site-packages/7f0197f6d050da244d93__mypyc.cpython-311-x86_64-linux-gnu.so",
+      "size": 30209784,
+      "mtime": 1756545954,
+      "sha256_256k": "f76370758b19ba8266fee428d214f7f720501d2b075cd496af6ab5738bd31a0b"
+    },
+    {
+      "path": ".pythonlibs/lib/python3.11/site-packages/_cffi_backend.cpython-311-x86_64-linux-gnu.so",
+      "size": 1068624,
+      "mtime": 1756545955,
+      "sha256_256k": "77543aa36b3c8ccd168f29bd56e1ac6fd2a8fa8c2a55fdc6880ad64298479660"
     },
     {
       "path": ".pythonlibs/lib/python3.11/site-packages/tornado/__init__.py",
@@ -23834,174 +24002,6 @@
       "size": 2367,
       "mtime": 1754780388,
       "sha256_256k": "ee713e91436cda558f229a1f4dab2d6dfd8f08c80291aec50a22b98eb1640d81"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/__init__.cython-30.pxd",
-      "size": 47123,
-      "mtime": 1754780388,
-      "sha256_256k": "a93eddf7f4d6923e14b1fa58d6e6815267187e5a6d72365f0c666c609b61f2b5"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/__init__.pxd",
-      "size": 43758,
-      "mtime": 1754780388,
-      "sha256_256k": "04561891c41472b97411ef117a8422034c20b71b167881a8bc2f2361e130e6a8"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/__init__.py",
-      "size": 25226,
-      "mtime": 1754780388,
-      "sha256_256k": "8236a753805db34c29ef9cd03694e0af883b6325eb4fd246cc83d2be0b847e89"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/__init__.pyi",
-      "size": 213336,
-      "mtime": 1754780388,
-      "sha256_256k": "3117ad25155ed2e6e8118d17c4af7e6cca8fcab0f52793574af87d6ae20f0fa2"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_array_api_info.py",
-      "size": 10354,
-      "mtime": 1754780388,
-      "sha256_256k": "373252b9ff2fbad8c64aa8aa6a1ab78d12374b1317e17d5cbdae09e9d16fe045"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_array_api_info.pyi",
-      "size": 4864,
-      "mtime": 1754780388,
-      "sha256_256k": "40ffed6036e3b5338fb491029377a1457390db840cf1366301f597f1702c6423"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_configtool.py",
-      "size": 1007,
-      "mtime": 1754780388,
-      "sha256_256k": "105449de96b34f162113da29fa8716c8a4cb66bae91617e6992fed5ababc0b1a"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_configtool.pyi",
-      "size": 24,
-      "mtime": 1754780388,
-      "sha256_256k": "7787f6d901b0a5bd59b4393ed529fbd9fb6fa388a7702e44d890229268f37c92"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_distributor_init.py",
-      "size": 421,
-      "mtime": 1754780388,
-      "sha256_256k": "14148976054795071ae41ad011560fa059ba2924c98481675ad59b1241214d2a"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_distributor_init.pyi",
-      "size": 27,
-      "mtime": 1754780388,
-      "sha256_256k": "e88bcccc09abd3e67aa2a4e465c81782b909ad05d5323062876019bcb74380e1"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_expired_attrs_2_0.py",
-      "size": 3826,
-      "mtime": 1754780388,
-      "sha256_256k": "ccfdf511799bc3281c384cf27ad0c4a7e4712fd7147db51486df79eb368e49ff"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_expired_attrs_2_0.pyi",
-      "size": 1253,
-      "mtime": 1754780388,
-      "sha256_256k": "9f68a90d4153152e29b820f9e9d94d586915930fdbd0ce9c132ba0a38421dc73"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_globals.py",
-      "size": 3091,
-      "mtime": 1754780388,
-      "sha256_256k": "9396559f351b28d48b3e667451163024de42ffbc48cdf30d69a4ac052acf4ee2"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_globals.pyi",
-      "size": 280,
-      "mtime": 1754780388,
-      "sha256_256k": "22b1c72179a26d7ce02b45549440902f0e08124bde5d21e8fd95a74e47e72dee"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_pytesttester.py",
-      "size": 6328,
-      "mtime": 1754780388,
-      "sha256_256k": "0e39582fcb8834dd9759ade79e55fa80f1aea0b8dcc750627bf3d0cdba767290"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_pytesttester.pyi",
-      "size": 497,
-      "mtime": 1754780388,
-      "sha256_256k": "5570aec0f6136fdf8f17a9f15f089bc016eb7b4856f63201e279339ad9b6925b"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/conftest.py",
-      "size": 8577,
-      "mtime": 1754780388,
-      "sha256_256k": "a5776ff822a8728204a6bd03b18b2dbbb4e0aaf35dcd2bdf88334c94cc26a989"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/dtypes.py",
-      "size": 1312,
-      "mtime": 1754780388,
-      "sha256_256k": "cee3f0802d228c5da80d100e27a23d24a85a26e857140ca00722d06a856d4f9e"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/dtypes.pyi",
-      "size": 15544,
-      "mtime": 1754780388,
-      "sha256_256k": "b0d37893351f840ac7b8a68c44aa1f04d679eedae5df951a679d680d6acc989e"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/exceptions.py",
-      "size": 7800,
-      "mtime": 1754780388,
-      "sha256_256k": "c75cfb0b6463ac3156f2d2dec1b663c8c890a24d16066e642ae44f23154b5238"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/exceptions.pyi",
-      "size": 751,
-      "mtime": 1754780388,
-      "sha256_256k": "3096c21e3c051a9b3ded669538f91aa146fcc22fa5e4e51b7051dd59980119b2"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/matlib.py",
-      "size": 10638,
-      "mtime": 1754780388,
-      "sha256_256k": "fd2f4df12d8d36c1c6414725a31af1001b490de8c7894c8c74c24eed26b23e40"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/matlib.pyi",
-      "size": 9602,
-      "mtime": 1754780388,
-      "sha256_256k": "77d4f0f9386b58d5205ca193890bc28eaae4590496a87717517031bd810db589"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/py.typed",
-      "size": 0,
-      "mtime": 1754780388,
-      "sha256_256k": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/version.py",
-      "size": 293,
-      "mtime": 1754780388,
-      "sha256_256k": "09c6e0fd50177c492aafa2106f5dff8f83c18a45cfe7b5fe1ac9f4d9a587ce0e"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/version.pyi",
-      "size": 358,
-      "mtime": 1754780388,
-      "sha256_256k": "c77a02ac3a8cfe04218ad74381f80c849f943da6c85e4e5eb6a06af075305289"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_core/__init__.py",
-      "size": 5542,
-      "mtime": 1754780388,
-      "sha256_256k": "c89d22cb57d793da200859df9425b30412f094a492fb1950582a560a8cda4fa7"
-    },
-    {
-      "path": ".pythonlibs/lib/python3.11/site-packages/numpy/_core/__init__.pyi",
-      "size": 86,
-      "mtime": 1754780388,
-      "sha256_256k": "323d88e01b6a055354655b39a354f9f19ef049a5a37e15f49c297e6b450b8e00"
     }
   ],
   "stack": {

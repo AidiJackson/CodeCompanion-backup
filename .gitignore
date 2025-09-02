@@ -17,3 +17,7 @@ __pycache__/
 .Python
 *.egg-info/
 .eggs/
+
+# local artifacts
+cc-env/
+data/*.db

@@ -9,3 +9,11 @@ snapshots/
 .cc/*.lockcc-env/
 __pycache__/
 *.pyc
+cc-env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/

@@ -6,4 +6,6 @@ dist/
 build/
 .venv/
 snapshots/
-.cc/*.lock
+.cc/*.lockcc-env/
+__pycache__/
+*.pyc

@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, sys, time
+import json, sys, time, argparse
 from pathlib import Path
 from typing import Dict, List, Any
 
@@ -38,6 +38,12 @@ def mark_done(state: Dict[str, Any], task_id: str) -> None:
         if t["id"] == task_id:
             t["done"] = True
             return
+    # If not found, do nothing (non-fatal)
+
+def add_task(state: Dict[str, Any], title: str) -> str:
+    task_id = f"t{int(time.time())}"
+    state["tasks"].append({"id": task_id, "title": title, "done": False})
+    return task_id
 
 def repo_scan() -> Dict[str, Any]:
     files = 0
@@ -59,7 +65,7 @@ def repo_scan() -> Dict[str, Any]:
                 files += 1
                 if p.suffix == ".py":
                     py_files += 1
-                if files >= 5000:  # hard cap for speed
+                if files >= 5000:
                     break
         except Exception:
             continue
@@ -116,16 +122,46 @@ def print_shell_todo(state: Dict[str, Any]) -> None:
     print(f"State: {STATE_FILE.relative_to(ROOT)}")
     print("==========================\n")
 
-def main(argv: List[str] | None = None) -> int:
-    argv = argv or sys.argv[1:]
-    state = load_state()
+def default_run(state: Dict[str, Any]) -> None:
     scan = repo_scan()
     mark_done(state, "scan")
     write_digest(scan)
     mark_done(state, "digest")
-    # Mark 'todo' done before writing the TODO file so checkbox is correct
+    # Mark 'todo' done before writing so checkbox is correct
     mark_done(state, "todo")
     write_todo(state)
     save_state(state)
     print_shell_todo(state)
+
+def main(argv: List[str] | None = None) -> int:
+    argv = argv or sys.argv[1:]
+
+    parser = argparse.ArgumentParser(
+        prog="cc_dropin",
+        description="Minimal drop-in CodeCompanion runner (scan, digest, todo).",
+    )
+    parser.add_argument("--list", action="store_true", help="List current tasks.")
+    parser.add_argument("--add", metavar="TITLE", help="Add a new task with TITLE.")
+    parser.add_argument("--done", metavar="ID", help="Mark task with ID as done.")
+    args = parser.parse_args(argv)
+
+    state = load_state()
+
+    if args.add or args.done or args.list:
+        changed = False
+        if args.add:
+            new_id = add_task(state, args.add)
+            print(f"Added task: {args.add} (id: {new_id})")
+            changed = True
+        if args.done:
+            mark_done(state, args.done)
+            changed = True
+        if changed:
+            write_todo(state)
+            save_state(state)
+        print_shell_todo(state)
+        return 0
+
+    # Default: do the full pass
+    default_run(state)
     return 0

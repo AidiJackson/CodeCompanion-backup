@@ -1,0 +1,20 @@
+{
+  "created_at": 1757092666.5864606,
+  "tasks": [
+    {
+      "id": "scan",
+      "title": "Repo scan & environment check",
+      "done": true
+    },
+    {
+      "id": "digest",
+      "title": "Generate PROJECT_DIGEST.md",
+      "done": true
+    },
+    {
+      "id": "todo",
+      "title": "Create/refresh CC_TODO.md",
+      "done": true
+    }
+  ]
+}

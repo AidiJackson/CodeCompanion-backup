@@ -15,6 +15,11 @@
       "id": "todo",
       "title": "Create/refresh CC_TODO.md",
       "done": true
+    },
+    {
+      "id": "t1757093373",
+      "title": "Ship tomorrow's drop-in to a fresh repo",
+      "done": true
     }
   ]
 }

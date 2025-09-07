@@ -19,6 +19,8 @@ from typing import Optional, List, Dict, Any, Tuple
 # Existing helpers
 from services.real_models import real_e2e
 from storage.runs import init, save_run
+from codecompanion.engine import apply_patch
+from cc.diff_generator import generate_unified_diff
 
 app = typer.Typer(help="CodeCompanion CLI")
 
@@ -657,6 +659,47 @@ def git_push(
         run_cmd("git push -u origin HEAD || true")
 
     typer.echo("✅ Git push step finished")
+
+
+@app.command("gen-unified-diff")
+def gen_unified_diff(
+    new: str = typer.Argument(..., help="Path to new file (required)"),
+    old: Optional[str] = typer.Option(None, "--old", help="Path to old file (optional)"),
+    label: str = typer.Option(..., "--label", help="Logical repo-relative label for diff headers"),
+):
+    """
+    Generate a unified diff from two files (quick sanity check).
+    This validates the diff generation pipeline end-to-end.
+    """
+    try:
+        old_text = ""
+        if old:
+            old_path = Path(old)
+            if not old_path.exists():
+                typer.echo(f"Error: Old file not found: {old}", err=True)
+                raise typer.Exit(1)
+            old_text = old_path.read_text(encoding="utf-8")
+        
+        new_path = Path(new)
+        if not new_path.exists():
+            typer.echo(f"Error: New file not found: {new}", err=True)
+            raise typer.Exit(1)
+        
+        new_text = new_path.read_text(encoding="utf-8")
+        
+        # Generate unified diff using our utility
+        diff = generate_unified_diff(old_text, new_text, filename=label)
+        
+        if diff.strip():
+            typer.echo(diff)
+        else:
+            typer.echo("No differences found between files.")
+        
+        return 0
+        
+    except Exception as e:
+        typer.echo(f"Error generating diff: {e}", err=True)
+        raise typer.Exit(1)
 
 
 if __name__ == "__main__":

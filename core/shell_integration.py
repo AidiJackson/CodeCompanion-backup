@@ -103,8 +103,11 @@ class SafeShellExecutor:
             )
         
         try:
-            process = await asyncio.create_subprocess_shell(
-                command, cwd=work_dir,
+            # Use create_subprocess_exec instead of create_subprocess_shell to prevent injection
+            import shlex
+            cmd_parts = shlex.split(command)
+            process = await asyncio.create_subprocess_exec(
+                *cmd_parts, cwd=work_dir,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )

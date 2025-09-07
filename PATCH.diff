@@ -1,0 +1,6 @@
+--- a/sandbox/hello.py
++++ b/sandbox/hello.py
+@@ -1,2 +1,2 @@
+ def hello():
+-    return 'Hi'
++    return 'Hello World!'

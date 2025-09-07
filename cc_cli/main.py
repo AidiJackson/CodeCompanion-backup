@@ -15,12 +15,14 @@ import subprocess
 import importlib
 import tempfile
 from typing import Optional, List, Dict, Any, Tuple
+from importlib import import_module
+from cc_cli.chat_ui import run_chat
 
 # Existing helpers
 from services.real_models import real_e2e
 from storage.runs import init, save_run
 from codecompanion.engine import apply_patch
-from cc.diff_generator import generate_unified_diff
+from cc_utils.diff_generator import generate_unified_diff
 
 app = typer.Typer(help="CodeCompanion CLI")
 
@@ -700,6 +702,28 @@ def gen_unified_diff(
     except Exception as e:
         typer.echo(f"Error generating diff: {e}", err=True)
         raise typer.Exit(1)
+
+
+@app.command()
+def chat():
+    """Start premium chat REPL"""
+    def _handle_input(text: str) -> str | None:
+        candidates = [
+            ("codecompanion.cc", "chat_once"),
+            ("codecompanion.cc", "run_freeform"),
+            ("codecompanion.engine", "chat_once"),
+            ("codecompanion.engine", "run_freeform"),
+        ]
+        for mod_name, fn_name in candidates:
+            try:
+                mod = import_module(mod_name)
+                fn = getattr(mod, fn_name, None)
+                if callable(fn):
+                    return fn(text)
+            except Exception:
+                continue
+        return "_No chat handler found — wire chat_once() to your orchestrator._"
+    return run_chat(_handle_input)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,14 @@ AGENT_WORKFLOW = [
 
 
 def run_cmd(cmd):
-    return subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    """Execute command safely without shell injection vulnerability"""
+    import shlex
+    if isinstance(cmd, str):
+        # Parse command string safely
+        cmd_list = shlex.split(cmd)
+    else:
+        cmd_list = cmd
+    return subprocess.run(cmd_list, shell=False, capture_output=True, text=True)
 
 
 def run_single_agent(name, provider=None):

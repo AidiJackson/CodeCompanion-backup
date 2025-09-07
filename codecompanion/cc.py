@@ -5,9 +5,14 @@ import pathlib
 import urllib.request
 import urllib.error
 import time
+from security.path_validator import PathValidator
+from codecompanion.cc_chat_adapter import chat_once
 
 API_URL = "https://code-companion-aidanjackson86.replit.app"
-TOKEN = os.getenv("CODECOMPANION_TOKEN") or "sullykevjackson050522"
+TOKEN = os.getenv("CODECOMPANION_TOKEN")
+if not TOKEN:
+    print("❌ Error: CODECOMPANION_TOKEN environment variable is required", file=sys.stderr)
+    sys.exit(1)
 
 
 def _slug(s):
@@ -18,9 +23,27 @@ def _slug(s):
 
 
 def _save(goal, data):
-    out = pathlib.Path("cc_artifacts") / f"{_slug(goal)}-{int(time.time())}"
+    validator = PathValidator()
+    base_path = f"cc_artifacts/{_slug(goal)}-{int(time.time())}"
+    
+    # Validate the base directory path
+    is_valid, safe_base_path, error = validator.validate_path(base_path, 'write')
+    if not is_valid:
+        print(f"❌ Path validation failed: {error.message}", file=sys.stderr)
+        return None
+    
+    out = pathlib.Path(safe_base_path)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "response.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+    
+    # Validate and save response.json
+    response_file = out / "response.json"
+    is_valid, safe_response_path, error = validator.validate_path(str(response_file), 'write')
+    if not is_valid:
+        print(f"❌ Response file path validation failed: {error.message}", file=sys.stderr)
+        return None
+    
+    pathlib.Path(safe_response_path).write_text(json.dumps(data, indent=2), encoding="utf-8")
+    
     for a in data.get("artifacts") or []:
         name = {
             "SpecDoc": "SPEC.md",
@@ -29,7 +52,14 @@ def _save(goal, data):
             "DesignDoc": "DESIGN.md",
             "EvalReport": "EVAL.md",
         }.get(a.get("type", "Artifact"), f"{a.get('type', 'Artifact')}.md")
-        (out / name).write_text(a.get("content", ""), encoding="utf-8")
+        
+        artifact_file = out / name
+        is_valid, safe_artifact_path, error = validator.validate_path(str(artifact_file), 'write')
+        if is_valid:
+            pathlib.Path(safe_artifact_path).write_text(a.get("content", ""), encoding="utf-8")
+        else:
+            print(f"❌ Artifact path validation failed for {name}: {error.message}", file=sys.stderr)
+    
     return out
 
 

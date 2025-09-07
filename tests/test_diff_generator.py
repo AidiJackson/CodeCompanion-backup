@@ -1,5 +1,5 @@
 from pathlib import Path
-from cc.diff_generator import generate_unified_diff, read_text_if_exists
+from cc_utils.diff_generator import generate_unified_diff, read_text_if_exists
 
 def test_generate_unified_diff_new_file():
     diff = generate_unified_diff(None, "print('hi')\n", "sandbox/hello.py")

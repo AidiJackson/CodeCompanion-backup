@@ -862,7 +862,13 @@ class DatabaseManager:
     
     def get_table_info(self, table_name: str) -> List[Dict]:
         """Get table schema information"""
+        import re
+        # Validate table name to prevent injection (SQLite table names must be valid identifiers)
+        if not re.match(r'^[a-zA-Z_][a-zA-Z0-9_]*$', table_name):
+            raise ValueError(f"Invalid table name: {table_name}")
+        
         with self.get_connection() as conn:
+            # PRAGMA statements don't support parameter binding, so we validate the input instead
             rows = conn.execute(f"PRAGMA table_info({table_name})").fetchall()
             return [dict(row) for row in rows]
     

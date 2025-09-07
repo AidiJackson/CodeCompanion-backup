@@ -1,2 +1,2 @@
-def hello():
-    return 'Hello World!'
+def hello() -> str:
+    return "Hello, World!"

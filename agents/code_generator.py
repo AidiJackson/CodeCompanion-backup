@@ -1,6 +1,27 @@
-from typing import Dict, Any
+from typing import Dict, Any, List
 import json
+from pathlib import Path
 from .base_agent import BaseAgent, AgentType
+from cc.diff_generator import generate_unified_diff, read_text_if_exists
+from dataclasses import dataclass
+
+@dataclass
+class PatchItem:
+    file: str
+    diff_unified: str
+    lines_added: int = 0
+    lines_removed: int = 0
+
+def _count_added_removed(diff_text: str) -> tuple[int, int]:
+    added = removed = 0
+    for line in diff_text.splitlines():
+        if line.startswith('+++') or line.startswith('---') or line.startswith('@@'):
+            continue
+        if line.startswith('+'):
+            added += 1
+        elif line.startswith('-'):
+            removed += 1
+    return added, removed
 
 
 class CodeGeneratorAgent(BaseAgent):
@@ -164,6 +185,81 @@ class CodeGeneratorAgent(BaseAgent):
             files.update(self.generate_generic_code(request))
 
         return files
+
+    def produce_patch(self, task: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        NEW BEHAVIOR: return CodePatchSchema with unified diffs instead of raw files.
+        Expected shape:
+        {
+          "diff_unified": "<full concatenated diff or empty>",
+          "files_changed": [
+             {"file": "path.py", "diff_unified": "...", "lines_added": 5, "lines_removed": 2},
+             ...
+          ],
+          "lines_added": <int>,
+          "lines_removed": <int>
+        }
+        """
+        # 1) Let your LLM step still produce desired 'target contents' per file
+        planned_changes: Dict[str, str] = self._plan_file_targets(task)
+        repo_root = Path(task.get("repo_root", ".")).resolve()
+
+        files_changed: List[Dict[str, Any]] = []
+        total_added = 0
+        total_removed = 0
+        diff_chunks: List[str] = []
+
+        for rel_path, new_content in planned_changes.items():
+            safe_rel = rel_path.strip().lstrip("./")
+            if ".." in Path(safe_rel).parts:
+                # Safety: reject directory traversal
+                raise ValueError(f"Illegal relative path: {rel_path}")
+
+            abs_path = (repo_root / safe_rel)
+            old_content = read_text_if_exists(abs_path)
+
+            diff_text = generate_unified_diff(old_content, new_content, safe_rel)
+            added, removed = _count_added_removed(diff_text)
+            total_added += added
+            total_removed += removed
+            diff_chunks.append(diff_text)
+            files_changed.append({
+                "file": safe_rel,
+                "diff_unified": diff_text,
+                "lines_added": added,
+                "lines_removed": removed,
+            })
+
+        combined_diff = "".join(diff_chunks)
+        return {
+            "diff_unified": combined_diff,
+            "files_changed": files_changed,
+            "lines_added": total_added,
+            "lines_removed": total_removed,
+        }
+
+    def _plan_file_targets(self, task: Dict[str, Any]) -> Dict[str, str]:
+        """
+        Plan what each file should look like. This is your existing step that decides
+        what each file should contain. We keep this as-is; we just wrap it with a diff layer.
+        """
+        # Extract request from task
+        request = task.get("request", "")
+        context = task.get("context", {})
+        
+        # Use existing code generation logic
+        return self.generate_code_files(request, context)
+
+    # Rename old API to keep backwards compatibility (optional):
+    def produce_files(self, task: Dict[str, Any]) -> Dict[str, str]:
+        """
+        Deprecated: use produce_patch(). Kept for backward compatibility in pipelines
+        that still expect whole-file outputs.
+        """
+        patch = self.produce_patch(task)
+        # Some legacy callers might still need the synthesized "files" map.
+        # We'll reconstruct from task targets if necessary:
+        return self._plan_file_targets(task)
 
     def generate_fastapi_code(self, request: str) -> Dict[str, str]:
         """Generate FastAPI application code"""

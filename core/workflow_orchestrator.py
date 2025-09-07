@@ -2,8 +2,12 @@ from datetime import datetime
 from typing import Dict, List, Any, Optional
 from enum import Enum
 import uuid
+import logging
 
 from core.model_orchestrator import AgentType
+from core.patch_manager import coordinate_code_generation, apply_code_patches
+
+logger = logging.getLogger(__name__)
 
 
 class ProjectComplexity(Enum):
@@ -299,8 +303,52 @@ class WorkflowOrchestrator:
             # Simulate progress updates
             step.progress = 30
 
-            # Execute the agent task
-            result = agent.process_request(step.task, enhanced_context)
+            # Execute the agent task with patch coordination
+            if step.agent_type == AgentType.CODE_GENERATOR:
+                # Use patch-based workflow for code generation agents
+                try:
+                    patch_schema = coordinate_code_generation(agent, {
+                        "request": step.task,
+                        "context": enhanced_context,
+                        "repo_root": enhanced_context.get("repo_root", ".")
+                    })
+                    
+                    step.progress = 60
+                    
+                    # Apply the patches automatically
+                    apply_result = apply_code_patches(patch_schema)
+                    
+                    step.progress = 80
+                    
+                    # Create result format compatible with existing workflow
+                    result = {
+                        "content": f"Applied {len(patch_schema.get('files_changed', []))} file changes via unified diff",
+                        "patch_schema": patch_schema,
+                        "apply_result": apply_result,
+                        "files": {
+                            file_change["file"]: f"Modified via patch (+{file_change['lines_added']}/-{file_change['lines_removed']})"
+                            for file_change in patch_schema.get("files_changed", [])
+                        }
+                    }
+                    
+                    if not apply_result.get("success"):
+                        # Patch application failed
+                        step.status = AgentStatus.ERROR
+                        step.progress = 0
+                        return {
+                            "error": f"Patch application failed: {apply_result.get('error', 'Unknown error')}",
+                            "patch_schema": patch_schema,
+                            "apply_result": apply_result
+                        }
+                        
+                except Exception as e:
+                    logger.error(f"Patch coordination failed for {step.agent_type.value}: {e}")
+                    # Fallback to traditional approach
+                    result = agent.process_request(step.task, enhanced_context)
+                    
+            else:
+                # Use traditional workflow for non-code-generation agents
+                result = agent.process_request(step.task, enhanced_context)
 
             step.progress = 80
 

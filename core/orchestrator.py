@@ -14,7 +14,7 @@ import logging
 from collections import defaultdict
 
 from schemas.ledgers import TaskLedger, ProgressLedger, TaskStatus
-from schemas.artifacts import ArtifactBase
+from schemas.artifacts import ArtifactSchema
 from schemas.routing import RoutingDecision
 
 
@@ -111,7 +111,7 @@ class OrchestratorState(BaseModel):
     )
 
     # Artifacts
-    produced_artifacts: Dict[str, ArtifactBase] = Field(
+    produced_artifacts: Dict[str, ArtifactSchema] = Field(
         default_factory=dict, description="All produced artifacts"
     )
     artifact_dependencies: Dict[str, List[str]] = Field(
@@ -358,7 +358,7 @@ class EventSourcedOrchestrator:
         self,
         task_id: str,
         agent_id: str,
-        artifacts: List[ArtifactBase],
+        artifacts: List[ArtifactSchema],
         correlation_id: Optional[str] = None,
     ) -> bool:
         """Mark task as completed with produced artifacts"""
@@ -554,9 +554,9 @@ class EventSourcedOrchestrator:
         artifact_id = artifact_data["artifact_id"]
 
         # Store artifact (would need factory to reconstruct proper type)
-        # Static typing only: until a real factory constructs an ArtifactBase from the dict,
-        # tell mypy that we are intentionally placing an ArtifactBase-shaped object here.
-        self.state.produced_artifacts[artifact_id] = cast(ArtifactBase, artifact_data)
+        # Static typing only: until a real factory constructs an ArtifactSchema from the dict,
+        # tell mypy that we are intentionally placing an ArtifactSchema-shaped object here.
+        self.state.produced_artifacts[artifact_id] = cast(ArtifactSchema, artifact_data)
 
         # Update task with produced artifact
         if event.task_id and event.task_id in self.state.tasks:

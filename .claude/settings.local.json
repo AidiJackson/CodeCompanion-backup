@@ -60,7 +60,11 @@
       "Bash(mypy:*)",
       "Bash(flake8:*)",
       "Bash(/dev/null)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(./cc --test)",
+      "Bash(./cc --status)",
+      "Bash(./cc \"create a simple hello world function\")",
+      "Bash(./cc \"implement an authentication system\")"
     ],
     "deny": []
   }

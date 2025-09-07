@@ -7,13 +7,9 @@ for coordinating multi-agent workflows with type safety and validation.
 
 from .artifacts import (
     ArtifactType,
-    ArtifactBase,
-    SpecDoc,
-    DesignDoc,
-    CodePatch,
-    TestPlan,
-    EvalReport,
-    Runbook,
+    AgentInput,
+    AgentOutput,
+    ArtifactSchema,
 )
 
 # from .ledgers import *  # Commented out due to import issues - explicit imports needed
@@ -30,21 +26,10 @@ from .routing import (
 __version__ = "1.0.0"
 __all__ = [
     # Artifacts
-    "SpecDoc",
-    "DesignDoc",
-    "CodePatch",
-    "TestPlan",
-    "EvalReport",
-    "Runbook",
-    "ArtifactBase",
     "ArtifactType",
-    # Ledgers
-    "TaskLedger",
-    "ProgressLedger",
-    "MemoryIndex",
-    "TaskStatus",
-    "WorkItem",
-    "ContextHandle",
+    "AgentInput",
+    "AgentOutput",
+    "ArtifactSchema",
     # Routing
     "ModelCapability",
     "TaskComplexity",

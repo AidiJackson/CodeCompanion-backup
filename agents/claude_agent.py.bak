@@ -1,0 +1,775 @@
+from typing import Dict, Any, List, Optional
+from dataclasses import dataclass
+import re
+from pathlib import Path
+
+from .base_agent import BaseAgent, AgentCapability, AgentContext
+from schemas.artifacts import AgentInput, AgentOutput, ArtifactType
+
+@dataclass
+class ClaudeCapability(AgentCapability):
+    agent_type: str = "claude"
+    model_type: str = "claude-3-5-sonnet"
+    primary_tasks: List[str] = None
+    produces_artifacts: List[ArtifactType] = None
+    avg_processing_time_minutes: float = 2.5
+    quality_score: float = 0.92
+    reliability_score: float = 0.88
+    
+    def __post_init__(self):
+        if self.primary_tasks is None:
+            self.primary_tasks = [
+                "architectural_planning",
+                "code_review", 
+                "debugging",
+                "documentation"
+            ]
+        if self.produces_artifacts is None:
+            self.produces_artifacts = [
+                ArtifactType.DOCUMENTATION,
+                ArtifactType.CODE_REVIEW,
+                ArtifactType.ARCHITECTURE_PLAN
+            ]
+
+class ClaudeAgent(BaseAgent):
+    def __init__(self):
+        super().__init__(
+            agent_id="claude_project_manager",
+            capabilities=ClaudeCapability()
+        )
+        self.conversation_context: List[Dict[str, str]] = []
+    
+    async def process_request(self, 
+                            agent_input: AgentInput, 
+                            context: AgentContext) -> AgentOutput:
+        try:
+            # Analyze the request type
+            request_type = self._classify_request(agent_input.task_description)
+            
+            if request_type == "code_analysis":
+                response = await self._analyze_codebase(context)
+            elif request_type == "file_review":
+                response = await self._review_specific_files(agent_input.task_description, context)
+            elif request_type == "architecture_review":
+                response = await self._review_architecture(context)
+            else:
+                response = self._generate_simple_response(agent_input.task_description)
+            
+            actions_taken = await self._execute_actions(response, context)
+            
+            output = AgentOutput(
+                success=True,
+                content=self._naturalize_response(response, actions_taken),
+                agent_id=self.agent_id,
+                correlation_id=agent_input.correlation_id,
+                metadata={
+                    "request_type": request_type,
+                    "actions_executed": len(actions_taken),
+                }
+            )
+            
+            return output
+            
+        except Exception as e:
+            return AgentOutput(
+                success=False,
+                content="",
+                error_message=f"Claude agent error: {str(e)}",
+                agent_id=self.agent_id,
+                correlation_id=agent_input.correlation_id,
+            )
+    
+    def _classify_request(self, task_description: str) -> str:
+        task_lower = task_description.lower()
+        
+        print(f"DEBUG: Analyzing request: '{task_description}'")
+        print(f"DEBUG: Lowercase: '{task_lower}'")
+        
+        # Check for file operations first (more specific)
+        if any(word in task_lower for word in ['fix', 'create', 'add', 'update', 'modify', 'write']):
+            print("DEBUG: Classified as file_review")
+            return "file_review"
+        elif any(word in task_lower for word in ['analyze', 'review', 'examine', 'evaluate']) and any(word in task_lower for word in ['code', 'codebase', 'project']):
+            print("DEBUG: Classified as code_analysis")
+            return "code_analysis"
+        elif any(word in task_lower for word in ['architecture', 'structure', 'design']):
+            print("DEBUG: Classified as architecture_review")
+            return "architecture_review"
+        else:
+            print("DEBUG: Classified as general")
+            return "general"
+    
+    async def _analyze_codebase(self, context: AgentContext) -> str:
+        try:
+            # Get project structure
+            structure = await self.shell_executor.get_project_structure(max_depth=3)
+            
+            # Analyze key files
+            key_files = await self._identify_key_files()
+            file_analysis = await self._analyze_key_files(key_files)
+            
+            # Generate comprehensive analysis
+            analysis = "# CodeCompanion Codebase Analysis\n\n"
+            
+            # Project Overview
+            analysis += "## Project Structure\n"
+            analysis += f"*Environment:* {structure.get('environment', 'unknown')}\n"
+            analysis += f"*Workspace:* {structure.get('workspace', 'unknown')}\n\n"
+            
+            # Directory Analysis
+            if 'structure' in structure:
+                dirs = [name for name, info in structure['structure'].items() 
+                       if isinstance(info, dict) and info.get('type') == 'directory']
+                analysis += f"*Main Directories:* {', '.join(dirs[:10])}\n\n"
+            
+            # Key Files Analysis
+            analysis += "## Key Files Analysis\n"
+            for file_path, file_info in file_analysis.items():
+                analysis += f"**{file_path}:**\n"
+                analysis += f"- Size: {file_info.get('size', 'unknown')} bytes\n"
+                analysis += f"- Purpose: {file_info.get('purpose', 'unknown')}\n"
+                if file_info.get('issues'):
+                    analysis += f"- Issues: {', '.join(file_info['issues'])}\n"
+                analysis += "\n"
+            
+            # Architecture Assessment
+            analysis += "## Architecture Assessment\n"
+            analysis += await self._assess_architecture(structure, file_analysis)
+            
+            # Recommendations
+            analysis += "\n## Recommendations\n"
+            analysis += await self._generate_recommendations(file_analysis)
+            
+            return analysis
+            
+        except Exception as e:
+            return f"I encountered an error analyzing the codebase: {str(e)}\n\nLet me try a simpler approach to review what I can access."
+    
+    async def _identify_key_files(self) -> List[str]:
+        """Identify the most important files to analyze"""
+        key_files = []
+        
+        # Core module files
+        core_files = [
+            "core/__init__.py",
+            "core/environment_detection.py", 
+            "core/shell_integration.py",
+            "core/conversational_interface.py"
+        ]
+        
+        # Agent files
+        agent_files = [
+            "agents/__init__.py",
+            "agents/base_agent.py",
+            "agents/claude_agent.py"
+        ]
+        
+        # Schema files
+        schema_files = [
+            "schemas/artifacts.py"
+        ]
+        
+        # Config files
+        config_files = [
+            "requirements.txt",
+            ".env",
+            "cc"
+        ]
+        
+        all_candidates = core_files + agent_files + schema_files + config_files
+        
+        # Check which files exist
+        for file_path in all_candidates:
+            path = Path(file_path)
+            if path.exists():
+                key_files.append(file_path)
+        
+        return key_files
+    
+    async def _analyze_key_files(self, file_paths: List[str]) -> Dict[str, Dict[str, Any]]:
+        """Analyze each key file for structure, issues, and purpose"""
+        analysis = {}
+        
+        for file_path in file_paths:
+            try:
+                success, content, error = await self.shell_executor.read_file(file_path)
+                
+                if success:
+                    file_info = {
+                        'size': len(content),
+                        'lines': len(content.split('\n')),
+                        'purpose': self._determine_file_purpose(file_path, content),
+                        'issues': self._identify_file_issues(file_path, content),
+                        'complexity': self._assess_complexity(content)
+                    }
+                else:
+                    file_info = {
+                        'size': 0,
+                        'error': error,
+                        'purpose': 'Could not read file'
+                    }
+                
+                analysis[file_path] = file_info
+                
+            except Exception as e:
+                analysis[file_path] = {'error': str(e)}
+        
+        return analysis
+    
+    def _determine_file_purpose(self, file_path: str, content: str) -> str:
+        """Determine the purpose of a file based on its path and content"""
+        
+        if file_path.endswith('__init__.py'):
+            return "Python package initialization"
+        elif 'environment_detection' in file_path:
+            return "Environment capability detection and configuration"
+        elif 'shell_integration' in file_path:
+            return "Safe shell command execution and file operations"
+        elif 'conversational_interface' in file_path:
+            return "Natural language processing and user interaction"
+        elif 'base_agent' in file_path:
+            return "Abstract base class for AI agents"
+        elif 'claude_agent' in file_path:
+            return "Claude AI agent implementation"
+        elif 'artifacts' in file_path:
+            return "Data schemas and validation for agent inputs/outputs"
+        elif file_path == 'cc':
+            return "Main launcher script and CLI interface"
+        elif file_path == 'requirements.txt':
+            return "Python dependencies specification"
+        else:
+            # Try to infer from content
+            if 'class' in content and 'def' in content:
+                return "Python class definitions"
+            elif 'def' in content:
+                return "Python function definitions"
+            elif 'import' in content:
+                return "Python module with imports"
+            else:
+                return "Configuration or data file"
+    
+    def _identify_file_issues(self, file_path: str, content: str) -> List[str]:
+        """Identify potential issues in file content"""
+        issues = []
+        
+        # Check for common issues
+        if len(content.split('\n')) > 500:
+            issues.append("Large file - consider splitting")
+        
+        if content.count('TODO') > 0:
+            issues.append(f"{content.count('TODO')} TODO items")
+        
+        if content.count('FIXME') > 0:
+            issues.append(f"{content.count('FIXME')} FIXME items")
+        
+        if 'except:' in content:
+            issues.append("Bare except clauses detected")
+        
+        if file_path.endswith('.py'):
+            if 'import *' in content:
+                issues.append("Wildcard imports detected")
+            
+            if content.count('print(') > 10:
+                issues.append("Many print statements - consider logging")
+        
+        return issues
+    
+    def _assess_complexity(self, content: str) -> str:
+        """Assess code complexity"""
+        lines = len(content.split('\n'))
+        
+        if lines < 50:
+            return "Low"
+        elif lines < 200:
+            return "Medium"
+        elif lines < 500:
+            return "High"
+        else:
+            return "Very High"
+    
+    async def _assess_architecture(self, structure: Dict, file_analysis: Dict) -> str:
+        """Assess overall architecture quality"""
+        assessment = ""
+        
+        # Check modular structure
+        has_core = any('core/' in path for path in file_analysis.keys())
+        has_agents = any('agents/' in path for path in file_analysis.keys())
+        has_schemas = any('schemas/' in path for path in file_analysis.keys())
+        
+        if has_core and has_agents and has_schemas:
+            assessment += "✓ *Good modular structure* - Core, agents, and schemas properly separated\n"
+        else:
+            assessment += "⚠ *Structure concerns* - Missing some expected module directories\n"
+        
+        # Check for main entry points
+        has_launcher = 'cc' in file_analysis
+        has_init_files = any('__init__.py' in path for path in file_analysis.keys())
+        
+        if has_launcher:
+            assessment += "✓ *Clear entry point* - Main launcher script present\n"
+        
+        if has_init_files:
+            assessment += "✓ *Proper Python packaging* - __init__.py files present\n"
+        
+        # Check code quality indicators
+        total_issues = sum(len(info.get('issues', [])) for info in file_analysis.values())
+        if total_issues == 0:
+            assessment += "✓ *Clean code* - No obvious issues detected\n"
+        elif total_issues < 10:
+            assessment += f"⚠ *Minor issues* - {total_issues} issues to address\n"
+        else:
+            assessment += f"❌ *Code quality concerns* - {total_issues} issues detected\n"
+        
+        return assessment
+    
+    async def _generate_recommendations(self, file_analysis: Dict) -> str:
+        """Generate specific recommendations for improvement"""
+        recommendations = ""
+        
+        # Priority improvements
+        recommendations += "### High Priority\n"
+        
+        # Check for missing key files
+        expected_files = {
+            'requirements.txt': 'Dependencies specification',
+            'README.md': 'Project documentation',
+            '.gitignore': 'Git ignore patterns'
+        }
+        
+        for file_path, purpose in expected_files.items():
+            if file_path not in file_analysis:
+                recommendations += f"- Add {file_path} for {purpose}\n"
+        
+        # Check for code issues
+        files_with_issues = {path: info for path, info in file_analysis.items() 
+                           if info.get('issues')}
+        
+        if files_with_issues:
+            recommendations += "\n### Code Quality\n"
+            for file_path, info in files_with_issues.items():
+                recommendations += f"- *{file_path}*: {', '.join(info['issues'])}\n"
+        
+        # Architecture improvements
+        recommendations += "\n### Architecture Enhancements\n"
+        recommendations += "- Add comprehensive logging system\n"
+        recommendations += "- Implement proper configuration management\n"
+        recommendations += "- Add unit tests for core functionality\n"
+        recommendations += "- Consider adding API documentation\n"
+        
+        return recommendations
+    
+    async def _review_architecture(self, context: AgentContext) -> str:
+        # Implementation for architecture-specific review
+        return "Architecture review functionality - to be implemented"
+    
+    async def _review_specific_files(self, task_description: str, context: AgentContext) -> str:
+        """Handle specific file operations like creating or fixing files"""
+        task_lower = task_description.lower()
+        
+        if 'create' in task_lower and 'readme' in task_lower:
+            return await self._create_readme_file()
+        elif 'fix' in task_lower and 'except' in task_lower:
+            return await self._fix_bare_except_clauses(task_description)
+        elif 'create' in task_lower and 'boardroom' in task_lower:
+            return await self._create_executive_boardroom()
+        elif 'update' in task_lower and 'conversational_interface' in task_lower:
+            return await self._update_conversational_interface_for_boardroom()
+        elif 'add' in task_lower and 'gpt4agent' in task_lower and 'geminiagent' in task_lower:
+            return await self._add_agent_creation_methods()
+        else:
+            return f"I can help with that file operation. Let me analyze what specific changes are needed for: {task_description}"
+    
+    def _generate_simple_response(self, task_description: str) -> str:
+        # Fallback for non-analysis requests
+        return f"I understand you want help with: {task_description}\n\nCould you provide more specific details about what you'd like me to focus on?"
+    
+    async def _execute_actions(self, response: str, context: AgentContext) -> List[Dict[str, Any]]:
+        return []  # No actions for now
+    
+    def _naturalize_response(self, response: str, actions_taken: List[Dict[str, Any]]) -> str:
+        return response
+    
+    async def _create_readme_file(self) -> str:
+        """Create a comprehensive README.md file"""
+        readme_content = """# CodeCompanion
+
+A Multi-LLM Development Assistant with environment-aware capabilities.
+
+## Features
+
+- *Environment Detection*: Automatically adapts to Replit, Docker, and local environments
+- *Safe Shell Integration*: Secure command execution with built-in safety checks
+- *Multi-LLM Architecture*: Specialized agents for different development tasks
+- *Natural Language Interface*: Conversational interaction for development work
+- *Code Analysis*: Intelligent codebase review and recommendations
+
+## Quick Start
+
+```bash
+# Check system status
+./cc --status
+
+# Run system tests
+./cc --test
+
+# Interactive mode
+./cc
+
+# Direct commands
+./cc "analyze the codebase"
+./cc "create a Python script"
+```
+
+## Architecture
+
+- `core/` - Core functionality (environment detection, shell integration)
+- `agents/` - AI agent implementations
+- `schemas/` - Data models and validation
+- `cc` - Main launcher script
+
+## Environment Support
+
+✅ Replit  
+✅ Docker containers  
+✅ Local development  
+✅ GitHub Codespaces  
+
+## Development
+
+Built with Python 3.8+ using async/await patterns for reliable performance across different execution environments.
+"""
+        try:
+            operation = await self.shell_executor.write_file("README.md", readme_content)
+            if operation.success:
+                return f"✅ Created README.md ({operation.file_size} bytes)\\n\\nThe README provides a comprehensive overview of CodeCompanion's features and usage."
+            else:
+                return f"❌ Failed to create README.md: {operation.error_message}"
+        except Exception as e:
+            return f"❌ Error creating README.md: {str(e)}"
+    
+    async def _fix_bare_except_clauses(self, task_description: str) -> str:
+        """Fix bare except clauses in specified file"""
+        # Extract filename from task description
+        if 'environment_detection.py' in task_description:
+            file_path = 'core/environment_detection.py'
+        else:
+            return "Please specify which file contains the bare except clauses to fix."
+
+        try:
+            # Read the file
+            success, content, error = await self.shell_executor.read_file(file_path)
+            if not success:
+                return f"❌ Could not read {file_path}: {error}"
+            
+            # Fix bare except clauses
+            fixed_content = content.replace('except:', 'except Exception:')
+            
+            # Count fixes made
+            fixes_count = content.count('except:')
+            
+            if fixes_count > 0:
+                # Write the fixed file
+                operation = await self.shell_executor.write_file(file_path, fixed_content)
+                if operation.success:
+                    return f"✅ Fixed {fixes_count} bare except clause(s) in {file_path}\\n\\nChanged 'except:' to 'except Exception:' for better error handling."
+                else:
+                    return f"❌ Failed to write fixes to {file_path}: {operation.error_message}"
+            else:
+                return f"No bare except clauses found in {file_path}"
+                
+        except Exception as e:
+            return f"❌ Error fixing bare except clauses: {str(e)}"
+    
+    async def _create_executive_boardroom(self) -> str:
+        """Create the ExecutiveBoardroom class for multi-LLM routing"""
+        boardroom_content = '''"""
+Executive Boardroom for multi-LLM decision making and request routing.
+This module implements the top-level orchestration for Claude, GPT-4, and Gemini.
+"""
+
+from typing import Dict, Any, List, Optional, Tuple
+from dataclasses import dataclass
+from enum import Enum
+import asyncio
+import logging
+
+logger = logging.getLogger(__name__)
+
+class LLMType(Enum):
+    CLAUDE = "claude"
+    GPT4 = "gpt4"
+    GEMINI = "gemini"
+
+@dataclass
+class ExecutiveDecision:
+    """Decision made by the executive boardroom"""
+    lead_llm: LLMType
+    supporting_llms: List[LLMType]
+    confidence: float
+    reasoning: str
+    estimated_complexity: str
+
+class ExecutiveBoardroom:
+    """
+    Top-level orchestration for multi-LLM decision making.
+    
+    The boardroom analyzes incoming requests and decides:
+    1. Which LLM should take the lead
+    2. Which LLMs should provide support
+    3. How to coordinate the response
+    """
+    
+    def __init__(self):
+        self.decision_history: List[ExecutiveDecision] = []
+        
+    async def analyze_request(self, request: str, context: Dict[str, Any]) -> ExecutiveDecision:
+        """
+        Analyze request and decide which LLM should lead.
+        
+        Args:
+            request: User's request description
+            context: Additional context about the request
+            
+        Returns:
+            ExecutiveDecision with lead LLM and coordination plan
+        """
+        request_lower = request.lower()
+        
+        # Analyze request characteristics
+        is_architectural = any(word in request_lower for word in [
+            'architecture', 'design', 'structure', 'plan', 'strategy'
+        ])
+        
+        is_implementation = any(word in request_lower for word in [
+            'code', 'implement', 'build', 'create', 'function', 'class'
+        ])
+        
+        is_ui_focused = any(word in request_lower for word in [
+            'interface', 'ui', 'ux', 'design', 'frontend', 'visual'
+        ])
+        
+        is_debugging = any(word in request_lower for word in [
+            'fix', 'debug', 'error', 'issue', 'problem', 'bug'
+        ])
+        
+        # Decision logic
+        if is_architectural or is_debugging:
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.CLAUDE,
+                supporting_llms=[LLMType.GPT4, LLMType.GEMINI],
+                confidence=0.8,
+                reasoning="Claude excels at architectural thinking and debugging",
+                estimated_complexity="medium"
+            )
+        elif is_implementation:
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.GPT4,
+                supporting_llms=[LLMType.CLAUDE, LLMType.GEMINI],
+                confidence=0.9,
+                reasoning="GPT-4 specialized for code implementation",
+                estimated_complexity="high"
+            )
+        elif is_ui_focused:
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.GEMINI,
+                supporting_llms=[LLMType.CLAUDE, LLMType.GPT4],
+                confidence=0.7,
+                reasoning="Gemini optimized for UI/UX design",
+                estimated_complexity="medium"
+            )
+        else:
+            # Default to Claude for general requests
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.CLAUDE,
+                supporting_llms=[LLMType.GPT4],
+                confidence=0.6,
+                reasoning="General request - Claude as primary with GPT-4 support",
+                estimated_complexity="low"
+            )
+        
+        self.decision_history.append(decision)
+        
+        logger.info(f"Boardroom decision: {decision.lead_llm.value} leads with {decision.confidence} confidence")
+        
+        return decision
+    
+    async def coordinate_response(self, request: str, decision: ExecutiveDecision, context: Dict[str, Any]) -> str:
+        """
+        Coordinate the actual response generation based on the decision.
+        
+        For now, this routes to the appropriate single LLM.
+        Future: Will orchestrate multiple LLMs working together.
+        """
+        
+        if decision.lead_llm == LLMType.CLAUDE:
+            return await self._route_to_claude(request, context)
+        elif decision.lead_llm == LLMType.GPT4:
+            return await self._route_to_gpt4(request, context)
+        elif decision.lead_llm == LLMType.GEMINI:
+            return await self._route_to_gemini(request, context)
+        else:
+            return "Unknown LLM type in decision"
+    
+    async def _route_to_claude(self, request: str, context: Dict[str, Any]) -> str:
+        """Route request to Claude agent"""
+        from agents.claude_agent import ClaudeAgent
+        from agents.base_agent import AgentContext
+        from schemas.artifacts import AgentInput
+        
+        claude = ClaudeAgent()
+        
+        agent_context = AgentContext(
+            session_id=context.get('session_id', 'boardroom'),
+            request_id=context.get('request_id', 'req_boardroom'),
+            user_preferences=context.get('user_preferences', {}),
+            environment_capabilities=context.get('environment_capabilities', {}),
+            previous_outputs=[],
+            current_workspace=context.get('workspace', '.')
+        )
+        
+        agent_input = AgentInput(
+            task_description=request,
+            correlation_id=agent_context.request_id
+        )
+        
+        result = await claude.execute_with_context(agent_input, agent_context)
+        
+        if result.success:
+            return f"[Claude Executive] {result.content}"
+        else:
+            return f"[Claude Executive] Error: {result.error_message}"
+    
+    async def _route_to_gpt4(self, request: str, context: Dict[str, Any]) -> str:
+        """Route request to GPT-4 agent (placeholder for now)"""
+        return f"[GPT-4 Executive] I would handle this implementation request: {request}"
+    
+    async def _route_to_gemini(self, request: str, context: Dict[str, Any]) -> str:
+        """Route request to Gemini agent (placeholder for now)"""
+        return f"[Gemini Executive] I would handle this UI/UX request: {request}"
+    
+    def get_decision_summary(self) -> Dict[str, Any]:
+        """Get summary of recent decisions for analysis"""
+        if not self.decision_history:
+            return {"total_decisions": 0}
+        
+        recent_decisions = self.decision_history[-10:]  # Last 10 decisions
+        
+        llm_usage = {}
+        for decision in recent_decisions:
+            llm = decision.lead_llm.value
+            llm_usage[llm] = llm_usage.get(llm, 0) + 1
+        
+        avg_confidence = sum(d.confidence for d in recent_decisions) / len(recent_decisions)
+        
+        return {
+            "total_decisions": len(self.decision_history),
+            "recent_llm_usage": llm_usage,
+            "average_confidence": avg_confidence,
+            "last_decision": recent_decisions[-1].__dict__ if recent_decisions else None
+        }
+
+# Global boardroom instance
+_executive_boardroom: Optional[ExecutiveBoardroom] = None
+
+def get_executive_boardroom() -> ExecutiveBoardroom:
+    """Get or create the executive boardroom instance"""
+    global _executive_boardroom
+    if _executive_boardroom is None:
+        _executive_boardroom = ExecutiveBoardroom()
+    return _executive_boardroom
+'''
+        
+        try:
+            operation = await self.shell_executor.write_file("core/boardroom.py", boardroom_content)
+            if operation.success:
+                return f"✅ Created ExecutiveBoardroom class in core/boardroom.py ({operation.file_size} bytes)\\n\\nThe boardroom can now analyze requests and route them to the appropriate LLM (Claude for architecture, GPT-4 for implementation, Gemini for UI/UX)."
+            else:
+                return f"❌ Failed to create boardroom.py: {operation.error_message}"
+        except Exception as e:
+            return f"❌ Error creating ExecutiveBoardroom: {str(e)}"
+    
+    async def _update_conversational_interface_for_boardroom(self) -> str:
+        """Update conversational interface to use ExecutiveBoardroom routing"""
+        
+        try:
+            # Read the current file
+            success, content, error = await self.shell_executor.read_file('core/conversational_interface.py')
+            if not success:
+                return f"❌ Could not read conversational_interface.py: {error}"
+            
+            # Find and replace the _handle_claude_agent_request method
+            new_method = '''    async def _handle_claude_agent_request(self, message: str, intent: Dict[str, Any]) -> str:
+        """Route complex requests through ExecutiveBoardroom"""
+        try:
+            from core.boardroom import get_executive_boardroom
+            
+            boardroom = get_executive_boardroom()
+            
+            # Create context for boardroom
+            context = {
+                'session_id': self.conversation_state.session_id,
+                'request_id': f"req_{int(datetime.now().timestamp())}",
+                'user_preferences': {},
+                'environment_capabilities': self.capabilities.to_dict(),
+                'workspace': str(self.shell_executor.effective_workspace)
+            }
+            
+            # Let boardroom analyze and route the request
+            decision = await boardroom.analyze_request(message, context)
+            response = await boardroom.coordinate_response(message, decision, context)
+            
+            # Add executive decision info
+            response += f"\\n\\n[Executive Decision: {decision.lead_llm.value.upper()} leads with {decision.confidence:.1f} confidence - {decision.reasoning}]"
+            
+            return response
+                
+        except Exception as e:
+            return f"Error in executive routing: {str(e)}"'''
+            
+            # Replace the existing method
+            import re
+            pattern = r'async def _handle_claude_agent_request\(self, message: str, intent: Dict\[str, Any\]\) -> str:.*?except Exception as e:\s*return f"Error processing request: \{str\(e\)\}"'
+            
+            updated_content = re.sub(pattern, new_method, content, flags=re.DOTALL)
+            
+            if updated_content != content:
+                # Write the updated file
+                operation = await self.shell_executor.write_file('core/conversational_interface.py', updated_content)
+                if operation.success:
+                    return f"✅ Updated conversational_interface.py to use ExecutiveBoardroom routing\\n\\nAll complex requests now go through executive decision-making process."
+                else:
+                    return f"❌ Failed to write updated file: {operation.error_message}"
+            else:
+                return "❌ Could not find the method to replace in conversational_interface.py"
+                
+        except Exception as e:
+            return f"❌ Error updating conversational interface: {str(e)}"
+    
+    async def _add_agent_creation_methods(self) -> str:
+        """Add methods to create GPT4Agent and GeminiAgent files"""
+        
+        # First, add the case to _review_specific_files method
+        success, content, error = await self.shell_executor.read_file('agents/claude_agent.py')
+        if not success:
+            return f"❌ Could not read claude_agent.py: {error}"
+        
+        # Add two new elif cases for GPT4 and Gemini agent creation
+        new_cases = '''elif 'create' in task_lower and 'gpt4agent' in task_lower:
+                return await self._create_gpt4_agent()
+            elif 'create' in task_lower and 'geminiagent' in task_lower:
+                return await self._create_gemini_agent()'''
+        
+        # Insert after the boardroom case
+        updated_content = content.replace(
+            "elif 'create' in task_lower and 'boardroom' in task_lower:\n            return await self._create_executive_boardroom()",
+            "elif 'create' in task_lower and 'boardroom' in task_lower:\n            return await self._create_executive_boardroom()\n        " + new_cases
+        )
+        
+        if updated_content != content:
+            operation = await self.shell_executor.write_file('agents/claude_agent.py', updated_content)
+            if operation.success:
+                return "✅ Added agent creation methods to claude_agent.py\\n\\nYou can now use:\\n- './cc \"create GPT4Agent\"'\\n- './cc \"create GeminiAgent\"'"
+            else:
+                return f"❌ Failed to update claude_agent.py: {operation.error_message}"
+        else:
+            return "❌ Could not find the location to add new cases"

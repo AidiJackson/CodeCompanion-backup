@@ -1,0 +1,528 @@
+"""
+Executive Boardroom for multi-LLM decision making and request routing.
+This module implements the top-level orchestration for Claude, GPT-4, and Gemini.
+"""
+
+from typing import Dict, Any, List, Optional, Tuple
+from dataclasses import dataclass
+from enum import Enum
+import asyncio
+import logging
+
+logger = logging.getLogger(__name__)
+
+class LLMType(Enum):
+    CLAUDE = "claude"
+    GPT4 = "gpt4"
+    GEMINI = "gemini"
+
+@dataclass
+class ExecutivePerspective:
+    """Individual executive's analysis of a request"""
+    llm_type: LLMType
+    analysis: str
+    recommended_approach: str
+    confidence: float
+    estimated_complexity: str
+    concerns: List[str]
+    strengths: List[str]
+
+@dataclass
+class ExecutiveDiscussion:
+    """Record of executive discussion and debate"""
+    perspectives: List[ExecutivePerspective]
+    debate_points: List[str]
+    consensus_areas: List[str]
+    disagreements: List[str]
+    final_recommendation: str
+
+@dataclass
+class ExecutiveDecision:
+    """Collaborative decision made by the executive boardroom"""
+    lead_llm: LLMType
+    supporting_llms: List[LLMType]
+    confidence: float
+    reasoning: str
+    estimated_complexity: str
+    discussion_summary: Optional[str] = None
+    collaborative_insights: List[str] = None
+
+class ExecutiveBoardroom:
+    """
+    Top-level orchestration for multi-LLM decision making.
+    
+    The boardroom analyzes incoming requests and decides:
+    1. Which LLM should take the lead
+    2. Which LLMs should provide support
+    3. How to coordinate the response
+    """
+    
+    def __init__(self):
+        self.decision_history: List[ExecutiveDecision] = []
+        
+    async def analyze_request_collaboratively(self, request: str, context: Dict[str, Any]) -> ExecutiveDecision:
+        """Have all three executives analyze and discuss the request together"""
+        
+        # Get each executive's perspective
+        claude_analysis = await self._get_claude_perspective(request, context)
+        gpt4_analysis = await self._get_gpt4_perspective(request, context)
+        gemini_analysis = await self._get_gemini_perspective(request, context)
+        
+        # Have them discuss and reach consensus
+        discussion = await self._facilitate_executive_discussion(
+            request, claude_analysis, gpt4_analysis, gemini_analysis, context
+        )
+        
+        # Make final collaborative decision
+        decision = await self._reach_executive_consensus(discussion)
+        
+        self.decision_history.append(decision)
+        logger.info(f"Collaborative decision: {decision.lead_llm.value} leads after executive discussion")
+        
+        return decision
+    
+    async def analyze_request(self, request: str, context: Dict[str, Any]) -> ExecutiveDecision:
+        """
+        Analyze request and decide which LLM should lead.
+        
+        Args:
+            request: User's request description
+            context: Additional context about the request
+            
+        Returns:
+            ExecutiveDecision with lead LLM and coordination plan
+        """
+        request_lower = request.lower()
+        
+        # Analyze request characteristics
+        is_architectural = any(word in request_lower for word in [
+            'architecture', 'design', 'structure', 'plan', 'strategy'
+        ])
+        
+        is_implementation = any(word in request_lower for word in [
+            'code', 'implement', 'build', 'create', 'function', 'class'
+        ])
+        
+        is_ui_focused = any(word in request_lower for word in [
+            'interface', 'ui', 'ux', 'design', 'frontend', 'visual'
+        ])
+        
+        is_debugging = any(word in request_lower for word in [
+            'fix', 'debug', 'error', 'issue', 'problem', 'bug'
+        ])
+        
+        # Decision logic
+        # Check for agent creation requests (architectural task)
+        is_agent_creation = any(word in request_lower for word in [
+            'create agent', 'gpt4agent', 'geminiagent', 'claude agent'
+        ])
+        
+        if is_agent_creation or is_architectural or is_debugging:
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.CLAUDE,
+                supporting_llms=[LLMType.GPT4, LLMType.GEMINI],
+                confidence=0.8,
+                reasoning="Claude excels at architectural thinking and debugging",
+                estimated_complexity="medium"
+            )
+        elif is_implementation:
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.GPT4,
+                supporting_llms=[LLMType.CLAUDE, LLMType.GEMINI],
+                confidence=0.9,
+                reasoning="GPT-4 specialized for code implementation",
+                estimated_complexity="high"
+            )
+        elif is_ui_focused:
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.GEMINI,
+                supporting_llms=[LLMType.CLAUDE, LLMType.GPT4],
+                confidence=0.7,
+                reasoning="Gemini optimized for UI/UX design",
+                estimated_complexity="medium"
+            )
+        else:
+            # Default to Claude for general requests
+            decision = ExecutiveDecision(
+                lead_llm=LLMType.CLAUDE,
+                supporting_llms=[LLMType.GPT4],
+                confidence=0.6,
+                reasoning="General request - Claude as primary with GPT-4 support",
+                estimated_complexity="low"
+            )
+        
+        self.decision_history.append(decision)
+        
+        logger.info(f"Boardroom decision: {decision.lead_llm.value} leads with {decision.confidence} confidence")
+        
+        return decision
+    
+    async def coordinate_response(self, request: str, decision: ExecutiveDecision, context: Dict[str, Any]) -> str:
+        """
+        Coordinate the actual collaborative response generation.
+        
+        The lead LLM handles the primary task while supporting LLMs provide 
+        specialized input and review.
+        """
+        
+        # Primary response from lead LLM
+        if decision.lead_llm == LLMType.CLAUDE:
+            primary_response = await self._route_to_claude(request, context)
+        elif decision.lead_llm == LLMType.GPT4:
+            primary_response = await self._route_to_gpt4(request, context)
+        elif decision.lead_llm == LLMType.GEMINI:
+            primary_response = await self._route_to_gemini(request, context)
+        else:
+            return "Unknown LLM type in decision"
+        
+        # For now, return the primary response
+        # Future enhancement: Get input from supporting LLMs and synthesize
+        return primary_response
+    
+    async def _route_to_claude(self, request: str, context: Dict[str, Any]) -> str:
+        """Route request to Claude agent"""
+        from agents.claude_agent import ClaudeAgent
+        from agents.base_agent import AgentContext
+        from schemas.artifacts import AgentInput
+        
+        claude = ClaudeAgent()
+        
+        agent_context = AgentContext(
+            session_id=context.get('session_id', 'boardroom'),
+            request_id=context.get('request_id', 'req_boardroom'),
+            user_preferences=context.get('user_preferences', {}),
+            environment_capabilities=context.get('environment_capabilities', {}),
+            previous_outputs=[],
+            current_workspace=context.get('workspace', '.')
+        )
+        
+        agent_input = AgentInput(
+            task_description=request,
+            correlation_id=agent_context.request_id
+        )
+        
+        result = await claude.execute_with_context(agent_input, agent_context)
+        
+        if result.success:
+            return f"[Claude Executive] {result.content}"
+        else:
+            return f"[Claude Executive] Error: {result.error_message}"
+    
+    async def _route_to_gpt4(self, request: str, context: Dict[str, Any]) -> str:
+        """Route request to GPT-4 agent"""
+        from agents.gpt4_agent import GPT4Agent
+        from agents.base_agent import AgentContext
+        from schemas.artifacts import AgentInput
+        
+        gpt4 = GPT4Agent()
+        
+        agent_context = AgentContext(
+            session_id=context.get('session_id', 'boardroom'),
+            request_id=context.get('request_id', 'req_boardroom'),
+            user_preferences=context.get('user_preferences', {}),
+            environment_capabilities=context.get('environment_capabilities', {}),
+            previous_outputs=[],
+            current_workspace=context.get('workspace', '.')
+        )
+        
+        agent_input = AgentInput(
+            task_description=request,
+            correlation_id=agent_context.request_id
+        )
+        
+        result = await gpt4.execute_with_context(agent_input, agent_context)
+        
+        if result.success:
+            return result.content
+        else:
+            return f"[GPT-4 Executive] Error: {result.error_message}"
+    
+    async def _route_to_gemini(self, request: str, context: Dict[str, Any]) -> str:
+        """Route request to Gemini agent"""
+        from agents.gemini_agent import GeminiAgent
+        from agents.base_agent import AgentContext
+        from schemas.artifacts import AgentInput
+        
+        gemini = GeminiAgent()
+        
+        agent_context = AgentContext(
+            session_id=context.get('session_id', 'boardroom'),
+            request_id=context.get('request_id', 'req_boardroom'),
+            user_preferences=context.get('user_preferences', {}),
+            environment_capabilities=context.get('environment_capabilities', {}),
+            previous_outputs=[],
+            current_workspace=context.get('workspace', '.')
+        )
+        
+        agent_input = AgentInput(
+            task_description=request,
+            correlation_id=agent_context.request_id
+        )
+        
+        result = await gemini.execute_with_context(agent_input, agent_context)
+        
+        if result.success:
+            return result.content
+        else:
+            return f"[Gemini Executive] Error: {result.error_message}"
+    
+    def get_decision_summary(self) -> Dict[str, Any]:
+        """Get summary of recent decisions for analysis"""
+        if not self.decision_history:
+            return {"total_decisions": 0}
+        
+        recent_decisions = self.decision_history[-10:]  # Last 10 decisions
+        
+        llm_usage = {}
+        for decision in recent_decisions:
+            llm = decision.lead_llm.value
+            llm_usage[llm] = llm_usage.get(llm, 0) + 1
+        
+        avg_confidence = sum(d.confidence for d in recent_decisions) / len(recent_decisions)
+        
+        return {
+            "total_decisions": len(self.decision_history),
+            "recent_llm_usage": llm_usage,
+            "average_confidence": avg_confidence,
+            "last_decision": recent_decisions[-1].__dict__ if recent_decisions else None
+        }
+    
+    async def _get_claude_perspective(self, request: str, context: Dict[str, Any]) -> ExecutivePerspective:
+        """Get Claude's analytical perspective on the request"""
+        # Claude's strengths: Architecture, debugging, comprehensive analysis
+        analysis = f"""Claude Analysis of: {request}
+        
+Strengths for this task:
+- Deep architectural thinking and system design
+- Comprehensive problem analysis and debugging
+- Strong documentation and explanation capabilities
+- Excellent at breaking down complex requirements
+        
+Recommended approach:
+- Analyze the request systematically
+- Consider long-term architectural implications
+- Provide detailed documentation and reasoning
+- Ensure robust error handling and edge cases"""
+        
+        concerns = []
+        strengths = ["architectural_thinking", "comprehensive_analysis", "debugging", "documentation"]
+        
+        # Assess complexity from Claude's perspective
+        if any(word in request.lower() for word in ['architecture', 'design', 'debug', 'fix', 'analyze']):
+            confidence = 0.9
+            complexity = "medium"
+        elif any(word in request.lower() for word in ['implement', 'code', 'build']):
+            confidence = 0.7
+            complexity = "high"
+            concerns.append("Implementation-heavy task may benefit from GPT-4 collaboration")
+        else:
+            confidence = 0.8
+            complexity = "low"
+        
+        return ExecutivePerspective(
+            llm_type=LLMType.CLAUDE,
+            analysis=analysis,
+            recommended_approach="Systematic analysis with architectural focus",
+            confidence=confidence,
+            estimated_complexity=complexity,
+            concerns=concerns,
+            strengths=strengths
+        )
+    
+    async def _get_gpt4_perspective(self, request: str, context: Dict[str, Any]) -> ExecutivePerspective:
+        """Get GPT-4's implementation-focused perspective"""
+        analysis = f"""GPT-4 Analysis of: {request}
+        
+Strengths for this task:
+- Advanced code generation and implementation
+- Algorithm optimization and complex logic
+- Multi-language programming expertise
+- Strong testing and validation strategies
+        
+Recommended approach:
+- Focus on robust, efficient implementation
+- Generate comprehensive code with proper error handling
+- Include unit tests and validation
+- Optimize for performance and maintainability"""
+        
+        concerns = []
+        strengths = ["code_implementation", "algorithms", "optimization", "testing"]
+        
+        if any(word in request.lower() for word in ['implement', 'code', 'build', 'create', 'function']):
+            confidence = 0.95
+            complexity = "high"
+        elif any(word in request.lower() for word in ['architecture', 'design']):
+            confidence = 0.6
+            complexity = "medium"
+            concerns.append("Architectural planning may benefit from Claude's expertise")
+        else:
+            confidence = 0.7
+            complexity = "medium"
+        
+        return ExecutivePerspective(
+            llm_type=LLMType.GPT4,
+            analysis=analysis,
+            recommended_approach="Implementation-first with robust code generation",
+            confidence=confidence,
+            estimated_complexity=complexity,
+            concerns=concerns,
+            strengths=strengths
+        )
+    
+    async def _get_gemini_perspective(self, request: str, context: Dict[str, Any]) -> ExecutivePerspective:
+        """Get Gemini's UI/UX and creative perspective"""
+        analysis = f"""Gemini Analysis of: {request}
+        
+Strengths for this task:
+- User experience and interface design
+- Creative problem-solving approaches
+- Visual and interactive elements
+- User-centric design thinking
+        
+Recommended approach:
+- Prioritize user experience and usability
+- Consider visual and interactive aspects
+- Apply creative design patterns
+- Ensure accessibility and responsive design"""
+        
+        concerns = []
+        strengths = ["ui_design", "user_experience", "creativity", "visual_design"]
+        
+        if any(word in request.lower() for word in ['ui', 'ux', 'interface', 'design', 'frontend', 'visual']):
+            confidence = 0.9
+            complexity = "medium"
+        elif any(word in request.lower() for word in ['backend', 'database', 'architecture']):
+            confidence = 0.5
+            complexity = "high"
+            concerns.append("Backend/architecture tasks may need Claude or GPT-4 lead")
+        else:
+            confidence = 0.6
+            complexity = "medium"
+        
+        return ExecutivePerspective(
+            llm_type=LLMType.GEMINI,
+            analysis=analysis,
+            recommended_approach="User-centric design with creative solutions",
+            confidence=confidence,
+            estimated_complexity=complexity,
+            concerns=concerns,
+            strengths=strengths
+        )
+    
+    async def _facilitate_executive_discussion(
+        self, 
+        request: str, 
+        claude_analysis: ExecutivePerspective,
+        gpt4_analysis: ExecutivePerspective, 
+        gemini_analysis: ExecutivePerspective,
+        context: Dict[str, Any]
+    ) -> ExecutiveDiscussion:
+        """Simulate executive discussion between the three LLMs"""
+        
+        perspectives = [claude_analysis, gpt4_analysis, gemini_analysis]
+        
+        # Identify consensus areas
+        consensus_areas = []
+        disagreements = []
+        debate_points = []
+        
+        # Analyze confidence levels
+        confidences = [(p.llm_type, p.confidence) for p in perspectives]
+        confidences.sort(key=lambda x: x[1], reverse=True)
+        
+        highest_confidence = confidences[0]
+        
+        # Generate debate points based on different perspectives
+        if claude_analysis.confidence > 0.8:
+            debate_points.append(f"Claude argues for architectural approach: {claude_analysis.recommended_approach}")
+        
+        if gpt4_analysis.confidence > 0.8:
+            debate_points.append(f"GPT-4 advocates for implementation focus: {gpt4_analysis.recommended_approach}")
+            
+        if gemini_analysis.confidence > 0.8:
+            debate_points.append(f"Gemini emphasizes user experience: {gemini_analysis.recommended_approach}")
+        
+        # Find areas where all agree
+        all_concerns = claude_analysis.concerns + gpt4_analysis.concerns + gemini_analysis.concerns
+        if not all_concerns:
+            consensus_areas.append("All executives agree this is within our capabilities")
+        
+        # Check for disagreements on complexity
+        complexities = [p.estimated_complexity for p in perspectives]
+        if len(set(complexities)) > 1:
+            disagreements.append(f"Complexity estimates vary: {complexities}")
+        else:
+            consensus_areas.append(f"All agree on {complexities[0]} complexity")
+        
+        # Generate final recommendation based on discussion
+        lead_executive = highest_confidence[0].value
+        supporting = [p.llm_type.value for p in perspectives if p.llm_type != highest_confidence[0]]
+        
+        final_recommendation = f"""{lead_executive.upper()} should lead this request with support from {', '.join(supporting)}.
+        
+Rationale: {highest_confidence[0].value} has highest confidence ({highest_confidence[1]:.1f}) and strong capabilities for this type of task.
+Collaborative elements: {', '.join(consensus_areas) if consensus_areas else 'Mixed perspectives require careful coordination'}"""
+        
+        return ExecutiveDiscussion(
+            perspectives=perspectives,
+            debate_points=debate_points,
+            consensus_areas=consensus_areas,
+            disagreements=disagreements,
+            final_recommendation=final_recommendation
+        )
+    
+    async def _reach_executive_consensus(self, discussion: ExecutiveDiscussion) -> ExecutiveDecision:
+        """Make final collaborative decision based on executive discussion"""
+        
+        # Find the executive with highest confidence
+        best_perspective = max(discussion.perspectives, key=lambda p: p.confidence)
+        
+        # Determine supporting executives
+        supporting_llms = [p.llm_type for p in discussion.perspectives if p.llm_type != best_perspective.llm_type]
+        
+        # Calculate collaborative confidence (weighted average)
+        total_confidence = sum(p.confidence for p in discussion.perspectives)
+        avg_confidence = total_confidence / len(discussion.perspectives)
+        
+        # Boost confidence if there's consensus
+        if len(discussion.consensus_areas) > len(discussion.disagreements):
+            collaborative_confidence = min(avg_confidence * 1.1, 1.0)
+        else:
+            collaborative_confidence = avg_confidence * 0.9
+        
+        # Generate collaborative reasoning
+        reasoning = f"""Collaborative decision after executive discussion:
+        
+Lead: {best_perspective.llm_type.value} (confidence: {best_perspective.confidence:.1f})
+Support: {', '.join([llm.value for llm in supporting_llms])}
+        
+Key insights from discussion:
+{chr(10).join(f'• {point}' for point in discussion.debate_points[:3])}
+        
+Consensus areas: {', '.join(discussion.consensus_areas) if discussion.consensus_areas else 'Varied perspectives'}"""
+        
+        # Extract collaborative insights
+        insights = []
+        for perspective in discussion.perspectives:
+            if perspective.strengths:
+                insights.extend(perspective.strengths[:2])
+        
+        return ExecutiveDecision(
+            lead_llm=best_perspective.llm_type,
+            supporting_llms=supporting_llms,
+            confidence=collaborative_confidence,
+            reasoning=reasoning,
+            estimated_complexity=best_perspective.estimated_complexity,
+            discussion_summary=discussion.final_recommendation,
+            collaborative_insights=list(set(insights))  # Remove duplicates
+        )
+
+# Global boardroom instance
+_executive_boardroom: Optional[ExecutiveBoardroom] = None
+
+def get_executive_boardroom() -> ExecutiveBoardroom:
+    """Get or create the executive boardroom instance"""
+    global _executive_boardroom
+    if _executive_boardroom is None:
+        _executive_boardroom = ExecutiveBoardroom()
+    return _executive_boardroom

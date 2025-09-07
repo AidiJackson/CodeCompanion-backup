@@ -337,9 +337,9 @@ EXAMPLE_TASK_LEDGER = TaskLedger(
         "Performance under 200ms",
     ],
     expected_artifacts=[
-        ArtifactType.SPEC_DOC,
-        ArtifactType.DESIGN_DOC,
-        ArtifactType.CODE_PATCH,
+        ArtifactType.DOCUMENTATION,
+        ArtifactType.ARCHITECTURE_PLAN,
+        ArtifactType.CODE,
     ],
     risks=[
         {

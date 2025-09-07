@@ -8,11 +8,8 @@ with standardized input/output contracts and artifact-based communication.
 # Base agent classes and types
 from .base_agent import (
     BaseAgent,
-    AgentInput,
-    AgentOutput,
     AgentCapability,
-    AgentType,
-    ProcessingResult,
+    AgentContext,
 )
 
 # Specialized agent implementations
@@ -24,14 +21,10 @@ __version__ = "1.0.0"
 __all__ = [
     # Base agent
     "BaseAgent",
-    "AgentInput",
-    "AgentOutput",
     "AgentCapability",
+    "AgentContext",
     # Specialized agents
     "ClaudeAgent",
     "GPT4Agent",
     "GeminiAgent",
-    # Agent types
-    "AgentType",
-    "ProcessingResult",
 ]

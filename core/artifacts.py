@@ -12,12 +12,7 @@ from datetime import datetime
 
 from schemas.artifacts import (
     ArtifactType,
-    SpecDoc,
-    DesignDoc,
-    CodePatch,
-    TestPlan,
-    EvalReport,
-    Runbook,
+    ArtifactSchema,
 )
 
 

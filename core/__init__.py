@@ -12,7 +12,7 @@ from .orchestrator import (
     OrchestratorState,
 )
 from .router import DataDrivenRouter, RoutingContext, ModelSelection
-from .artifacts import ArtifactValidator, ArtifactHandler, ValidationResult
+# from .artifacts import ArtifactValidator, ArtifactHandler, ValidationResult  # Temporarily disabled
 
 __version__ = "1.0.0"
 __all__ = [
@@ -25,8 +25,8 @@ __all__ = [
     "DataDrivenRouter",
     "RoutingContext",
     "ModelSelection",
-    # Artifacts
-    "ArtifactValidator",
-    "ArtifactHandler",
-    "ValidationResult",
+    # Artifacts - temporarily disabled
+    # "ArtifactValidator",
+    # "ArtifactHandler",
+    # "ValidationResult",
 ]

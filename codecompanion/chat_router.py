@@ -83,3 +83,12 @@ def _apply_command() -> str:
     hello_file.write_text(hello_content)
     
     return f"Applied patch: created {hello_file}"
+
+
+def _write_artifact(filename: str, content: str) -> Path:
+    """Write content to .cc/artifacts/ and return the path."""
+    artifacts_dir = Path(".cc/artifacts")
+    artifacts_dir.mkdir(parents=True, exist_ok=True)
+    artifact_file = artifacts_dir / filename
+    artifact_file.write_text(content)
+    return artifact_file

@@ -16,7 +16,7 @@ import importlib
 import tempfile
 from typing import Optional, List, Dict, Any, Tuple
 from importlib import import_module
-import os
+import os, sys
 from cc_cli.chat_ui import run_chat
 
 # Existing helpers
@@ -708,24 +708,32 @@ def gen_unified_diff(
 @app.command()
 def chat():
     """Start premium chat REPL"""
+    def _trace(msg: str):
+        if os.getenv("CC_TRACE", "0").lower() in {"1","true","yes"}:
+            print(f"[CC_TRACE] {msg}", file=sys.stderr)
     def _handle_input(text: str) -> str | None:
         # Default: local chat to avoid provider calls during dev
         backend = os.getenv("CC_CHAT_BACKEND", "local").lower()
+        _trace(f"backend={backend}")
         if backend in {"local", "router", ""}:
             try:
                 mod = import_module("codecompanion.cc_chat_adapter")
                 fn = getattr(mod, "chat_once", None)
                 if callable(fn):
+                    _trace("handler=cc_chat_adapter.chat_once")
                     return fn(text)
             except Exception:
+                _trace("handler=cc_chat_adapter.chat_once missing")
                 pass
             # Fallback: direct to router if adapter missing
             try:
                 mod = import_module("codecompanion.chat_router")
                 fn = getattr(mod, "parse_and_execute", None)
                 if callable(fn):
+                    _trace("handler=chat_router.parse_and_execute")
                     return fn(text)
             except Exception:
+                _trace("handler=chat_router.parse_and_execute missing")
                 pass
             return ("_Local chat backend not available. Implement "
                     "`codecompanion.cc_chat_adapter.chat_once(text)` or "
@@ -733,20 +741,21 @@ def chat():
 
         # Provider (opt-in): try existing provider-backed entry points
         candidates = [
-            ("codecompanion.cc", "chat_once"),
             ("codecompanion.cc", "run_freeform"),
-            ("codecompanion.engine", "chat_once"),
+            ("codecompanion.cc", "chat_once"),
             ("codecompanion.engine", "run_freeform"),
+            ("codecompanion.engine", "chat_once"),
         ]
         for mod_name, fn_name in candidates:
             try:
                 mod = import_module(mod_name)
                 fn = getattr(mod, fn_name, None)
                 if callable(fn):
+                    _trace(f"handler={mod_name}.{fn_name} (provider)")
                     return fn(text)
             except Exception:
                 continue
-        return "_No provider chat handler found._"
+        return "_No provider chat handler found (set a valid entrypoint)._"
     return run_chat(_handle_input)
 
 

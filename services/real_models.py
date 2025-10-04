@@ -25,6 +25,9 @@ async def call_claude(prompt: str) -> Optional[str]:
     import httpx
 
     try:
+        if os.getenv("CC_TRACE","0").lower() in {"1","true","yes"}:
+            import sys
+            print(f"[CC_TRACE] sending to PROVIDER", {"model": body.get("model"), "endpoint": url, "has_key": bool(ANTHROPIC_KEY)}, file=sys.stderr)
         async with httpx.AsyncClient(timeout=60) as client:
             r = await client.post(url, headers=headers, json=body)
             r.raise_for_status()
@@ -52,6 +55,9 @@ async def call_gpt4(prompt: str) -> Optional[str]:
     import httpx
 
     try:
+        if os.getenv("CC_TRACE","0").lower() in {"1","true","yes"}:
+            import sys
+            print(f"[CC_TRACE] sending to PROVIDER", {"model": body.get("model"), "endpoint": url, "has_key": bool(OPENAI_KEY)}, file=sys.stderr)
         async with httpx.AsyncClient(timeout=60) as client:
             r = await client.post(url, headers=headers, json=body)
             r.raise_for_status()
@@ -70,6 +76,9 @@ async def call_gemini(prompt: str) -> Optional[str]:
     import httpx
 
     try:
+        if os.getenv("CC_TRACE","0").lower() in {"1","true","yes"}:
+            import sys
+            print(f"[CC_TRACE] sending to PROVIDER", {"model": "gemini-1.5-flash", "endpoint": "generativelanguage.googleapis.com", "has_key": bool(GEMINI_KEY)}, file=sys.stderr)
         async with httpx.AsyncClient(timeout=60) as client:
             r = await client.post(url, headers=None, json=body)
             r.raise_for_status()

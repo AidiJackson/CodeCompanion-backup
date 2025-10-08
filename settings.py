@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     # Feature flags
     USE_REAL_API: bool = True  # Enable real API calls vs simulation
-    USE_OPENROUTER: bool = False  # Use OpenRouter as primary API
+    USE_OPENROUTER: bool = True  # Use OpenRouter as primary API (access to best models)
     SIMULATION_MODE: bool = False  # Force simulation for testing
 
     # Bus (kept for later; not used in this path)

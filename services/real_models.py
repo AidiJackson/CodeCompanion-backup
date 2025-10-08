@@ -89,40 +89,104 @@ async def call_gemini(prompt: str) -> Optional[str]:
 
 
 async def call_openrouter(
-    prompt: str, model: str = "anthropic/claude-3.5-sonnet"
+    prompt: str, 
+    model: Optional[str] = None,
+    task_type: str = "general",
+    temperature: float = 0.2,
+    max_tokens: int = 2000,
+    fallback: bool = True
 ) -> Optional[str]:
-    """Call OpenRouter API with specified model"""
+    """
+    Call OpenRouter API with intelligent model selection
+    
+    Args:
+        prompt: The prompt to send
+        model: Specific model to use (optional, will auto-select if not provided)
+        task_type: Type of task for auto-selection (coding, analysis, creative, etc.)
+        temperature: Sampling temperature (0.0-1.0)
+        max_tokens: Maximum tokens to generate
+        fallback: Whether to try fallback models on failure
+        
+    Returns:
+        Model response or error message
+    """
     if not OPENROUTER_KEY:
         return None
+
+    # Auto-select model if not specified
+    if not model:
+        from services.openrouter_models import get_best_model
+        model = get_best_model(task_type=task_type)
 
     url = "https://openrouter.ai/api/v1/chat/completions"
     headers = {
         "Authorization": f"Bearer {OPENROUTER_KEY}",
         "HTTP-Referer": "https://codecompanion.dev",
-        "X-Title": "CodeCompanion",
+        "X-Title": "CodeCompanion Orchestra",
         "Content-Type": "application/json",
     }
     body = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.2,
-        "max_tokens": 1200,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
     }
 
     import httpx
 
     try:
-        async with httpx.AsyncClient(timeout=60) as client:
+        if os.getenv("CC_TRACE","0").lower() in {"1","true","yes"}:
+            import sys
+            print(f"[CC_TRACE] OpenRouter call", {"model": model, "task": task_type}, file=sys.stderr)
+        
+        async with httpx.AsyncClient(timeout=90) as client:
             r = await client.post(url, headers=headers, json=body)
             r.raise_for_status()
             data = r.json()
             return data["choices"][0]["message"]["content"]
     except Exception as e:
-        return f"[ERROR OpenRouter: {e}]"
+        error_msg = f"[ERROR OpenRouter {model}: {e}]"
+        
+        # Try fallback models if enabled
+        if fallback and not model.startswith("fallback-"):
+            from services.openrouter_models import model_selector, TaskType
+            try:
+                task = TaskType(task_type.lower())
+            except ValueError:
+                task = TaskType.GENERAL
+            
+            fallback_models = model_selector.get_fallback_chain(task)
+            for fallback_model in fallback_models:
+                if fallback_model != model:
+                    result = await call_openrouter(
+                        prompt=prompt,
+                        model=f"fallback-{fallback_model}",
+                        temperature=temperature,
+                        max_tokens=max_tokens,
+                        fallback=False  # Prevent infinite recursion
+                    )
+                    if result and not result.startswith("[ERROR"):
+                        return result
+        
+        return error_msg
 
 
-async def call_best_available(prompt: str, task_type: str = "general") -> Optional[str]:
-    """Call the best available API based on feature flags and task type"""
+async def call_best_available(
+    prompt: str, 
+    task_type: str = "general",
+    prefer_openrouter: bool = True
+) -> Optional[str]:
+    """
+    Call the best available API based on feature flags and task type
+    
+    Args:
+        prompt: The prompt to send
+        task_type: Type of task (coding, analysis, creative, reasoning, etc.)
+        prefer_openrouter: Whether to prefer OpenRouter over direct APIs
+        
+    Returns:
+        Model response or None
+    """
     from settings import settings
 
     # If simulation mode is enabled, return None to trigger simulation
@@ -134,40 +198,40 @@ async def call_best_available(prompt: str, task_type: str = "general") -> Option
         return None
 
     # Try OpenRouter first if enabled and available
-    if settings.USE_OPENROUTER and OPENROUTER_KEY:
-        # Choose model based on task type
-        model_map = {
-            "code": "deepseek/deepseek-coder",
-            "analysis": "anthropic/claude-3.5-sonnet",
-            "creative": "openai/gpt-4o",
-            "general": "anthropic/claude-3.5-sonnet",
-        }
-        model = model_map.get(task_type, "anthropic/claude-3.5-sonnet")
-        result = await call_openrouter(prompt, model)
+    if prefer_openrouter and settings.USE_OPENROUTER and OPENROUTER_KEY:
+        result = await call_openrouter(
+            prompt=prompt,
+            task_type=task_type,
+            fallback=True  # Enable automatic fallback to other models
+        )
         if result and not result.startswith("[ERROR"):
             return result
 
     # Fallback to direct APIs based on task type
-    if task_type in ["code", "analysis"] and ANTHROPIC_KEY:
-        result = await call_claude(prompt)
-        if result and not result.startswith("[ERROR"):
-            return result
-
-    if task_type in ["code", "general"] and OPENAI_KEY:
-        result = await call_gpt4(prompt)
-        if result and not result.startswith("[ERROR"):
-            return result
-
-    if task_type in ["creative", "ui"] and GEMINI_KEY:
-        result = await call_gemini(prompt)
+    task_to_api_map = {
+        "coding": [call_claude, call_gpt4],
+        "analysis": [call_claude, call_gpt4],
+        "creative": [call_gpt4, call_gemini],
+        "reasoning": [call_claude, call_gpt4],
+        "debugging": [call_claude, call_gpt4],
+        "planning": [call_claude, call_gpt4],
+        "general": [call_claude, call_gpt4, call_gemini],
+    }
+    
+    # Get preferred APIs for this task
+    preferred_apis = task_to_api_map.get(task_type, task_to_api_map["general"])
+    
+    for api_call in preferred_apis:
+        result = await api_call(prompt)
         if result and not result.startswith("[ERROR"):
             return result
 
     # Last resort: try any available API
     for api_call in [call_claude, call_gpt4, call_gemini]:
-        result = await api_call(prompt)
-        if result and not result.startswith("[ERROR"):
-            return result
+        if api_call not in preferred_apis:
+            result = await api_call(prompt)
+            if result and not result.startswith("[ERROR"):
+                return result
 
     return None
 

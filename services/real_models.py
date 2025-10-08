@@ -160,7 +160,7 @@ async def call_openrouter(
                 if fallback_model != model:
                     result = await call_openrouter(
                         prompt=prompt,
-                        model=f"fallback-{fallback_model}",
+                        model=fallback_model,
                         temperature=temperature,
                         max_tokens=max_tokens,
                         fallback=False  # Prevent infinite recursion

@@ -20,8 +20,8 @@ logger = logging.getLogger(__name__)
 class AgentCapability(Protocol):
     agent_type: str
     model_type: str
-    primary_tasks: List[str]
-    produces_artifacts: List[ArtifactType]
+    primary_tasks: Optional[List[str]]
+    produces_artifacts: Optional[List[ArtifactType]]
     avg_processing_time_minutes: float
     quality_score: float
     reliability_score: float
@@ -101,7 +101,7 @@ class BaseAgent(ABC):
         
         env_caps = self.current_context.environment_capabilities
         
-        if 'write_files' in self.capabilities.primary_tasks:
+        if self.capabilities.primary_tasks and 'write_files' in self.capabilities.primary_tasks:
             if not env_caps.get('capabilities', {}).get('write_files', False):
                 return False
         

@@ -9,10 +9,35 @@ deploymentTarget = "autoscale"
 run = ["python", "server.py"]
 
 [workflows]
-runButton = "FastAPI Server"
+runButton = "Project"
 
 [[workflows.workflow]]
-name = "FastAPI Server"
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Streamlit App"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "FastAPI Backend"
+
+[[workflows.workflow]]
+name = "Streamlit App"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "CC_EMBED_API=false streamlit run app.py --server.port 5000"
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "FastAPI Backend"
 author = "agent"
 
 [[workflows.workflow.tasks]]
@@ -22,6 +47,10 @@ waitForPort = 5050
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[ports]]
+localPort = 5000
+externalPort = 5000
 
 [[ports]]
 localPort = 5050

@@ -1,7 +1,7 @@
 """Gemini Agent with Google AI API integration"""
 
 import asyncio
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from dataclasses import dataclass
 import logging
 
@@ -14,8 +14,8 @@ logger = logging.getLogger(__name__)
 class GeminiCapability(AgentCapability):
     agent_type: str = "gemini"
     model_type: str = "gemini-pro"
-    primary_tasks: List[str] = None
-    produces_artifacts: List[ArtifactType] = None
+    primary_tasks: Optional[List[str]] = None
+    produces_artifacts: Optional[List[ArtifactType]] = None
     avg_processing_time_minutes: float = 2.0
     quality_score: float = 0.88
     reliability_score: float = 0.85

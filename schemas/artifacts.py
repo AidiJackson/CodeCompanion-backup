@@ -18,6 +18,12 @@ class ArtifactType(str, Enum):
     ARCHITECTURE_PLAN = "architecture_plan"
     CODE_REVIEW = "code_review"
     DEBUG_REPORT = "debug_report"
+    SPEC_DOC = "spec_doc"
+    DESIGN_DOC = "design_doc"
+    CODE_PATCH = "code_patch"
+    TEST_PLAN = "test_plan"
+    EVAL_REPORT = "eval_report"
+    RUNBOOK = "runbook"
 
 
 class AgentInput(BaseModel):
@@ -126,4 +132,31 @@ class ArtifactSchema(BaseModel):
         return self.model_dump()
 
 
-# Legacy classes removed - using new simplified schemas above
+class SpecDoc(BaseModel):
+    """Specification document artifact"""
+    model_config = ConfigDict(extra='allow', validate_assignment=True)
+    
+    artifact_id: str = Field(..., min_length=1)
+    created_by: str = Field(..., min_length=1)
+    title: str = Field(..., min_length=1)
+    objective: str = Field(..., min_length=1)
+    requirements: List[Dict[str, Any]] = Field(default_factory=list)
+    acceptance_criteria: List[str] = Field(default_factory=list)
+    created_at: datetime = Field(default_factory=datetime.now)
+    version: int = Field(default=1, ge=1)
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+class DesignDoc(BaseModel):
+    """Design document artifact"""
+    model_config = ConfigDict(extra='allow', validate_assignment=True)
+    
+    artifact_id: str = Field(..., min_length=1)
+    created_by: str = Field(..., min_length=1)
+    dependencies: List[str] = Field(default_factory=list)
+    title: str = Field(..., min_length=1)
+    overview: str = Field(..., min_length=1)
+    components: List[Dict[str, Any]] = Field(default_factory=list)
+    design_decisions: List[Dict[str, Any]] = Field(default_factory=list)
+    created_at: datetime = Field(default_factory=datetime.now)
+    version: int = Field(default=1, ge=1)
+    metadata: Dict[str, Any] = Field(default_factory=dict)

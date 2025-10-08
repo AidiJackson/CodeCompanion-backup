@@ -1,7 +1,7 @@
 """GPT-4 Agent with OpenAI API integration"""
 
 import asyncio
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from dataclasses import dataclass
 import logging
 
@@ -14,8 +14,8 @@ logger = logging.getLogger(__name__)
 class GPT4Capability(AgentCapability):
     agent_type: str = "gpt4"
     model_type: str = "gpt-4"
-    primary_tasks: List[str] = None
-    produces_artifacts: List[ArtifactType] = None
+    primary_tasks: Optional[List[str]] = None
+    produces_artifacts: Optional[List[ArtifactType]] = None
     avg_processing_time_minutes: float = 3.0
     quality_score: float = 0.95
     reliability_score: float = 0.90

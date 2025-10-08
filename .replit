@@ -18,23 +18,11 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Streamlit App"
+args = "FastAPI Backend"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "FastAPI Backend"
-
-[[workflows.workflow]]
-name = "Streamlit App"
-author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "webview"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "CC_EMBED_API=false streamlit run app.py --server.port 5000"
-waitForPort = 5000
+args = "Planning UI"
 
 [[workflows.workflow]]
 name = "FastAPI Backend"
@@ -47,6 +35,18 @@ waitForPort = 5050
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow]]
+name = "Planning UI"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "streamlit run planning_app.py --server.port 5000"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
 
 [[ports]]
 localPort = 5000
@@ -71,5 +71,9 @@ externalPort = 3002
 [[ports]]
 localPort = 8501
 externalPort = 80
+
+[[ports]]
+localPort = 33859
+externalPort = 3003
 
 [agent]

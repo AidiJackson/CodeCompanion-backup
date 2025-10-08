@@ -22,7 +22,7 @@ args = "FastAPI Backend"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Planning UI"
+args = "Test App"
 
 [[workflows.workflow]]
 name = "FastAPI Backend"
@@ -37,12 +37,12 @@ waitForPort = 5050
 outputType = "console"
 
 [[workflows.workflow]]
-name = "Planning UI"
+name = "Test App"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "streamlit run planning_app.py --server.port 5000"
+args = "streamlit run test_minimal.py --server.port 5000"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -51,6 +51,10 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 5000
+
+[[ports]]
+localPort = 5001
+externalPort = 4200
 
 [[ports]]
 localPort = 5050

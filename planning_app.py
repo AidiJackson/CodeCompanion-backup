@@ -225,7 +225,7 @@ with col2:
             tech_cols = st.columns(min(len(plan.get('tech_stack', [])), 4))
             for idx, tech in enumerate(plan.get('tech_stack', [])[:8]):
                 with tech_cols[idx % 4]:
-                    st.badge(tech, icon="✓")
+                    st.badge(tech)
             
             # Folder structure
             with st.expander("📂 Folder Structure", expanded=True):

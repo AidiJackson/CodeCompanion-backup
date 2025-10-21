@@ -171,131 +171,106 @@ with st.sidebar:
     
     # Help Section
     with st.expander("📚 Help & CLI Documentation"):
+        st.markdown("### CodeCompanion CLI Code Editor")
+        st.write("A terminal-based code editor with file operations and Git integration that you can install into any project.")
+        
+        st.markdown("#### 🚀 Installation")
+        st.markdown("**First Time Setup:**")
+        st.markdown("1. Navigate to your project directory")
+        st.code("cd /path/to/your/project", language="bash")
+        
+        st.markdown("2. Copy the cli_editor folder into your project (it's a standalone Python module)")
+        
+        st.markdown("3. Start the CLI:")
+        st.code("python -m cli_editor", language="bash")
+        
+        st.markdown("#### 💻 Quick Start")
+        st.markdown("**Interactive Mode (Recommended):**")
+        st.code("""# Start in current directory
+python -m cli_editor
+
+# Start in specific directory
+python -m cli_editor /path/to/project
+
+# Disable git integration
+python -m cli_editor --no-git""", language="bash")
+        
+        st.markdown("**Single Commands:**")
+        st.code("""# Quick file operations without interactive mode
+python -m cli_editor read myfile.py
+python -m cli_editor list "*.py"
+python -m cli_editor git status""", language="bash")
+        
+        st.markdown("#### 📝 Available Commands")
+        st.markdown("**File Operations:**")
         st.markdown("""
-        ### CodeCompanion CLI Code Editor
+- `read <file>` - Display file contents with syntax highlighting
+- `write <file>` - Create/write file (end with `---END---`)
+- `edit <file>` - Find and replace text in file
+- `delete <file>` - Delete file (automatic backup created)
+- `move <src> <dst>` - Move or rename file
+- `list [dir] [pattern]` - List files in directory
+        """)
         
-        A terminal-based code editor with file operations and Git integration that you can install into any project.
+        st.markdown("**Git Commands:**")
+        st.markdown("""
+- `git status` - Show working tree status
+- `git commit <msg>` - Stage and commit all changes
+- `git branch <name>` - Create new branch
+- `git log` - Show commit history
+        """)
         
-        #### 🚀 Installation
+        st.markdown("**Other Commands:**")
+        st.markdown("""
+- `diff <file>` - Show changes to file
+- `rollback <file>` - Restore file from backup
+- `help` - Show all commands
+- `exit` or `quit` - Exit CLI
+        """)
         
-        **First Time Setup:**
+        st.markdown("#### 🔒 Security Features")
+        st.markdown("""
+- **Path Validation** - Prevents directory traversal attacks
+- **Automatic Backups** - All edits create timestamped backups
+- **Rollback Support** - Restore files to previous versions
+- **Operation Logging** - Complete audit trail
+        """)
         
-        1. **Navigate to your project directory:**
-        ```bash
-        cd /path/to/your/project
-        ```
+        st.markdown("#### 📂 Backup Location")
+        st.write("Backups are stored in `.codecompanion/backups/`:")
+        st.code(""".codecompanion/
+└── backups/
+    ├── config_20250108_143022.json
+    ├── main_20250108_143045.py
+    └── ...""", language="text")
         
-        2. **Install CodeCompanion CLI:**
-        ```bash
-        # Clone or copy the cli_editor folder into your project
-        # The CLI editor is a standalone Python module
-        ```
+        st.markdown("#### 🔧 Example Usage")
+        st.markdown("**Edit a Python file:**")
+        st.code("""codecompanion> read main.py
+codecompanion> edit main.py
+String to replace: old_function
+Replace with: new_function
+Replace all occurrences? [y/n]: y
+✓ Made 3 replacement(s) in main.py""", language="text")
         
-        3. **Start the CLI:**
-        ```bash
-        python -m cli_editor
-        ```
+        st.markdown("**Commit changes:**")
+        st.code("""codecompanion> git status
+codecompanion> git commit Updated main function
+✓ Committed: abc123 - Updated main function""", language="text")
         
-        #### 💻 Quick Start
-        
-        **Interactive Mode (Recommended):**
-        ```bash
-        # Start in current directory
-        python -m cli_editor
-        
-        # Start in specific directory
-        python -m cli_editor /path/to/project
-        
-        # Disable git integration
-        python -m cli_editor --no-git
-        ```
-        
-        **Single Commands:**
-        ```bash
-        # Quick file operations without interactive mode
-        python -m cli_editor read myfile.py
-        python -m cli_editor list "*.py"
-        python -m cli_editor git status
-        ```
-        
-        #### 📝 Available Commands
-        
-        **File Operations:**
-        - `read <file>` - Display file contents with syntax highlighting
-        - `write <file>` - Create/write file (end with `---END---`)
-        - `edit <file>` - Find and replace text in file
-        - `delete <file>` - Delete file (automatic backup created)
-        - `move <src> <dst>` - Move or rename file
-        - `list [dir] [pattern]` - List files in directory
-        
-        **Git Commands:**
-        - `git status` - Show working tree status
-        - `git commit <msg>` - Stage and commit all changes
-        - `git branch <name>` - Create new branch
-        - `git log` - Show commit history
-        
-        **Other Commands:**
-        - `diff <file>` - Show changes to file
-        - `rollback <file>` - Restore file from backup
-        - `help` - Show all commands
-        - `exit` or `quit` - Exit CLI
-        
-        #### 🔒 Security Features
-        
-        - **Path Validation** - Prevents directory traversal attacks
-        - **Automatic Backups** - All edits create timestamped backups
-        - **Rollback Support** - Restore files to previous versions
-        - **Operation Logging** - Complete audit trail
-        
-        #### 📂 Backup Location
-        
-        Backups are stored in `.codecompanion/backups/`:
-        ```
-        .codecompanion/
-        └── backups/
-            ├── config_20250108_143022.json
-            ├── main_20250108_143045.py
-            └── ...
-        ```
-        
-        #### 🔧 Example Usage
-        
-        **Edit a Python file:**
-        ```
-        codecompanion> read main.py
-        codecompanion> edit main.py
-        String to replace: old_function
-        Replace with: new_function
-        Replace all occurrences? [y/n]: y
-        ✓ Made 3 replacement(s) in main.py
-        ```
-        
-        **Commit changes:**
-        ```
-        codecompanion> git status
-        codecompanion> git commit Updated main function
-        ✓ Committed: abc123 - Updated main function
-        ```
-        
-        **Rollback a file:**
-        ```
-        codecompanion> rollback config.json
-        ✓ Rolled back config.json
-        ```
-        
-        #### ⚠️ Troubleshooting
-        
-        **Command not found:**
-        - Make sure you're in the project root
-        - Use `python -m cli_editor` format
-        
-        **Path validation errors:**
-        - File paths must be relative to workspace
-        - Absolute paths outside workspace are blocked
-        
-        **Git errors:**
-        - Initialize git: `git init`
-        - Set config: `git config user.name "Your Name"`
+        st.markdown("#### ⚠️ Troubleshooting")
+        st.markdown("""
+**Command not found:**
+- Make sure you're in the project root
+- Use `python -m cli_editor` format
+
+**Path validation errors:**
+- File paths must be relative to workspace
+- Absolute paths outside workspace are blocked
+
+**Git errors:**
+- Initialize git: `git init`
+- Set config: `git config user.name "Your Name"`
         """)
         
         st.info("💡 Tip: Use the CLI editor to make real-time code changes to projects generated by this Planning UI!")

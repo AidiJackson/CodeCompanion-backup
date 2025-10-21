@@ -10,12 +10,22 @@ from typing import Dict, Any, Optional, List, Protocol
 from dataclasses import dataclass
 import logging
 from datetime import datetime
+from enum import Enum
 
 from core.shell_integration import SafeShellExecutor, get_shell_executor
 from schemas.artifacts import AgentInput, AgentOutput, ArtifactType
 
 
 logger = logging.getLogger(__name__)
+
+
+class AgentType(str, Enum):
+    """Agent type enumeration"""
+    CODE_GENERATOR = "code_generator"
+    PROJECT_MANAGER = "project_manager"
+    DEBUGGER = "debugger"
+    UI_DESIGNER = "ui_designer"
+    TEST_WRITER = "test_writer"
 
 class AgentCapability(Protocol):
     agent_type: str
@@ -36,7 +46,7 @@ class AgentContext:
     current_workspace: str
 
 class BaseAgent(ABC):
-    def __init__(self, 
+    def __init__(self,
                  agent_id: str,
                  capabilities: AgentCapability,
                  shell_executor: Optional[SafeShellExecutor] = None):
@@ -45,10 +55,10 @@ class BaseAgent(ABC):
         self.shell_executor = shell_executor or get_shell_executor()
         self.execution_history: List[Dict[str, Any]] = []
         self.current_context: Optional[AgentContext] = None
-    
+
     @abstractmethod
-    async def process_request(self, 
-                            agent_input: AgentInput, 
+    async def process_request(self,
+                            agent_input: AgentInput,
                             context: AgentContext) -> AgentOutput:
         pass
     

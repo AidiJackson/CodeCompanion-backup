@@ -8,7 +8,7 @@ with proper state management and dependency tracking.
 from datetime import datetime
 from enum import Enum
 from typing import Dict, List, Optional, Any, Set
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 from .artifacts import ArtifactType
 
 
@@ -61,8 +61,9 @@ class WorkItem(BaseModel):
     completed_at: Optional[datetime] = Field(None, description="When work completed")
     notes: str = Field(default="", description="Progress notes and comments")
 
-    @validator("estimated_effort", "actual_effort")
-    def validate_effort(cls, v):
+    @field_validator("estimated_effort", "actual_effort")
+    @classmethod
+    def validate_effort(cls, v: Optional[int]) -> Optional[int]:
         """Ensure effort values are positive"""
         if v is not None and v <= 0:
             raise ValueError("Effort must be positive")
@@ -133,8 +134,9 @@ class TaskLedger(BaseModel):
     )
     notes: str = Field(default="", description="Progress notes and updates")
 
-    @validator("acceptance_tests")
-    def validate_acceptance_tests(cls, v):
+    @field_validator("acceptance_tests")
+    @classmethod
+    def validate_acceptance_tests(cls, v: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Ensure acceptance tests have required structure"""
         required_fields = {"test_id", "description", "criteria"}
         for test in v:
@@ -144,8 +146,9 @@ class TaskLedger(BaseModel):
                 )
         return v
 
-    @validator("risks")
-    def validate_risks(cls, v):
+    @field_validator("risks")
+    @classmethod
+    def validate_risks(cls, v: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Ensure risks have required structure"""
         required_fields = {"risk_id", "description", "probability", "impact"}
         for risk in v:
@@ -229,8 +232,9 @@ class ProgressLedger(BaseModel):
         default_factory=datetime.now, description="Last update time"
     )
 
-    @validator("blockers")
-    def validate_blockers(cls, v):
+    @field_validator("blockers")
+    @classmethod
+    def validate_blockers(cls, v: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Ensure blockers have required structure"""
         required_fields = {"blocker_id", "description", "severity", "affected_items"}
         for blocker in v:

@@ -103,7 +103,6 @@ def _walk(max_files: int = 4000) -> Tuple[List[Dict[str, Any]], List[str]]:
     seen_paths: List[str] = []
     count = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        rel_dir = os.path.relpath(dirpath, ROOT)
         # prune excluded dirs
         dirnames[:] = [d for d in dirnames if d not in EXCLUDE_DIRS]
         for name in filenames:

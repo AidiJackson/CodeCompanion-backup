@@ -331,6 +331,10 @@ class InteractiveCLI:
         elif command == "list":
             self._handle_list(args)
         elif command == "git":
+            if not self.git_ops:
+                self.console.print("[red]Git integration disabled. Start with --no-git flag to disable.[/red]")
+                return
+            
             if not args:
                 self.console.print("[red]Usage: git <subcommand>[/red]")
                 return
